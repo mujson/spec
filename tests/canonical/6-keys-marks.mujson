@@ -1,0 +1,204 @@
+{
+  "music": {
+    "measures": [
+      {
+        "voices": {
+          "v": [
+            {
+              "marks": [
+                "staccato",
+                "staccatissimo",
+                "tenuto",
+                "detached_legato",
+                "spiccato",
+                "accent",
+                "strong_accent",
+                "strong_accent_down",
+                "fermata"
+              ],
+              "type": "4",
+              "note": "C4"
+            },
+            {
+              "marks": [
+                "stress",
+                "unstress",
+                "soft_accent",
+                "scoop",
+                "plop",
+                "doit",
+                "falloff",
+                "breath_mark",
+                "caesura"
+              ],
+              "type": "4",
+              "note": "D4"
+            },
+            {
+              "marks": [
+                "up_bow",
+                "down_bow",
+                "open_string",
+                "snap_pizzicato",
+                "thumb_position",
+                "stopped",
+                "harmonic",
+                {
+                  "string": {
+                    "number": 3
+                  }
+                },
+                "vertical_turn",
+                "inverted_vertical_turn",
+                "shake",
+                "schleifer",
+                "haydn",
+                "let_ring"
+              ],
+              "type": "4",
+              "note": "E4"
+            },
+            {
+              "marks": [
+                "breath_mark",
+                "caesura",
+                "fermata"
+              ],
+              "type": "4",
+              "note": "rest"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "chord": [
+                {
+                  "marks": [
+                    "open_string",
+                    {
+                      "accidental_mark": {
+                        "accidental": "sori"
+                      }
+                    }
+                  ],
+                  "note": "C4"
+                },
+                {
+                  "marks": [
+                    {
+                      "trill": {
+                        "accidental": "sharp",
+                        "text": "tr",
+                        "lower_accidental": "flat"
+                      }
+                    }
+                  ],
+                  "note": "E4"
+                }
+              ],
+              "graces": [
+                {
+                  "marks": [
+                    "staccato",
+                    "let_ring"
+                  ],
+                  "type": "8",
+                  "note": "B3"
+                }
+              ],
+              "marks": [
+                "accent",
+                {
+                  "other_articulation": {
+                    "texts": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                },
+                {
+                  "fermata": {
+                    "shape": "short"
+                  }
+                }
+              ],
+              "type": "4"
+            },
+            {
+              "marks": [
+                {
+                  "mordent": {
+                    "departure": "below",
+                    "approach": "above",
+                    "accidental": "natural",
+                    "text": "m",
+                    "lower_accidental": "flat",
+                    "long": true
+                  }
+                },
+                {
+                  "other_ornament": {
+                    "text": "*orn*"
+                  }
+                }
+              ],
+              "type": "4",
+              "note": "D4"
+            },
+            {
+              "marks": [
+                {
+                  "turn": {
+                    "slash": true,
+                    "accidental": "flat_flat",
+                    "lower_accidental": "double_sharp"
+                  }
+                },
+                "delayed_turn"
+              ],
+              "type": "4",
+              "note": "E4"
+            },
+            {
+              "marks": [
+                "inverted_turn",
+                {
+                  "delayed_inverted_turn": {
+                    "text": "t"
+                  }
+                },
+                "inverted_mordent"
+              ],
+              "type": "4",
+              "note": "F4"
+            }
+          ]
+        },
+        "id": "m2"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

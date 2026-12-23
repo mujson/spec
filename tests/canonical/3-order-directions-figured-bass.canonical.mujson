@@ -1,0 +1,20 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "t"}], "voices": []}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "directions": {
+          "figured_bass": [
+            {"staff": "t", "figures": [{"number": "4"}]},
+            {"at": "1", "staff": "t", "figures": [{"extend": "stop"}]}
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "appearance": {
+    "other_articulation": [
+      {
+        "font": {
+          "size": "x_large",
+          "weight": "bold",
+          "style": "italic"
+        },
+        "size": "large",
+        "color": "#80102030",
+        "placement": "above",
+        "enclosure": "rectangle",
+        "bracketed": "round",
+        "order": 6,
+        "entry": 1,
+        "of": "a"
+      },
+      {
+        "placement": "above",
+        "entry": 2,
+        "of": "a"
+      }
+    ],
+    "ornament_accidental": [
+      {
+        "size": "cue",
+        "auxiliary": "upper",
+        "mark": "turn",
+        "of": "b"
+      },
+      {
+        "size": "large",
+        "color": "#80102030",
+        "placement": "above",
+        "smufl": "accidentalFlat",
+        "bracketed": "round",
+        "auxiliary": "lower",
+        "mark": "turn",
+        "of": "b"
+      }
+    ],
+    "mark": [
+      {
+        "placement": "below",
+        "mark": "fermata",
+        "of": "a"
+      },
+      {
+        "size": "cue",
+        "bracketed": "round",
+        "mark": "trill",
+        "of": "a"
+      },
+      {
+        "size": "large",
+        "color": "#80102030",
+        "placement": "above",
+        "smufl": "articAccentAboveRossini",
+        "order": 2,
+        "mark": "accent",
+        "of": "a"
+      },
+      {
+        "with_natural": true,
+        "mark": "accidental_mark",
+        "of": "b"
+      },
+      {
+        "placement": "below",
+        "mark": "turn",
+        "of": "b"
+      },
+      {
+        "size": "cue",
+        "placement": "above",
+        "mark": "fermata",
+        "of": "c"
+      },
+      {
+        "color": "#112233",
+        "placement": "below",
+        "mark": "fermata",
+        "of": "c"
+      },
+      {
+        "font": {
+          "size": "x_large",
+          "weight": "bold",
+          "style": "italic"
+        },
+        "size": "large",
+        "color": "#80102030",
+        "enclosure": "rectangle",
+        "mark": "string",
+        "of": "c"
+      },
+      {
+        "bracketed": "square",
+        "mark": "down_bow",
+        "of": "d"
+      },
+      {
+        "smufl": "caesuraCurved",
+        "mark": "caesura",
+        "of": "r"
+      },
+      {
+        "placement": "below",
+        "mark": "fermata",
+        "of": "bar"
+      }
+    ],
+    "fingering": [
+      {
+        "font": {
+          "size": "x_large",
+          "weight": "bold",
+          "style": "italic"
+        },
+        "size": "large",
+        "color": "#80102030",
+        "enclosure": "rectangle",
+        "bracketed": "round",
+        "entry": 1,
+        "of": "a"
+      },
+      {
+        "color": "#FF0000",
+        "entry": 2,
+        "of": "a"
+      },
+      {
+        "placement": "below",
+        "entry": 3,
+        "of": "a"
+      }
+    ],
+    "barline": [
+      {
+        "size": "large",
+        "color": "#80102030",
+        "of": "bar"
+      }
+    ]
+  },
+  "music": {
+    "measures": [
+      {
+        "barlines": [
+          {
+            "style": "light_heavy",
+            "marks": [
+              "fermata"
+            ],
+            "id": "bar"
+          }
+        ],
+        "voices": {
+          "v": [
+            {
+              "fingering": "1 5-4 3",
+              "marks": [
+                "tenuto",
+                "accent",
+                "up_bow",
+                "trill",
+                {
+                  "other_articulation": {
+                    "texts": [
+                      "x",
+                      "y"
+                    ]
+                  }
+                },
+                "fermata"
+              ],
+              "type": "4",
+              "note": "C5",
+              "id": "a"
+            },
+            {
+              "marks": [
+                "staccato",
+                {
+                  "turn": {
+                    "accidental": "sharp",
+                    "lower_accidental": "flat"
+                  }
+                },
+                {
+                  "accidental_mark": {
+                    "accidental": "sharp"
+                  }
+                }
+              ],
+              "type": "4",
+              "note": "D5",
+              "id": "b"
+            },
+            {
+              "chord": [
+                {
+                  "marks": [
+                    {
+                      "string": {
+                        "number": 2
+                      }
+                    }
+                  ],
+                  "note": "C5",
+                  "id": "c"
+                },
+                {
+                  "marks": [
+                    "down_bow"
+                  ],
+                  "note": "E5",
+                  "id": "d"
+                }
+              ],
+              "marks": [
+                "accent",
+                "fermata"
+              ],
+              "type": "4"
+            },
+            {
+              "marks": [
+                "caesura",
+                "fermata"
+              ],
+              "type": "4",
+              "note": "rest",
+              "id": "r"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

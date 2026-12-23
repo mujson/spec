@@ -1,0 +1,60 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {"v": [{"note": "C4", "type": "1"}], "w": [{"note": "C3", "type": "1"}]},
+        "directions": {
+          "rehearsal": [
+            {"id": "re", "text": "A"}
+          ],
+          "harmony": [
+            {"id": "ha", "staff": "t", "value": "C"}
+          ],
+          "figured_bass": [
+            {"id": "fi", "staff": "t", "figures": [{"number": "6"}]}
+          ],
+          "dynamic": [
+            {"id": "d1", "value": "p"},
+            {"id": "d2", "at": "1", "scope": "w", "value": "f"},
+            {"id": "d3", "at": "2", "scope": "t", "value": "p"}
+          ],
+          "text": [
+            {"id": "te", "staff": "t", "text": "arco"}
+          ],
+          "tempo": [
+            {"id": "mm", "bpm": 60}
+          ]
+        }
+      }
+    ],
+    "spans": {
+      "hairpin": [
+        {"id": "h1", "from": "m1", "to": "m1@2", "kind": "crescendo", "scope": "w"}
+      ],
+      "line": [
+        {"id": "li", "from": "m1", "to": "m1@2"}
+      ],
+      "pedal": [
+        {"id": "ped", "from": "m1", "to": "m1@end", "kind": "damper", "part": "p"}
+      ]
+    },
+    "routes": {"target": [{"id": "ta", "at": "m1", "text": "${segno}"}]}
+  }
+}

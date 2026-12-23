@@ -1,0 +1,26 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C5", "type": "8"},
+            {"id": "b", "note": "D5", "type": "16"},
+            {"id": "c", "note": "E5", "type": "16"},
+            {"id": "d", "note": "C5", "type": "4"},
+            {"note": "rest", "type": "2"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"hook": [{"of": "b", "level": 3, "color": "#336699"}]}
+}

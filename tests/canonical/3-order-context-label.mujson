@@ -1,0 +1,38 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "name": {
+          "value": "Horn"
+        },
+        "staves": [
+          {}
+        ],
+        "voices": []
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4"
+      },
+      {
+        "context": {
+          "label": [
+            {
+              "at": "2",
+              "part": "p",
+              "name": ""
+            },
+            {
+              "part": "p",
+              "name": "Oboe (${auto})"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

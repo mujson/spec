@@ -1,0 +1,40 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}, {"name": "treble", "staff": "t"}]},
+        "voices": {
+          "v": [
+            {"type": "8", "chord": [
+              {"id": "a", "staff": "t", "note": "C4"},
+              {"id": "e", "note": "E4"}
+            ]},
+            {"id": "b", "note": "D4", "type": "8"},
+            {"note": "rest", "type": "2", "dots": 1}
+          ],
+          "w": [
+            {"note": "rest", "type": "1"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"beam": [{"of": "b", "depth": 1}]}
+}

@@ -1,0 +1,21 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{}], "voices": []},
+      {"id": "q", "staves": [{}], "voices": []}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {
+          "transpose": [
+            {"part": "p", "transpose": "-M2"},
+            {"part": "q", "transpose": "+m3"}
+          ]
+        }
+      }
+    ]
+  }
+}

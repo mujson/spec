@@ -1,0 +1,35 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"tuplet": "3:2", "items": [
+              {"id": "a", "note": "C5", "type": "8"},
+              {"id": "b", "note": "D5", "type": "8"},
+              {"note": "rest", "type": "8"}
+            ]},
+            {"tuplet": "3:2", "items": [
+              {"id": "c", "note": "C5", "type": "8"},
+              {"tuplet": "3:2", "items": [
+                {"id": "d", "note": "C5", "type": "16"},
+                {"id": "e", "note": "D5", "type": "16"},
+                {"id": "f", "note": "E5", "type": "16"}
+              ]},
+              {"id": "g", "note": "D5", "type": "8"}
+            ]},
+            {"note": "rest", "type": "2"}
+          ]
+        }
+      }
+    ]
+  }
+}

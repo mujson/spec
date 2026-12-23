@@ -1,0 +1,382 @@
+{
+  "appearance": {
+    "tie": [
+      {
+        "segments": [
+          {
+            "at": "a@end"
+          }
+        ],
+        "space_length": "1/2",
+        "dash_length": "3/2",
+        "line_type": "dashed",
+        "size": "large",
+        "color": "#80102030",
+        "print_start": true,
+        "placement": "above",
+        "to": "b",
+        "of": "a"
+      },
+      {
+        "placement": "below",
+        "to": "f",
+        "of": "e"
+      }
+    ],
+    "span_end": [
+      {
+        "line_end": "up",
+        "size": "large",
+        "color": "#80102030",
+        "end": "start",
+        "of": "l1"
+      },
+      {
+        "color": "#00FF00",
+        "end": "end",
+        "of": "p2"
+      },
+      {
+        "line_end": "arrow",
+        "end": "end",
+        "of": "l1"
+      },
+      {
+        "line_end": "both",
+        "end": "end",
+        "of": "l3"
+      }
+    ],
+    "span": [
+      {
+        "line_type": "dotted",
+        "of": "hp"
+      },
+      {
+        "segments": [
+          {
+            "at": "m2"
+          },
+          {
+            "at": "m2@2"
+          }
+        ],
+        "space_length": "1/2",
+        "dash_length": "3/2",
+        "line_type": "dashed",
+        "font": {
+          "size": "x_large",
+          "weight": "bold",
+          "style": "italic"
+        },
+        "size": "large",
+        "color": "#80102030",
+        "placement": "above",
+        "language": "it",
+        "enclosure": "rectangle",
+        "spread": [
+          "*cre ",
+          "scen ",
+          "do*"
+        ],
+        "of": "l1"
+      },
+      {
+        "segments": [
+          {
+            "at": "b"
+          }
+        ],
+        "space_length": "1/2",
+        "dash_length": "3/2",
+        "line_type": "dashed",
+        "size": "large",
+        "color": "#80102030",
+        "placement": "below",
+        "of": "sl"
+      },
+      {
+        "size": "large",
+        "color": "#80102030",
+        "unbroken": true,
+        "of": "ar"
+      },
+      {
+        "enclosure": "oval",
+        "of": "ol"
+      },
+      {
+        "line_type": "wavy",
+        "font": {
+          "size": "xx_small",
+          "style": "normal"
+        },
+        "of": "gl"
+      },
+      {
+        "line_type": "wavy",
+        "of": "l2"
+      },
+      {
+        "color": "#0000FF",
+        "of": "tr"
+      }
+    ],
+    "pedal": [
+      {
+        "font": {
+          "size": "x_large",
+          "weight": "bold",
+          "style": "italic"
+        },
+        "size": "large",
+        "color": "#80102030",
+        "print_release": false,
+        "style": "sign",
+        "placement": "above",
+        "enclosure": "rectangle",
+        "of": "pe"
+      },
+      {
+        "color": "#0F0F0F",
+        "style": "bracket",
+        "of": "p2"
+      }
+    ]
+  },
+  "music": {
+    "spans": {
+      "tremolo": [
+        {
+          "slashes": 2,
+          "from": "k",
+          "id": "tr"
+        }
+      ],
+      "tie": [
+        {
+          "to": "b",
+          "from": "a"
+        },
+        {
+          "to": "f",
+          "from": "e"
+        }
+      ],
+      "slur": [
+        {
+          "to": "d",
+          "from": "a",
+          "id": "sl"
+        },
+        {
+          "to": "i",
+          "from": "h",
+          "id": "s2"
+        }
+      ],
+      "slide": [
+        {
+          "to": "j",
+          "from": "i",
+          "id": "sd"
+        }
+      ],
+      "pedal": [
+        {
+          "part": "p",
+          "kind": "soft",
+          "to": "m2",
+          "from": "m1",
+          "id": "pe"
+        },
+        {
+          "changes": [
+            {
+              "at": "m2@1"
+            }
+          ],
+          "part": "p",
+          "kind": "damper",
+          "to": "m2@2",
+          "from": "m2",
+          "id": "p2"
+        }
+      ],
+      "octave_line": [
+        {
+          "staff": "s",
+          "sign": "8va",
+          "to": "m2@end",
+          "from": "m2",
+          "id": "ol"
+        }
+      ],
+      "line": [
+        {
+          "text": "*cre scen do*",
+          "scope": "s",
+          "to": "m3",
+          "from": "m1",
+          "id": "l1"
+        },
+        {
+          "to": "m3@end",
+          "from": "m2",
+          "id": "l3"
+        },
+        {
+          "to": "m2@1",
+          "from": "m2@1",
+          "id": "l2"
+        }
+      ],
+      "hairpin": [
+        {
+          "kind": "crescendo",
+          "to": "m2@2",
+          "from": "m1",
+          "id": "hp"
+        }
+      ],
+      "glissando": [
+        {
+          "text": "gliss.",
+          "to": "j",
+          "from": "h",
+          "id": "gl"
+        }
+      ],
+      "arpeggio": [
+        {
+          "top": "g",
+          "bottom": "f",
+          "id": "ar"
+        }
+      ]
+    },
+    "measures": [
+      {
+        "directions": {
+          "text": [
+            {
+              "text": "ad lib.",
+              "staff": "s",
+              "id": "sign"
+            }
+          ]
+        },
+        "voices": {
+          "w": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "e"
+            },
+            {
+              "chord": [
+                {
+                  "note": "C4",
+                  "id": "f"
+                },
+                {
+                  "note": "E4",
+                  "id": "g"
+                }
+              ],
+              "type": "2"
+            }
+          ],
+          "v": [
+            {
+              "type": "4",
+              "note": "C5",
+              "id": "a"
+            },
+            {
+              "type": "4",
+              "note": "C5",
+              "id": "b"
+            },
+            {
+              "type": "4",
+              "note": "E5",
+              "id": "c"
+            },
+            {
+              "type": "4",
+              "note": "F5",
+              "id": "d"
+            }
+          ]
+        },
+        "context": {
+          "clef": [
+            {
+              "staff": "s",
+              "name": "treble"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "4",
+              "note": "G5",
+              "id": "h"
+            },
+            {
+              "type": "4",
+              "note": "A5",
+              "id": "i"
+            },
+            {
+              "type": "2",
+              "note": "B5",
+              "id": "j"
+            }
+          ]
+        },
+        "id": "m2"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "1",
+              "note": "C5",
+              "id": "k"
+            }
+          ]
+        },
+        "id": "m3"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "s",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

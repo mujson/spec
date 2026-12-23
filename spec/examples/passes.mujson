@@ -1,0 +1,57 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "metadata": {"title": "Passes of an open repeat and of nested repeats"},
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4", "times": [1]},
+            {"id": "b", "note": "D4", "type": "4"}
+          ]
+        },
+        "directions": {"text": [{"id": "vamp", "staff": "s", "text": "open"}]}
+      },
+      {
+        "id": "m2",
+        "voices": {"v": [{"id": "c", "note": "E4", "type": "2"}]},
+        "directions": {"dynamic": [{"scope": "s", "value": "p", "times": [2]}]}
+      },
+      {
+        "id": "m3",
+        "voices": {
+          "v": [
+            {"id": "d", "note": "F4", "type": "4", "times": [2]},
+            {"id": "e", "note": "G4", "type": "4", "times": [2], "of": ["m2", "m3"]}
+          ]
+        }
+      }
+    ],
+    "routes": {
+      "repeat": [
+        {"measures": ["m1", "m1"], "signs": ["vamp"], "rounds": "open"},
+        {"measures": ["m2", "m3"]},
+        {"measures": ["m3", "m3"]}
+      ]
+    }
+  },
+  "lyrics": {
+    "p": [
+      {
+        "words": [
+          [{"note_id": "a", "text": "A"}],
+          [{"note_id": "b", "extender": true, "text": "ha"}],
+          [{"note_id": "d", "text": "two"}],
+          [{"note_id": "e", "text": "both"}]
+        ]
+      }
+    ]
+  }
+}

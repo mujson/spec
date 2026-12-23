@@ -1,0 +1,32 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4"},
+            {"id": "b", "note": "D4", "type": "4"},
+            {"id": "c", "note": "E4", "type": "2"}
+          ]
+        },
+        "directions": {
+          "text": [
+            {"id": "vi", "staff": "s", "text": "vi-"},
+            {"id": "de", "at": "2", "staff": "s", "text": "-de"}
+          ]
+        }
+      }
+    ],
+    "omissions": [
+      {"heads": ["b"], "signs": ["vi"]}
+    ]
+  },
+  "lyrics": {"p": [{"words": [[{"note_id": "a", "extender": true, "text": "Ah"}]]}]}
+}

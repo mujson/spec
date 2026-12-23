@@ -1,0 +1,61 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4"},
+            {"space": "1"},
+            {"id": "b", "note": "D4", "type": "2"}
+          ]
+        },
+        "directions": {
+          "dynamic": [
+            {"value": "p"},
+            {"at": "2", "value": "f"}
+          ],
+          "text": [
+            {"staff": "s", "text": "arco"},
+            {"id": "t", "at": "end", "staff": "s", "text": "*più*"}
+          ]
+        }
+      },
+      {"id": "m2", "voices": {"v": [{"id": "c", "note": "C4", "type": "1"}]}}
+    ],
+    "spans": {
+      "hairpin": [
+        {"from": "m1", "to": "m1@2", "kind": "crescendo"},
+        {"from": "m1@3", "to": "m2@end", "kind": "diminuendo"}
+      ],
+      "slur": [
+        {"from": "a", "to": "b"},
+        {"from": "b", "to": "c"}
+      ]
+    }
+  },
+  "appearance": {
+    "direction": [
+      {"of": "t", "bracketed": "round"}
+    ],
+    "stem": [
+      {"of": "a", "direction": "down"},
+      {"of": "b", "direction": "up", "color": "#00AA00"}
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C#4", "type": "8", "dots": 1, "fingering": "1 5-4"},
+            {"id": "b", "note": "Dbb4", "type": "16", "cue": true},
+            {"type": "4", "graces": [
+              {"id": "g1", "staff": "t", "note": "F##4", "type": "8", "slash": true},
+              {"type": "16", "dots": 1, "marks": ["accent"], "slash": true, "chord": [{"id": "g2", "note": "A4"}, {"id": "g3", "note": "C5"}]}
+            ], "chord": [
+              {"id": "c", "staff": "t", "note": "E4", "fingering": "2"},
+              {"id": "d", "note": "G4", "cue": true},
+              {"id": "e", "staff": "s", "note": "B4"}
+            ], "tail_graces": [
+              {"id": "g4", "note": "A4", "type": "16", "dots": 1, "fingering": "3"}
+            ]},
+            {"tuplet": "3:2", "items": [
+              {"id": "t1", "note": "C5", "type": "8"},
+              {"space": "1/2"},
+              {"tuplet": "3:2", "items": [
+                {"id": "t2", "note": "D5", "type": "16", "graces": [
+                  {"id": "g5", "note": "C5", "type": "8"}
+                ]},
+                {"id": "t3", "note": "E5", "type": "8"}
+              ]}
+            ]},
+            {"id": "r", "note": "rest", "type": "4", "graces": [
+              {"id": "g6", "note": "G4", "type": "8"}
+            ]}
+          ],
+          "w": [
+            {"space": "1"},
+            {"id": "low", "staff": "s", "note": "C3", "type": "4", "tail_graces": [
+              {"id": "g7", "note": "D3", "type": "8"}
+            ]},
+            {"note": "C3", "type": "4"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "time": "2/4",
+        "voices": {
+          "v": [
+            {"type": "4", "graces": [
+              {"note": "D4", "type": "8"}
+            ], "chord": [
+              {"note": "C4", "cue": true},
+              {"note": "E4", "cue": true}
+            ]},
+            {"note": "C-1", "type": "4"}
+          ],
+          "w": [
+            {"note": "G9", "type": "2"}
+          ]
+        }
+      }
+    ]
+  }
+}

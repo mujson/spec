@@ -1,0 +1,20 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4", "voices": {"v": [{"id": "n1", "note": "C4", "type": "1"}]}},
+      {"id": "m2", "voices": {"v": [{"id": "n2", "note": "C4", "type": "1"}]}},
+      {"id": "m3", "voices": {"v": [{"id": "n3", "note": "C4", "type": "1"}]}}
+    ],
+    "routes": {
+      "jump": [
+        {"to": "start", "at": "m2@end", "times": [1, 2]},
+        {"to": "end", "at": "m2@end", "times": [2, 3]}
+      ]
+    }
+  }
+}

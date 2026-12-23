@@ -1,0 +1,29 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {"id": "s"}
+        ],
+        "ossia": [
+          {"kind": "choice", "staves": [{"id": "o", "host": "s"}]},
+          {"kind": "decoration", "staves": [{"id": "o2", "host": "s"}]}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "x", "staff": "o"},
+          {"id": "y", "staff": "o2"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "voices": {"v": [{"note": "D5", "type": "2"}], "x": [{"note": "F5", "type": "2"}]}
+      },
+      {"voices": {"y": [{"note": "E4", "type": "1"}]}}
+    ]
+  }
+}

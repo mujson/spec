@@ -1,0 +1,39 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {}
+        ],
+        "voices": []
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "id": "m2"
+      },
+      {
+        "id": "m7"
+      }
+    ],
+    "routes": {
+      "repeat": [
+        {
+          "measures": [
+            "m7",
+            "m7"
+          ]
+        },
+        {
+          "measures": [
+            "m2",
+            "m2"
+          ]
+        }
+      ]
+    }
+  }
+}

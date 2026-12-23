@@ -1,0 +1,145 @@
+{
+  "lyrics": {
+    "p": [
+      {
+        "words": [
+          [
+            {
+              "text": "la",
+              "note_id": "a"
+            },
+            {
+              "text": "lu",
+              "note_id": "b"
+            }
+          ]
+        ]
+      },
+      {
+        "words": [
+          [
+            {
+              "text": "lo",
+              "note_id": "a"
+            }
+          ]
+        ],
+        "language": "de"
+      }
+    ]
+  },
+  "appearance": {
+    "page_text": [
+      {
+        "font": {
+          "size": "x_large",
+          "weight": "bold",
+          "style": "italic"
+        },
+        "size": "large",
+        "color": "#80102030",
+        "language": "en",
+        "alignment": "left",
+        "enclosure": "rectangle",
+        "valign": "top",
+        "area": "foot",
+        "page": 2,
+        "of": "ti"
+      },
+      {
+        "alignment": "center",
+        "enclosure": "triangle",
+        "of": "co"
+      }
+    ],
+    "lyric": [
+      {
+        "size": "cue",
+        "line": 1,
+        "of": "a"
+      },
+      {
+        "font": {
+          "size": "x_large",
+          "weight": "bold",
+          "style": "italic"
+        },
+        "size": "large",
+        "color": "#80102030",
+        "placement": "above",
+        "alignment": "center",
+        "enclosure": "rectangle",
+        "bracketed": "round",
+        "line": 2,
+        "of": "a"
+      },
+      {
+        "bracketed": "square",
+        "line": 1,
+        "of": "b"
+      }
+    ]
+  },
+  "music": {
+    "measures": [
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "4",
+              "note": "C4",
+              "id": "a"
+            },
+            {
+              "type": "4",
+              "note": "D4",
+              "id": "b"
+            },
+            {
+              "type": "4",
+              "note": "E4",
+              "id": "c"
+            },
+            {
+              "type": "4",
+              "note": "F4",
+              "id": "d"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "page_texts": [
+    {
+      "text": "Title",
+      "role": "title",
+      "id": "ti"
+    },
+    {
+      "text": "N. N.",
+      "role": "composer",
+      "id": "co"
+    }
+  ],
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

@@ -1,0 +1,23 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"time": "4/4", "directions": {"text": [{"id": "t2", "staff": "s", "text": "x"}]}},
+      {
+        "voices": {
+          "v": [
+            {"id": "h", "note": "D4", "type": "4"},
+            {"id": "i", "note": "E4", "type": "4"}
+          ]
+        }
+      }
+    ],
+    "omissions": [
+      {"heads": ["h", "i"], "signs": ["t2"]}
+    ]
+  }
+}

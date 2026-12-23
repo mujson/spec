@@ -1,0 +1,43 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "metadata": {"title": "Ties over a barline and into a second ending"},
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {"v": [{"id": "a", "note": "C4", "type": "2"}]}
+      },
+      {"id": "m2", "voices": {"v": [{"id": "b", "note": "C4", "type": "2"}]}},
+      {
+        "id": "m3",
+        "voices": {"v": [{"id": "c", "note": "C4", "type": "4"}, {"note": "rest", "type": "4"}]}
+      },
+      {"id": "m4", "voices": {"v": [{"id": "d", "note": "C4", "type": "2"}]}}
+    ],
+    "spans": {
+      "tie": [
+        {"from": "a", "to": "b"},
+        {"from": "b", "to": "c"},
+        {"from": "b", "to": "d"}
+      ]
+    },
+    "routes": {
+      "repeat": [
+        {
+          "measures": ["m1", "m4"],
+          "endings": [
+            {"measures": ["m3", "m3"], "times": [1]},
+            {"measures": ["m4", "m4"], "times": [2]}
+          ]
+        }
+      ]
+    }
+  },
+  "lyrics": {"p": [{"words": [[{"note_id": "a", "text": "Ah"}]]}]}
+}

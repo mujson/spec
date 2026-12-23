@@ -1,0 +1,120 @@
+{
+  "music": {
+    "spans": {
+      "slur": [
+        {
+          "to": "b",
+          "from": "a"
+        },
+        {
+          "to": "o2",
+          "from": "o1"
+        }
+      ]
+    },
+    "measures": [
+      {
+        "voices": {
+          "x": [
+            {
+              "space": "1"
+            },
+            {
+              "type": "4",
+              "note": "G4",
+              "id": "o1"
+            },
+            {
+              "type": "4",
+              "note": "A4",
+              "id": "o2"
+            }
+          ],
+          "w": [
+            {
+              "type": "1",
+              "note": "C3"
+            }
+          ],
+          "v": [
+            {
+              "type": "4",
+              "note": "C4",
+              "id": "a"
+            },
+            {
+              "type": "4",
+              "note": "D4",
+              "id": "b"
+            },
+            {
+              "type": "4",
+              "note": "E4",
+              "id": "c"
+            },
+            {
+              "type": "4",
+              "note": "F4",
+              "id": "d"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "1",
+              "note": "D4"
+            }
+          ]
+        },
+        "id": "m2"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "s",
+            "id": "w"
+          },
+          {
+            "staff": "o",
+            "id": "x"
+          }
+        ],
+        "ossia": [
+          {
+            "staves": [
+              {
+                "host": "s",
+                "id": "o"
+              }
+            ],
+            "main_voices": [
+              "v"
+            ],
+            "text": "ossia",
+            "kind": "choice",
+            "id": "os"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

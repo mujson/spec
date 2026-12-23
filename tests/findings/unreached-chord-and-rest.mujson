@@ -1,0 +1,18 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {"v": [{"type": "1", "times": [3], "chord": [{"note": "C4"}, {"note": "E4"}]}]}
+      },
+      {"id": "m2", "voices": {"v": [{"note": "rest", "type": "1", "times": [2]}]}}
+    ],
+    "routes": {"repeat": [{"measures": ["m1", "m1"]}]}
+  }
+}

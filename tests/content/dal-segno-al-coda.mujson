@@ -1,0 +1,27 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4", "voices": {"v": [{"id": "n1", "note": "C4", "type": "1"}]}},
+      {"id": "m2", "voices": {"v": [{"id": "n2", "note": "C4", "type": "1"}]}},
+      {"id": "m3", "voices": {"v": [{"id": "n3", "note": "C4", "type": "1"}]}},
+      {"id": "m4", "voices": {"v": [{"id": "n4", "note": "C4", "type": "1"}]}},
+      {"id": "m5", "voices": {"v": [{"id": "n5", "note": "C4", "type": "1"}]}},
+      {"id": "m6", "voices": {"v": [{"id": "n6", "note": "C4", "type": "1"}]}}
+    ],
+    "routes": {
+      "target": [
+        {"id": "segno", "at": "m2", "text": "${segno}"},
+        {"id": "coda", "at": "m6", "text": "${coda}"}
+      ],
+      "jump": [
+        {"to": {"target": "coda"}, "at": "m3@end", "text": "To Coda", "times": [2]},
+        {"to": {"target": "segno"}, "at": "m5@end", "text": "D.S. al Coda"}
+      ]
+    }
+  }
+}

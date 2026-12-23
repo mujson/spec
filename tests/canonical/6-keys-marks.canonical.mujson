@@ -1,0 +1,39 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"note": "C4", "type": "4", "marks": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "fermata"]},
+            {"note": "D4", "type": "4", "marks": ["stress", "unstress", "soft_accent", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura"]},
+            {"note": "E4", "type": "4", "marks": ["up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", {"string": {"number": 3}}, "vertical_turn", "inverted_vertical_turn", "shake", "schleifer", "haydn", "let_ring"]},
+            {"note": "rest", "type": "4", "marks": ["breath_mark", "caesura", "fermata"]}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"type": "4", "marks": ["accent", {"other_articulation": {"texts": ["x", "y"]}}, {"fermata": {"shape": "short"}}], "graces": [
+              {"note": "B3", "type": "8", "marks": ["staccato", "let_ring"]}
+            ], "chord": [
+              {"note": "C4", "marks": ["open_string", {"accidental_mark": {"accidental": "sori"}}]},
+              {"note": "E4", "marks": [{"trill": {"lower_accidental": "flat", "text": "tr", "accidental": "sharp"}}]}
+            ]},
+            {"note": "D4", "type": "4", "marks": [{"mordent": {"long": true, "lower_accidental": "flat", "text": "m", "accidental": "natural", "approach": "above", "departure": "below"}}, {"other_ornament": {"text": "*orn*"}}]},
+            {"note": "E4", "type": "4", "marks": [{"turn": {"lower_accidental": "double_sharp", "accidental": "flat_flat", "slash": true}}, "delayed_turn"]},
+            {"note": "F4", "type": "4", "marks": ["inverted_turn", {"delayed_inverted_turn": {"text": "t"}}, "inverted_mordent"]}
+          ]
+        }
+      }
+    ]
+  }
+}

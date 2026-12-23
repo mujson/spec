@@ -1,0 +1,57 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "ossia": [
+          {"id": "os", "kind": "choice", "text": "facile", "staves": [{"id": "o", "host": "s"}]},
+          {"id": "o3", "kind": "decoration", "staves": [{"id": "o2", "host": "s"}]}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "x", "staff": "o"},
+          {"id": "y", "staff": "o2"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C5", "type": "2"},
+            {"id": "b", "note": "D5", "type": "2"}
+          ],
+          "x": [
+            {"id": "c", "note": "E5", "type": "2"},
+            {"id": "d", "note": "F5", "type": "2"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"note": "C5", "type": "1"}
+          ],
+          "y": [
+            {"id": "e", "note": "E4", "type": "1"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {
+    "ossia": [
+      {"of": "os", "side": "below", "print_clef": false, "print_key": false, "barline_link": "dashed", "enclosure": "rectangle", "color": "#010203", "size": "full", "font": {"style": "italic", "weight": "bold", "size": "x_large"}},
+      {"of": "o3", "size": "large"}
+    ]
+  }
+}

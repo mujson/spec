@@ -1,0 +1,19 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4", "voices": {"v": [{"note": "C4", "type": "1"}]}},
+      {"id": "m2", "voices": {"v": [{"note": "D4", "type": "1"}]}}
+    ],
+    "spans": {
+      "hairpin": [
+        {"from": "m1@end", "to": "m2@2", "kind": "crescendo", "times": [1], "of": ["m2", "m2"]}
+      ]
+    },
+    "routes": {"repeat": [{"measures": ["m1", "m1"]}, {"measures": ["m2", "m2"]}]}
+  }
+}

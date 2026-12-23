@@ -1,0 +1,51 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "2"},
+            {"id": "b", "note": "E4", "type": "2"},
+            {"id": "c", "note": "E4", "type": "4"},
+            {"id": "d", "note": "C4", "type": "8"}
+          ],
+          "w": [
+            {"tuplet": "3:2", "items": [
+              {"id": "e", "note": "C5", "type": "8"},
+              {"id": "f", "note": "D5", "type": "8"},
+              {"id": "g", "note": "E5", "type": "8"}
+            ]},
+            {"note": "rest", "type": "4"},
+            {"note": "G5", "type": "2"}
+          ]
+        }
+      },
+      {"id": "m2", "voices": {"v": [{"id": "h", "note": "C4", "type": "1"}]}}
+    ],
+    "spans": {
+      "tie": [
+        {"from": "b", "to": "c"}
+      ],
+      "tremolo": [
+        {"from": "a", "to": "b", "slashes": 2},
+        {"from": "c", "slashes": 1}
+      ]
+    }
+  }
+}

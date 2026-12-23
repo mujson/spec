@@ -1,0 +1,64 @@
+{
+  "verdict": "accept",
+  "measures": [
+    {"length": "2", "meter": "2/4", "counted": true, "number": 1},
+    {"length": "2", "meter": "2/4", "counted": true, "number": 2},
+    {"length": "2", "meter": "2/4", "counted": true, "number": 3},
+    {"length": "2", "meter": "2/4", "counted": true, "number": 4},
+    {"length": "2", "meter": "2/4", "counted": true, "number": 5},
+    {"length": "2", "meter": "2/4", "counted": true, "number": 6},
+    {"length": "2", "meter": "2/4", "counted": true, "number": 7},
+    {"length": "2", "meter": "2/4", "counted": true, "number": 8}
+  ],
+  "items": [],
+  "heads": [],
+  "repeats": [
+    {"at": "/music/routes/repeat/0", "first": 0, "last": 3, "rounds": 2, "returns": [2]}
+  ],
+  "strophic": null,
+  "passes": [],
+  "lyrics": [],
+  "ossias": [],
+  "visits": [
+    {"measure": 0, "from": "0", "to": "2", "ordinal": 1, "round": 1, "passes": [[0, 3, 1]]},
+    {"measure": 1, "from": "0", "to": "2", "ordinal": 1, "round": 1, "passes": [[0, 3, 1]]},
+    {"measure": 2, "from": "0", "to": "2", "ordinal": 1, "round": 1, "passes": [[0, 3, 1]]},
+    {"measure": 0, "from": "0", "to": "2", "ordinal": 2, "round": 1, "passes": [[0, 3, 2]]},
+    {"measure": 1, "from": "0", "to": "2", "ordinal": 2, "round": 1, "passes": [[0, 3, 2]]},
+    {"measure": 3, "from": "0", "to": "2", "ordinal": 1, "round": 1, "passes": [[0, 3, 2]]},
+    {"measure": 4, "from": "0", "to": "2", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 5, "from": "0", "to": "2", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 6, "from": "0", "to": "2", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 7, "from": "0", "to": "2", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 0, "from": "0", "to": "2", "ordinal": 3, "round": 2, "passes": [[0, 3, 2]]},
+    {"measure": 1, "from": "0", "to": "2", "ordinal": 3, "round": 2, "passes": [[0, 3, 2]]}
+  ],
+  "sounding": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "sung": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

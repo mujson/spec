@@ -1,0 +1,18 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {"v": [{"note": "C4", "type": "1"}]},
+        "directions": {"dynamic": [{"value": "p"}, {"at": "2", "value": "f", "times": [3]}]}
+      }
+    ],
+    "routes": {"repeat": [{"measures": ["m1", "m1"]}]}
+  }
+}

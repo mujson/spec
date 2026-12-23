@@ -1,0 +1,13 @@
+{
+  "rule": "page_text_area",
+  "values": [
+    {"at": "/page_texts/0", "value": "head"},
+    {"at": "/page_texts/1", "value": "head"},
+    {"at": "/page_texts/2", "value": "head"},
+    {"at": "/page_texts/3", "value": "head"},
+    {"at": "/page_texts/4", "value": "head"},
+    {"at": "/page_texts/5", "value": "foot"},
+    {"at": "/page_texts/6", "value": "head"},
+    {"at": "/page_texts/7", "value": "head"}
+  ]
+}

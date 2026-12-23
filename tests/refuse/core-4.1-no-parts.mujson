@@ -1,0 +1,5 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {"parts": [], "measures": [{"id": "m1", "time": "4/4"}]}
+}

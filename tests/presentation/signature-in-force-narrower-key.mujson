@@ -1,0 +1,44 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "s"},
+            {"name": "bass", "staff": "t"}
+          ],
+          "key": [
+            {"key": ["F#"]},
+            {"scope": "p", "key": ["Bb"]},
+            {"scope": "t", "key": []}
+          ]
+        },
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C5", "type": "1"}
+          ],
+          "w": [
+            {"id": "b", "note": "C3", "type": "1"}
+          ]
+        }
+      }
+    ]
+  }
+}

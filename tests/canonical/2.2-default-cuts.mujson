@@ -1,0 +1,52 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "voices": [
+          {
+            "id": "v",
+            "staff": "s"
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "directions": {
+          "text": [
+            {
+              "id": "t",
+              "at": "0",
+              "staff": "s",
+              "text": "words"
+            }
+          ]
+        },
+        "barlines": [
+          {
+            "at": "end",
+            "style": "light_heavy"
+          }
+        ],
+        "voices": {
+          "v": [
+            {
+              "note": "C4",
+              "type": "1"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

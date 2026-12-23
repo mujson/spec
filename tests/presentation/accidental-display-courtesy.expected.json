@@ -1,0 +1,8 @@
+{
+  "rule": "accidental_display",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": "sharp"},
+    {"at": "/music/measures/1/voices/v/0", "value": null},
+    {"at": "/music/measures/1/voices/v/1", "value": null}
+  ]
+}

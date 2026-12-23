@@ -1,0 +1,55 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      },
+      {"id": "q", "staves": [{"id": "u"}], "voices": [{"id": "x", "staff": "u"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "n1", "note": "C4", "type": "4"},
+            {"id": "n2", "note": "D4", "type": "4"},
+            {"type": "4", "chord": [
+              {"id": "n3", "note": "E4"},
+              {"id": "n4", "note": "G4"}
+            ]},
+            {"id": "n5", "note": "F4", "type": "4", "graces": [
+              {"id": "g", "note": "E4", "type": "8"}
+            ]}
+          ],
+          "w": [
+            {"id": "k", "note": "C3", "type": "2"},
+            {"id": "r", "note": "rest", "type": "2"}
+          ],
+          "x": [
+            {"id": "y", "note": "C3", "type": "1"}
+          ]
+        }
+      }
+    ]
+  },
+  "lyrics": {
+    "p": [
+      {
+        "words": [
+          [{"note_id": "n1", "text": "Glo"}, {"note_id": "n1", "text": "ria"}],
+          [{"note_id": "n3", "text": "in"}]
+        ]
+      }
+    ]
+  }
+}

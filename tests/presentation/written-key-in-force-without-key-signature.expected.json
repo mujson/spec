@@ -1,0 +1,7 @@
+{
+  "rule": "written_key_in_force",
+  "values": [
+    {"at": "/music/measures/1", "part": {"kind": "signature", "staff": "s", "offset": "0", "after_barline": false}, "value": null},
+    {"at": "/music/measures/2", "part": {"kind": "signature", "staff": "s", "offset": "0", "after_barline": false}, "value": null}
+  ]
+}

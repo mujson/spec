@@ -1,0 +1,223 @@
+{
+  "music": {
+    "measures": [
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "4",
+              "note": "C4"
+            }
+          ]
+        },
+        "align": "right",
+        "length": "1",
+        "time": "4/4",
+        "id": "m0"
+      },
+      {
+        "voices": {
+          "x": [
+            {
+              "type": "2",
+              "note": "C5"
+            },
+            {
+              "type": "2",
+              "note": "D5"
+            }
+          ],
+          "v": [
+            {
+              "type": "measure",
+              "note": "rest"
+            }
+          ]
+        },
+        "grouping": [
+          2,
+          2
+        ],
+        "text": "No. ${auto}",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "dots": 1,
+              "type": "4",
+              "note": "C4"
+            },
+            {
+              "type": "4",
+              "note": "D4"
+            }
+          ]
+        },
+        "numbered": false,
+        "number_from": 12,
+        "time": "3+2/8",
+        "id": "m2"
+      },
+      {
+        "voices": {
+          "x": [
+            {
+              "type": "2",
+              "note": "E4"
+            },
+            {
+              "type": "8",
+              "note": "F4"
+            }
+          ]
+        },
+        "numbered": true,
+        "length": "5/2",
+        "time": "2/4+3/8",
+        "id": "m3"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "breve",
+              "note": "C4"
+            }
+          ]
+        },
+        "text": "",
+        "length": "9",
+        "time": "senza_misura",
+        "id": "m4"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "1",
+              "note": "C4"
+            }
+          ]
+        },
+        "length": "5",
+        "time": "4/4",
+        "id": "m5"
+      },
+      {
+        "voices": {
+          "x": [
+            {
+              "type": "1",
+              "note": "G4"
+            }
+          ]
+        }
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "name": {
+          "abbreviation": "Cl.",
+          "text": "${auto} in B",
+          "value": "Clarinet"
+        },
+        "id": "p"
+      },
+      {
+        "voices": [
+          {
+            "staff": "q",
+            "id": "x"
+          }
+        ],
+        "staves": [
+          {
+            "id": "q"
+          },
+          {}
+        ]
+      }
+    ]
+  },
+  "page_texts": [
+    {
+      "text": "The *title*",
+      "role": "title",
+      "id": "text0"
+    },
+    {
+      "text": "The *subtitle*",
+      "role": "subtitle",
+      "id": "text1"
+    },
+    {
+      "text": "The *composer*",
+      "role": "composer",
+      "id": "text2"
+    },
+    {
+      "text": "The *lyricist*",
+      "role": "lyricist",
+      "id": "text3"
+    },
+    {
+      "text": "The *arranger*",
+      "role": "arranger",
+      "id": "text4"
+    },
+    {
+      "text": "The *rights*",
+      "role": "rights",
+      "id": "text5"
+    },
+    {
+      "text": "The *part_name*",
+      "role": "part_name",
+      "id": "text6"
+    },
+    {
+      "text": "The *other*",
+      "role": "other",
+      "id": "text7"
+    }
+  ],
+  "metadata": {
+    "rights": [
+      {
+        "text": "free",
+        "kind": "music"
+      }
+    ],
+    "creators": [
+      {
+        "text": "N. N.",
+        "role": "composer"
+      },
+      {
+        "text": "M."
+      }
+    ],
+    "source": "a book",
+    "movement_number": "1",
+    "movement_title": "I",
+    "opus": "3",
+    "work_number": "7",
+    "title": "Study",
+    "remarks": "none"
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

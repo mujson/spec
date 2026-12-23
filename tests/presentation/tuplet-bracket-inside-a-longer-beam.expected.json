@@ -1,0 +1,8 @@
+{
+  "rule": "tuplet_bracket",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "tuplet", "depth": 1}, "value": true},
+    {"at": "/music/measures/0/voices/v/1", "part": {"kind": "tuplet", "depth": 1}, "value": false},
+    {"at": "/music/measures/0/voices/v/1/items/1", "part": {"kind": "tuplet", "depth": 2}, "value": true}
+  ]
+}

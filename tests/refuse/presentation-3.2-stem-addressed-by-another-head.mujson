@@ -1,0 +1,25 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"type": "2", "chord": [
+              {"id": "a", "note": "C4"},
+              {"id": "b", "note": "E4"}
+            ]},
+            {"id": "c", "note": "D4", "type": "2"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"stem": [{"of": "b", "direction": "up"}]}
+}

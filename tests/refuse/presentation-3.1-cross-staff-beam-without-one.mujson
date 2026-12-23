@@ -1,0 +1,46 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}, {"name": "treble", "staff": "t"}]},
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "8"},
+            {"id": "b", "staff": "t", "note": "D4", "type": "8"},
+            {"id": "c", "note": "E4", "type": "8"},
+            {"id": "d", "note": "F4", "type": "8"},
+            {"note": "rest", "type": "2"}
+          ],
+          "w": [
+            {"note": "rest", "type": "1"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {
+    "beam": [
+      {"of": "b", "depth": 1}
+    ],
+    "cross_staff_beam": [
+      {"of": "c", "placement": "below"}
+    ]
+  }
+}

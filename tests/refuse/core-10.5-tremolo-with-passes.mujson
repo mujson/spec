@@ -1,0 +1,48 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "2", "times": [1]},
+            {"id": "b", "note": "E4", "type": "2"},
+            {"type": "4", "chord": [
+              {"id": "c", "note": "D4"},
+              {"id": "d", "note": "F4"}
+            ]},
+            {"id": "e", "note": "C4", "type": "4"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "f", "note": "C4", "type": "1"}
+          ],
+          "w": [
+            {"id": "g", "note": "E3", "type": "2"},
+            {"id": "h", "note": "G3", "type": "2"}
+          ]
+        }
+      }
+    ],
+    "spans": {"tremolo": [{"from": "a", "to": "b", "slashes": 2}]}
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "verdict": "accept",
+  "measures": [
+    {"length": "4", "meter": "4/4", "counted": true, "number": 1},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 2},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 3}
+  ],
+  "items": [
+    {"at": "/music/measures/0/voices/v/0", "onset": "0", "duration": "4"},
+    {"at": "/music/measures/0/voices/w/0", "onset": "0", "duration": "4"},
+    {"at": "/music/measures/0/voices/x/0", "onset": "0", "duration": "1"},
+    {"at": "/music/measures/0/voices/x/1", "onset": "1", "duration": "1"},
+    {"at": "/music/measures/1/voices/v/0", "onset": "0", "duration": "4"},
+    {"at": "/music/measures/1/voices/w/0", "onset": "0", "duration": "4"},
+    {"at": "/music/measures/2/voices/v/0", "onset": "0", "duration": "2"},
+    {"at": "/music/measures/2/voices/v/1", "onset": "2", "duration": "2"},
+    {"at": "/music/measures/2/voices/w/0", "onset": "0", "duration": "4"},
+    {"at": "/music/measures/2/voices/x/0", "onset": "0", "duration": "1"},
+    {"at": "/music/measures/2/voices/x/1", "onset": "1", "duration": "1"}
+  ],
+  "heads": [
+    {"at": "/music/measures/0/voices/v/0", "staff": "s", "midi": 60},
+    {"at": "/music/measures/0/voices/w/0", "staff": "t", "midi": 48},
+    {"at": "/music/measures/0/voices/x/1", "staff": "o", "midi": 67},
+    {"at": "/music/measures/1/voices/v/0", "staff": "s", "midi": 60},
+    {"at": "/music/measures/1/voices/w/0", "staff": "t", "midi": 48},
+    {"at": "/music/measures/2/voices/v/0", "staff": "s", "midi": 60},
+    {"at": "/music/measures/2/voices/v/1", "staff": "s", "midi": 60},
+    {"at": "/music/measures/2/voices/w/0", "staff": "t", "midi": 48},
+    {"at": "/music/measures/2/voices/x/1", "staff": "o", "midi": 67}
+  ],
+  "repeats": [],
+  "strophic": null,
+  "passes": [
+    {"at": "/music/measures/0/voices/v/0", "of": null, "times": [1]},
+    {"at": "/music/measures/0/voices/w/0", "of": null, "times": [1]},
+    {"at": "/music/measures/0/voices/x/1", "of": null, "times": [1]},
+    {"at": "/music/measures/1/voices/v/0", "of": null, "times": [1]},
+    {"at": "/music/measures/1/voices/w/0", "of": null, "times": [1]},
+    {"at": "/music/measures/2/voices/v/0", "of": null, "times": [1]},
+    {"at": "/music/measures/2/voices/v/1", "of": null, "times": [1]},
+    {"at": "/music/measures/2/voices/w/0", "of": null, "times": [1]},
+    {"at": "/music/measures/2/voices/x/1", "of": null, "times": [1]}
+  ],
+  "lyrics": [],
+  "ossias": [
+    {"at": "/music/parts/0/ossia/0", "from": [0, "1"], "to": [2, "2"], "main_voices": null}
+  ],
+  "visits": [
+    {"measure": 0, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 1, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 2, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []}
+  ],
+  "sounding": [
+    ["/music/measures/0/voices/v/0", "/music/measures/0/voices/w/0"],
+    ["/music/measures/1/voices/v/0", "/music/measures/1/voices/w/0"],
+    ["/music/measures/2/voices/v/0", "/music/measures/2/voices/v/1", "/music/measures/2/voices/w/0"]
+  ],
+  "sung": [
+    [],
+    [],
+    []
+  ]
+}

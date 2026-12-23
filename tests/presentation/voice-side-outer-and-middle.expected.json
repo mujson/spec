@@ -1,0 +1,9 @@
+{
+  "rule": "voice_side",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": "above"},
+    {"at": "/music/measures/0/voices/v/1", "value": null},
+    {"at": "/music/measures/0/voices/w/0", "value": "below"},
+    {"at": "/music/measures/0/voices/x/0", "value": "below"}
+  ]
+}

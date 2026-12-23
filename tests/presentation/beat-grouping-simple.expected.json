@@ -1,0 +1,10 @@
+{
+  "rule": "beat_grouping",
+  "values": [
+    {"at": "/music/measures/0", "value": [1, 1, 1, 1]},
+    {"at": "/music/measures/1", "value": [1, 1, 1]},
+    {"at": "/music/measures/2", "value": [1, 1]},
+    {"at": "/music/measures/3", "value": [1]},
+    {"at": "/music/measures/4", "value": [1, 1, 1]}
+  ]
+}

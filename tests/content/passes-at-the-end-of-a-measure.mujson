@@ -1,0 +1,24 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {"v": [{"id": "a", "note": "C4", "type": "1"}]},
+        "directions": {"text": [{"id": "t", "at": "end", "staff": "s", "text": "words"}]}
+      },
+      {"id": "m2", "voices": {"v": [{"id": "b", "note": "D4", "type": "1"}]}},
+      {"id": "m3", "voices": {"v": [{"id": "c", "note": "E4", "type": "1"}]}}
+    ],
+    "spans": {"hairpin": [{"from": "m1@end", "to": "m2@2", "kind": "crescendo"}]},
+    "routes": {"repeat": [{"measures": ["m1", "m1"], "rounds": 3}]},
+    "omissions": [
+      {"from": "m1@end", "to": "m3", "signs": ["t"], "voices": ["v"], "times": [1]}
+    ]
+  }
+}

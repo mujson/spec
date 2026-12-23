@@ -1,0 +1,6 @@
+{
+  "rule": "unpitched_staff_position",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": "C5"}
+  ]
+}

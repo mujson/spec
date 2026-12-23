@@ -1,0 +1,40 @@
+{
+  "verdict": "accept",
+  "measures": [
+    {"length": "4", "meter": "4/4", "counted": true, "number": 1},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 2}
+  ],
+  "items": [
+    {"at": "/music/measures/0/voices/v/0", "onset": "0", "duration": "2"},
+    {"at": "/music/measures/0/voices/v/1", "onset": "2", "duration": "2"},
+    {"at": "/music/measures/1/voices/v/0", "onset": "0", "duration": "4"}
+  ],
+  "heads": [
+    {"at": "/music/measures/0/voices/v/0", "staff": "s", "midi": 60},
+    {"at": "/music/measures/0/voices/v/1", "staff": "s", "midi": 64},
+    {"at": "/music/measures/1/voices/v/0", "staff": "s", "midi": 60}
+  ],
+  "repeats": [],
+  "strophic": null,
+  "passes": [
+    {"at": "/music/measures/0/voices/v/0", "of": null, "times": [1]},
+    {"at": "/music/measures/0/voices/v/1", "of": null, "times": [1]},
+    {"at": "/music/measures/1/voices/v/0", "of": null, "times": [1]}
+  ],
+  "lyrics": [
+    {"at": "/lyrics/p/0/words/0/0", "passes": [1], "extender_end": null}
+  ],
+  "ossias": [],
+  "visits": [
+    {"measure": 0, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 1, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []}
+  ],
+  "sounding": [
+    ["/music/measures/0/voices/v/0", "/music/measures/0/voices/v/1"],
+    ["/music/measures/1/voices/v/0"]
+  ],
+  "sung": [
+    [{"at": "/lyrics/p/0/words/0/0", "from": "0", "to": "8"}],
+    []
+  ]
+}

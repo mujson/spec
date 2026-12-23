@@ -1,0 +1,7 @@
+{
+  "rule": "stem_direction",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": "up"},
+    {"at": "/music/measures/0/voices/v/1", "value": "up"}
+  ]
+}

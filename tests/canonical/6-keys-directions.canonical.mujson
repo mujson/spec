@@ -1,0 +1,101 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4"},
+            {"id": "b", "note": "D4", "type": "4"},
+            {"id": "c", "note": "E4", "type": "4"},
+            {"id": "d", "note": "F4", "type": "4"}
+          ]
+        },
+        "directions": {
+          "rehearsal": [
+            {"id": "ra", "text": "A"}
+          ],
+          "harmony": [
+            {"id": "h", "staff": "s", "value": "Cmaj7(add2,b9)/E", "text": "${auto} *(arp.)*"},
+            {"at": "2", "staff": "s", "value": "N.C."},
+            {"at": "3", "staff": "s", "value": "F#m7b5", "times": [2]}
+          ],
+          "figured_bass": [
+            {"id": "fb", "staff": "t", "figures": [{"prefix": "#", "number": "6", "suffix": "+", "extend": "start"}, {"number": "4"}]},
+            {"at": "1", "staff": "t", "times": [2], "figures": [{"extend": "stop"}]}
+          ],
+          "dynamic": [
+            {"id": "dy", "scope": "p", "value": "mf", "text": "${auto} *dolce*"},
+            {"at": "1", "scope": "s", "value": "sfz"},
+            {"at": "2", "scope": "w", "value": "pp", "times": [2]},
+            {"at": "3", "value": "ff"},
+            {"return_to": "dy", "at": "end", "scope": "p", "text": "come prima"}
+          ],
+          "text": [
+            {"id": "tx", "staff": "s", "text": "pizz."},
+            {"at": "end", "staff": "t", "text": "**fine**", "times": [2]}
+          ],
+          "tempo": [
+            {"id": "te", "text": "Allegro (${auto})", "bpm": 120},
+            {"at": "1", "beat": "4.", "bpm": 72.5},
+            {"at": "2", "equals": "8.."},
+            {"at": "3", "text": "rit.", "times": [2]},
+            {"return_to": "te", "at": "end", "text": "a tempo"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "e", "note": "C4", "type": "4"},
+            {"id": "f", "note": "D4", "type": "4"}
+          ]
+        },
+        "directions": {
+          "rehearsal": [
+            {"at": "1", "text": "B", "times": [1], "of": ["m1", "m2"]}
+          ],
+          "harmony": [
+            {"staff": "s", "value": "C", "times": [2], "of": ["m1", "m2"]}
+          ],
+          "figured_bass": [
+            {"staff": "t", "times": [2], "of": ["m1", "m2"], "figures": [{"number": "6"}]}
+          ],
+          "dynamic": [
+            {"value": "p", "times": [1], "of": ["m1", "m2"]}
+          ],
+          "text": [
+            {"staff": "s", "text": "x", "times": [1, 2], "of": ["m1", "m2"]}
+          ],
+          "tempo": [
+            {"bpm": 60, "times": [2], "of": ["m1", "m2"]}
+          ]
+        }
+      }
+    ],
+    "spans": {
+      "hairpin": [
+        {"id": "hp", "from": "m1", "to": "m1@2", "kind": "crescendo", "niente": true},
+        {"from": "m1@end", "to": "m2@1", "kind": "diminuendo", "scope": "s", "times": [2], "of": ["m1", "m2"]}
+      ]
+    },
+    "routes": {"repeat": [{"measures": ["m1", "m2"]}]}
+  }
+}

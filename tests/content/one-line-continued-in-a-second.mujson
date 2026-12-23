@@ -1,0 +1,19 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4", "voices": {"v": [{"id": "n1", "note": "C4", "type": "1"}]}},
+      {"id": "m2", "voices": {"v": [{"id": "n2", "note": "C4", "type": "1"}]}}
+    ]
+  },
+  "lyrics": {
+    "p": [
+      {"words": [[{"note_id": "n1", "text": "one"}]]},
+      {"words": [[{"note_id": "n2", "text": "two"}]]}
+    ]
+  }
+}

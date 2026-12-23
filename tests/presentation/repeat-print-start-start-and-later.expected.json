@@ -1,0 +1,7 @@
+{
+  "rule": "repeat_print_start",
+  "values": [
+    {"at": "/music/routes/repeat/0", "value": false},
+    {"at": "/music/routes/repeat/1", "value": true}
+  ]
+}

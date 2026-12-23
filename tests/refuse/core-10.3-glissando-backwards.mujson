@@ -1,0 +1,35 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "2"},
+            {"id": "b", "note": "D4", "type": "2"}
+          ],
+          "w": [
+            {"id": "c", "note": "E4", "type": "2"},
+            {"id": "d", "note": "F4", "type": "2"}
+          ]
+        }
+      }
+    ],
+    "spans": {"glissando": [{"from": "b", "to": "a"}], "voice_leading": [{"from": "a", "to": "d"}]}
+  }
+}

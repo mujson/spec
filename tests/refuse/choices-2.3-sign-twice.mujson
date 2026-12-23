@@ -1,0 +1,76 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "2"},
+            {"id": "b", "note": "D4", "type": "2"}
+          ],
+          "w": [
+            {"id": "k", "note": "C3", "type": "1"}
+          ]
+        },
+        "directions": {
+          "text": [
+            {"id": "vi", "staff": "s", "text": "vi-"},
+            {"id": "de", "at": "2", "staff": "s", "text": "-de"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "c", "note": "E4", "type": "2"},
+            {"id": "d", "note": "F4", "type": "2"}
+          ],
+          "w": [
+            {"id": "l", "note": "D3", "type": "1"}
+          ]
+        }
+      },
+      {
+        "id": "m3",
+        "voices": {
+          "v": [
+            {"id": "e", "note": "G4", "type": "1"}
+          ],
+          "w": [
+            {"id": "m", "note": "E3", "type": "1"}
+          ]
+        }
+      },
+      {
+        "id": "m4",
+        "voices": {
+          "v": [
+            {"id": "f", "note": "A4", "type": "1"}
+          ],
+          "w": [
+            {"id": "n", "note": "F3", "type": "1"}
+          ]
+        }
+      }
+    ],
+    "omissions": [
+      {"from": "m1", "to": "m2", "signs": ["vi", "vi"], "voices": ["v", "w"]}
+    ]
+  }
+}

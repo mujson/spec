@@ -1,0 +1,28 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "name": {"value": "Horn", "text": "Horn"},
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "length": "4",
+        "numbered": true,
+        "voices": {"v": [{"id": "a", "staff": "s", "note": "C4", "type": "1"}]}
+      }
+    ]
+  },
+  "appearance": {"stem": [{"of": "a", "direction": "none"}]}
+}

@@ -1,0 +1,105 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C5", "type": "8", "dots": 1},
+            {"id": "b", "note": "D5", "type": "16"},
+            {"id": "c", "note": "F#5", "type": "4", "graces": [
+              {"id": "g1", "note": "G5", "type": "16"},
+              {"id": "g2", "note": "A5", "type": "16"}
+            ]},
+            {"id": "r", "note": "rest", "type": "4"},
+            {"id": "d", "note": "Gb5", "type": "8"},
+            {"id": "e", "note": "C5", "type": "8"}
+          ],
+          "w": [
+            {"id": "f", "note": "C4", "type": "4"},
+            {"id": "q", "note": "rest", "type": "4"},
+            {"id": "h", "note": "E4", "type": "2"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "i", "note": "C5", "type": "32"},
+            {"id": "j", "note": "D5", "type": "32"},
+            {"id": "k", "note": "D5", "type": "32"},
+            {"id": "l", "note": "E5", "type": "32"},
+            {"id": "m", "note": "F5", "type": "8"},
+            {"id": "n", "note": "B4", "type": "4"},
+            {"id": "o", "note": "D5", "type": "2"}
+          ],
+          "w": [
+            {"id": "u", "note": "E4", "type": "2"},
+            {"id": "t", "note": "B3", "type": "2"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {
+    "accidental": [
+      {"of": "a", "courtesy": true},
+      {"of": "c", "courtesy": true, "bracketed": "round", "position": "above", "with_natural": true, "color": "#80102030", "size": "large"},
+      {"of": "d", "bracketed": "square", "smufl": "accidentalFlat"}
+    ],
+    "beam": [
+      {"of": "b", "depth": 1, "color": "#80102030", "size": "large"},
+      {"of": "g2", "depth": 0},
+      {"of": "e", "depth": 0}
+    ],
+    "dot": [
+      {"of": "a", "placement": "below", "color": "#80102030", "size": "large"}
+    ],
+    "event": [
+      {"of": "g1", "size": "full"},
+      {"of": "q", "color": "#000000"},
+      {"of": "d", "color": "#80102030", "size": "large"}
+    ],
+    "hook": [
+      {"of": "b", "level": 2, "side": "left", "color": "#80102030", "size": "large"}
+    ],
+    "notehead": [
+      {"of": "a", "smufl": "noteheadBlack", "bracketed": "square", "color": "#80102030", "size": "large"},
+      {"of": "g1", "shape": "x"},
+      {"of": "c", "shape": "diamond", "filled": false},
+      {"of": "h", "filled": true}
+    ],
+    "position": [
+      {"of": "q", "pitch": "E4"},
+      {"of": "r", "pitch": "B4"}
+    ],
+    "rest": [
+      {"of": "q", "size": "cue"},
+      {"of": "r", "bracketed": "round", "color": "#80102030", "size": "large"}
+    ],
+    "shared_stem": [
+      {"items": ["o", "t"], "direction": "up", "color": "#80102030", "size": "large"}
+    ],
+    "stem": [
+      {"of": "a", "direction": "up", "color": "#80102030", "size": "large"},
+      {"of": "h", "direction": "none"}
+    ]
+  }
+}

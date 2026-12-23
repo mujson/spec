@@ -1,0 +1,28 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": []}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "s"},
+            {"name": "bass", "at": "0", "staff": "s"},
+            {"name": "alto", "at": "2", "staff": "s"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {
+    "clef": [
+      {"of": "m1@0", "staff": "s", "smufl": "fClefFrench"},
+      {"of": "m1@2", "staff": "s", "size": "cue"}
+    ]
+  }
+}

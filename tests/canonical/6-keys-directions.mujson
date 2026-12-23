@@ -1,0 +1,325 @@
+{
+  "music": {
+    "routes": {
+      "repeat": [
+        {
+          "measures": [
+            "m1",
+            "m2"
+          ]
+        }
+      ]
+    },
+    "spans": {
+      "hairpin": [
+        {
+          "niente": true,
+          "kind": "crescendo",
+          "to": "m1@2",
+          "from": "m1",
+          "id": "hp"
+        },
+        {
+          "of": [
+            "m1",
+            "m2"
+          ],
+          "times": [
+            2
+          ],
+          "scope": "s",
+          "kind": "diminuendo",
+          "to": "m2@1",
+          "from": "m1@end"
+        }
+      ]
+    },
+    "measures": [
+      {
+        "directions": {
+          "tempo": [
+            {
+              "bpm": 120,
+              "text": "Allegro (${auto})",
+              "id": "te"
+            },
+            {
+              "bpm": 72.5,
+              "beat": "4.",
+              "at": "1"
+            },
+            {
+              "equals": "8..",
+              "at": "2"
+            },
+            {
+              "times": [
+                2
+              ],
+              "text": "rit.",
+              "at": "3"
+            },
+            {
+              "text": "a tempo",
+              "at": "end",
+              "return_to": "te"
+            }
+          ],
+          "text": [
+            {
+              "text": "pizz.",
+              "staff": "s",
+              "id": "tx"
+            },
+            {
+              "times": [
+                2
+              ],
+              "text": "**fine**",
+              "staff": "t",
+              "at": "end"
+            }
+          ],
+          "dynamic": [
+            {
+              "text": "${auto} *dolce*",
+              "value": "mf",
+              "scope": "p",
+              "id": "dy"
+            },
+            {
+              "value": "sfz",
+              "scope": "s",
+              "at": "1"
+            },
+            {
+              "times": [
+                2
+              ],
+              "value": "pp",
+              "scope": "w",
+              "at": "2"
+            },
+            {
+              "value": "ff",
+              "at": "3"
+            },
+            {
+              "text": "come prima",
+              "scope": "p",
+              "at": "end",
+              "return_to": "dy"
+            }
+          ],
+          "figured_bass": [
+            {
+              "figures": [
+                {
+                  "extend": "start",
+                  "suffix": "+",
+                  "number": "6",
+                  "prefix": "#"
+                },
+                {
+                  "number": "4"
+                }
+              ],
+              "staff": "t",
+              "id": "fb"
+            },
+            {
+              "figures": [
+                {
+                  "extend": "stop"
+                }
+              ],
+              "times": [
+                2
+              ],
+              "staff": "t",
+              "at": "1"
+            }
+          ],
+          "harmony": [
+            {
+              "text": "${auto} *(arp.)*",
+              "value": "Cmaj7(add2,b9)/E",
+              "staff": "s",
+              "id": "h"
+            },
+            {
+              "value": "N.C.",
+              "staff": "s",
+              "at": "2"
+            },
+            {
+              "times": [
+                2
+              ],
+              "value": "F#m7b5",
+              "staff": "s",
+              "at": "3"
+            }
+          ],
+          "rehearsal": [
+            {
+              "text": "A",
+              "id": "ra"
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "type": "4",
+              "note": "C4",
+              "id": "a"
+            },
+            {
+              "type": "4",
+              "note": "D4",
+              "id": "b"
+            },
+            {
+              "type": "4",
+              "note": "E4",
+              "id": "c"
+            },
+            {
+              "type": "4",
+              "note": "F4",
+              "id": "d"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "directions": {
+          "tempo": [
+            {
+              "of": [
+                "m1",
+                "m2"
+              ],
+              "times": [
+                2
+              ],
+              "bpm": 60
+            }
+          ],
+          "text": [
+            {
+              "of": [
+                "m1",
+                "m2"
+              ],
+              "times": [
+                1,
+                2
+              ],
+              "text": "x",
+              "staff": "s"
+            }
+          ],
+          "dynamic": [
+            {
+              "of": [
+                "m1",
+                "m2"
+              ],
+              "times": [
+                1
+              ],
+              "value": "p"
+            }
+          ],
+          "figured_bass": [
+            {
+              "figures": [
+                {
+                  "number": "6"
+                }
+              ],
+              "of": [
+                "m1",
+                "m2"
+              ],
+              "times": [
+                2
+              ],
+              "staff": "t"
+            }
+          ],
+          "harmony": [
+            {
+              "of": [
+                "m1",
+                "m2"
+              ],
+              "times": [
+                2
+              ],
+              "value": "C",
+              "staff": "s"
+            }
+          ],
+          "rehearsal": [
+            {
+              "of": [
+                "m1",
+                "m2"
+              ],
+              "times": [
+                1
+              ],
+              "text": "B",
+              "at": "1"
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "type": "4",
+              "note": "C4",
+              "id": "e"
+            },
+            {
+              "type": "4",
+              "note": "D4",
+              "id": "f"
+            }
+          ]
+        },
+        "id": "m2"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "t",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          },
+          {
+            "id": "t"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

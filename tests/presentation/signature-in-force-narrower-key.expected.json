@@ -1,0 +1,7 @@
+{
+  "rule": "signature_in_force",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": {"clef": "treble", "octave": 0, "key": ["Bb"]}},
+    {"at": "/music/measures/0/voices/w/0", "value": {"clef": "bass", "octave": 0, "key": []}}
+  ]
+}

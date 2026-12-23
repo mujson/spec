@@ -1,0 +1,8 @@
+{
+  "rule": "time_form",
+  "values": [
+    {"at": "/music/measures/0", "value": "fraction"},
+    {"at": "/music/measures/2", "value": "none"},
+    {"at": "/music/measures/3", "value": "fraction"}
+  ]
+}

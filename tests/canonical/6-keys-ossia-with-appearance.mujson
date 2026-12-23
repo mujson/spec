@@ -1,0 +1,134 @@
+{
+  "appearance": {
+    "ossia": [
+      {
+        "font": {
+          "size": "x_large",
+          "weight": "bold",
+          "style": "italic"
+        },
+        "size": "full",
+        "color": "#010203",
+        "enclosure": "rectangle",
+        "barline_link": "dashed",
+        "print_key": false,
+        "print_clef": false,
+        "side": "below",
+        "of": "os"
+      },
+      {
+        "size": "large",
+        "of": "o3"
+      }
+    ]
+  },
+  "music": {
+    "measures": [
+      {
+        "voices": {
+          "x": [
+            {
+              "type": "2",
+              "note": "E5",
+              "id": "c"
+            },
+            {
+              "type": "2",
+              "note": "F5",
+              "id": "d"
+            }
+          ],
+          "v": [
+            {
+              "type": "2",
+              "note": "C5",
+              "id": "a"
+            },
+            {
+              "type": "2",
+              "note": "D5",
+              "id": "b"
+            }
+          ]
+        },
+        "context": {
+          "clef": [
+            {
+              "staff": "s",
+              "name": "treble"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "y": [
+            {
+              "type": "1",
+              "note": "E4",
+              "id": "e"
+            }
+          ],
+          "v": [
+            {
+              "type": "1",
+              "note": "C5"
+            }
+          ]
+        },
+        "id": "m2"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "o",
+            "id": "x"
+          },
+          {
+            "staff": "o2",
+            "id": "y"
+          }
+        ],
+        "ossia": [
+          {
+            "staves": [
+              {
+                "host": "s",
+                "id": "o"
+              }
+            ],
+            "text": "facile",
+            "kind": "choice",
+            "id": "os"
+          },
+          {
+            "staves": [
+              {
+                "host": "s",
+                "id": "o2"
+              }
+            ],
+            "kind": "decoration",
+            "id": "o3"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

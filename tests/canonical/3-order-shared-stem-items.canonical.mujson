@@ -1,0 +1,25 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}, {"id": "w", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"note": "E5", "type": "2"},
+            {"id": "b", "note": "D5", "type": "2"}
+          ],
+          "w": [
+            {"note": "C5", "type": "2"},
+            {"id": "d", "note": "B4", "type": "2"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"shared_stem": [{"items": ["b", "d"]}]}
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {"v": [{"note": "C4", "type": "1"}]},
+        "directions": {
+          "text": [
+            {"id": "t1", "staff": "s", "text": "words"},
+            {"id": "t2", "staff": "s", "text": "more"}
+          ],
+          "tempo": [
+            {"id": "te", "at": "2", "text": "rit."}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"direction": [{"of": "te", "order": 1}]}
+}

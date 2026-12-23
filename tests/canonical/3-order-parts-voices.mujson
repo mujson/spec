@@ -1,0 +1,48 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "ossia": [
+          {
+            "kind": "decoration",
+            "staves": [
+              {
+                "id": "o",
+                "host": "s"
+              }
+            ]
+          }
+        ],
+        "voices": [
+          {
+            "id": "x",
+            "staff": "o"
+          },
+          {
+            "staff": "s"
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "voices": {
+          "x": [
+            {
+              "note": "rest",
+              "type": "4"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {}
+        ],
+        "voices": []
+      },
+      {
+        "id": "q",
+        "staves": [
+          {}
+        ],
+        "voices": []
+      },
+      {
+        "id": "r",
+        "staves": [
+          {}
+        ],
+        "voices": []
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4"
+      }
+    ]
+  },
+  "appearance": {
+    "part_group": [
+      {
+        "parts": [
+          "p",
+          "q"
+        ],
+        "symbol": "brace"
+      },
+      {
+        "parts": [
+          "p",
+          "q",
+          "r"
+        ],
+        "symbol": "bracket"
+      }
+    ]
+  }
+}

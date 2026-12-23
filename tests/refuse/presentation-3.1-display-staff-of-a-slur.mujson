@@ -1,0 +1,43 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "2"},
+            {"id": "b", "note": "D4", "type": "2"}
+          ],
+          "w": [
+            {"note": "C3", "type": "1"}
+          ]
+        }
+      }
+    ],
+    "spans": {
+      "hairpin": [
+        {"id": "h", "from": "m1", "to": "m1@2", "kind": "crescendo"}
+      ],
+      "slur": [
+        {"id": "sl", "from": "a", "to": "b"}
+      ]
+    }
+  },
+  "appearance": {"display_staff": [{"of": "sl", "staff": "t"}]}
+}

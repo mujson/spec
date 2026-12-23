@@ -1,0 +1,6 @@
+{
+  "rule": "beam_hooks",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0/items/1", "part": {"kind": "beam_hook", "level": 2}, "value": "left"}
+  ]
+}

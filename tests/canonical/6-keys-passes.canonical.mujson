@@ -1,0 +1,84 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4", "times": [2], "of": ["m1", "m3"]},
+            {"id": "b", "note": "D4", "type": "4", "times": [1, 3]},
+            {"type": "4", "dots": 1, "times": [2], "of": ["m1", "m3"], "graces": [
+              {"note": "D4", "type": "8"}
+            ], "chord": [
+              {"id": "c", "note": "E4"},
+              {"id": "e", "note": "G4"}
+            ]},
+            {"note": "rest", "type": "8", "times": [1]}
+          ],
+          "w": [
+            {"type": "2", "times": [1], "chord": [
+              {"note": "C3"},
+              {"note": "E3"}
+            ]},
+            {"note": "C3", "type": "2"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "f", "note": "F4", "type": "2", "times": [2], "of": ["m2", "m2"]},
+            {"id": "g", "note": "G4", "type": "2", "times": [1], "of": ["m1", "m3"]}
+          ]
+        },
+        "directions": {"text": [{"id": "vi", "staff": "s", "text": "ad lib."}]}
+      },
+      {
+        "id": "m3",
+        "voices": {
+          "v": [
+            {"id": "h", "note": "C4", "type": "4"},
+            {"id": "i", "note": "D4", "type": "4"}
+          ]
+        }
+      },
+      {
+        "id": "m4",
+        "voices": {
+          "v": [
+            {"id": "j", "note": "C4", "type": "4", "times": [1]},
+            {"id": "k", "note": "D4", "type": "4", "times": [2]}
+          ]
+        }
+      }
+    ],
+    "routes": {
+      "repeat": [
+        {"measures": ["m1", "m3"], "rounds": 3},
+        {"measures": ["m2", "m2"]}
+      ],
+      "jump": [
+        {"to": "start", "at": "m4@end", "replica": "con"}
+      ]
+    },
+    "omissions": [
+      {"from": "m2", "to": "m2@2", "signs": ["vi"], "voices": ["v"], "times": [1], "of": ["m1", "m3"]}
+    ]
+  }
+}

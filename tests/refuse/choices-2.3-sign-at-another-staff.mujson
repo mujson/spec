@@ -1,0 +1,42 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "1"}
+          ],
+          "w": [
+            {"id": "k", "note": "C3", "type": "1"}
+          ]
+        },
+        "directions": {
+          "text": [
+            {"id": "up", "staff": "s", "text": "words"},
+            {"id": "low", "staff": "t", "text": "words"}
+          ]
+        }
+      }
+    ],
+    "omissions": [
+      {"heads": ["a"], "signs": ["low"]}
+    ]
+  }
+}

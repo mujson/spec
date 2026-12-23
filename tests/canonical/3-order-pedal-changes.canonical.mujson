@@ -1,0 +1,19 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{}], "voices": []}
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4"},
+      {"id": "m2"}
+    ],
+    "spans": {
+      "pedal": [
+        {"id": "pe", "from": "m1", "to": "m2@1", "kind": "damper", "part": "p", "changes": [{"at": "m1@2"}, {"at": "m2"}]}
+      ]
+    }
+  },
+  "appearance": {"pedal": [{"of": "pe", "style": "bracket"}]}
+}

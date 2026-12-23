@@ -1,0 +1,23 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "snare_drum", "type": "2"},
+            {"id": "b", "note": "snare_drum", "type": "4"},
+            {"note": "rest", "type": "4"}
+          ]
+        }
+      }
+    ],
+    "spans": {"tremolo": [{"from": "a", "to": "b", "slashes": 2}]}
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "voices": [
+          {
+            "id": "v",
+            "staff": "s"
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {
+              "name": "treble",
+              "staff": "s",
+              "octave": 0,
+              "after_graces": false
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "note": "C4",
+              "type": "1",
+              "dots": 0,
+              "cue": false
+            }
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {
+              "note": "D4",
+              "type": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "routes": {
+      "jump": [
+        {
+          "to": "start",
+          "optional": false,
+          "at": "m2@end",
+          "times": [
+            1
+          ],
+          "replica": "senza"
+        }
+      ]
+    }
+  }
+}

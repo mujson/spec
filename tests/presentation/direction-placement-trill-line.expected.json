@@ -1,0 +1,7 @@
+{
+  "rule": "direction_placement",
+  "values": [
+    {"at": "/music/spans/line/0", "value": "above"},
+    {"at": "/music/spans/line/1", "value": "below"}
+  ]
+}

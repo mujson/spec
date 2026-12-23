@@ -1,0 +1,7 @@
+{
+  "rule": "tie_start_visible",
+  "values": [
+    {"at": "/music/spans/tie/0", "value": true},
+    {"at": "/music/spans/tie/1", "value": false}
+  ]
+}

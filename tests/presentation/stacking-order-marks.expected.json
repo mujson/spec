@@ -1,0 +1,11 @@
+{
+  "rule": "stacking_order",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "fingering", "side": "above"}, "value": 4},
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "accent", "side": "above"}, "value": 3},
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "fermata", "side": "above"}, "value": 1},
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "staccato", "side": "above"}, "value": 2},
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "trill", "side": "above"}, "value": 6},
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "up_bow", "side": "above"}, "value": 5}
+  ]
+}

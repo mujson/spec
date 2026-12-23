@@ -1,0 +1,79 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "metadata": {"title": "An ossia, cue notes, graces and a tuplet"},
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "ossia": [
+          {"id": "easy", "kind": "choice", "staves": [{"id": "o", "host": "s"}]}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "c", "staff": "s"},
+          {"id": "x", "staff": "o"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"type": "4", "graces": [
+              {"id": "g1", "note": "B4", "type": "16"},
+              {"id": "g2", "note": "C5", "type": "16"}
+            ], "chord": [
+              {"id": "low", "note": "G4", "cue": true},
+              {"id": "high", "note": "D5"}
+            ], "tail_graces": [
+              {"id": "t", "note": "C5", "type": "16"}
+            ]},
+            {"tuplet": "3:2", "items": [
+              {"id": "n1", "note": "B4", "type": "8"},
+              {"space": "1/2"},
+              {"id": "n3", "note": "G4", "type": "8"}
+            ]}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "n4", "note": "A4", "type": "4"},
+            {"id": "n5", "note": "B4", "type": "4"}
+          ],
+          "c": [
+            {"space": "1"},
+            {"id": "q", "note": "E4", "type": "4", "cue": true, "graces": [
+              {"id": "h", "note": "F4", "type": "16"}
+            ]}
+          ],
+          "x": [
+            {"id": "x1", "note": "A4", "type": "2"}
+          ]
+        }
+      },
+      {"id": "m3", "voices": {"v": [{"id": "n6", "note": "G4", "type": "2"}]}}
+    ]
+  },
+  "lyrics": {
+    "p": [
+      {
+        "words": [
+          [{"note_id": "low", "extender": true, "text": "One"}],
+          [{"note_id": "n3", "text": "two"}],
+          [{"note_id": "x1", "text": "eas"}]
+        ]
+      },
+      {"words": [[{"note_id": "q", "text": "cue"}]]}
+    ]
+  }
+}

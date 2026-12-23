@@ -1,0 +1,60 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C5", "type": "4", "marks": ["tenuto", "accent", "up_bow", "trill", {"other_articulation": {"texts": ["x", "y"]}}, "fermata"], "fingering": "1 5-4 3"},
+            {"id": "b", "note": "D5", "type": "4", "marks": ["staccato", {"turn": {"lower_accidental": "flat", "accidental": "sharp"}}, {"accidental_mark": {"accidental": "sharp"}}]},
+            {"type": "4", "marks": ["accent", "fermata"], "chord": [
+              {"id": "c", "note": "C5", "marks": [{"string": {"number": 2}}]},
+              {"id": "d", "note": "E5", "marks": ["down_bow"]}
+            ]},
+            {"id": "r", "note": "rest", "type": "4", "marks": ["caesura", "fermata"]}
+          ]
+        },
+        "barlines": [
+          {"id": "bar", "marks": ["fermata"], "style": "light_heavy"}
+        ]
+      }
+    ]
+  },
+  "appearance": {
+    "barline": [
+      {"of": "bar", "color": "#80102030", "size": "large"}
+    ],
+    "fingering": [
+      {"of": "a", "entry": 1, "bracketed": "round", "enclosure": "rectangle", "color": "#80102030", "size": "large", "font": {"style": "italic", "weight": "bold", "size": "x_large"}},
+      {"of": "a", "entry": 2, "color": "#FF0000"},
+      {"of": "a", "entry": 3, "placement": "below"}
+    ],
+    "mark": [
+      {"of": "a", "mark": "fermata", "placement": "below"},
+      {"of": "a", "mark": "trill", "bracketed": "round", "size": "cue"},
+      {"of": "a", "mark": "accent", "order": 2, "smufl": "articAccentAboveRossini", "placement": "above", "color": "#80102030", "size": "large"},
+      {"of": "b", "mark": "accidental_mark", "with_natural": true},
+      {"of": "b", "mark": "turn", "placement": "below"},
+      {"of": "c", "mark": "fermata", "placement": "above", "size": "cue"},
+      {"of": "c", "mark": "fermata", "placement": "below", "color": "#112233"},
+      {"of": "c", "mark": "string", "enclosure": "rectangle", "color": "#80102030", "size": "large", "font": {"style": "italic", "weight": "bold", "size": "x_large"}},
+      {"of": "d", "mark": "down_bow", "bracketed": "square"},
+      {"of": "r", "mark": "caesura", "smufl": "caesuraCurved"},
+      {"of": "bar", "mark": "fermata", "placement": "below"}
+    ],
+    "ornament_accidental": [
+      {"of": "b", "mark": "turn", "auxiliary": "upper", "size": "cue"},
+      {"of": "b", "mark": "turn", "auxiliary": "lower", "bracketed": "round", "smufl": "accidentalFlat", "placement": "above", "color": "#80102030", "size": "large"}
+    ],
+    "other_articulation": [
+      {"of": "a", "entry": 1, "order": 6, "bracketed": "round", "enclosure": "rectangle", "placement": "above", "color": "#80102030", "size": "large", "font": {"style": "italic", "weight": "bold", "size": "x_large"}},
+      {"of": "a", "entry": 2, "placement": "above"}
+    ]
+  }
+}

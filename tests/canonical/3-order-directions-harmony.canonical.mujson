@@ -1,0 +1,20 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": []}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "directions": {
+          "harmony": [
+            {"staff": "s", "value": "Cmaj7(add2,b9)/E"},
+            {"at": "2", "staff": "s", "value": "N.C."}
+          ]
+        }
+      }
+    ]
+  }
+}

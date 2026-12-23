@@ -1,0 +1,295 @@
+{
+  "appearance": {
+    "stem": [
+      {
+        "size": "large",
+        "color": "#80102030",
+        "direction": "up",
+        "of": "a"
+      },
+      {
+        "direction": "none",
+        "of": "h"
+      }
+    ],
+    "shared_stem": [
+      {
+        "size": "large",
+        "color": "#80102030",
+        "direction": "up",
+        "items": [
+          "o",
+          "t"
+        ]
+      }
+    ],
+    "rest": [
+      {
+        "size": "cue",
+        "of": "q"
+      },
+      {
+        "size": "large",
+        "color": "#80102030",
+        "bracketed": "round",
+        "of": "r"
+      }
+    ],
+    "position": [
+      {
+        "pitch": "E4",
+        "of": "q"
+      },
+      {
+        "pitch": "B4",
+        "of": "r"
+      }
+    ],
+    "notehead": [
+      {
+        "size": "large",
+        "color": "#80102030",
+        "bracketed": "square",
+        "smufl": "noteheadBlack",
+        "of": "a"
+      },
+      {
+        "shape": "x",
+        "of": "g1"
+      },
+      {
+        "filled": false,
+        "shape": "diamond",
+        "of": "c"
+      },
+      {
+        "filled": true,
+        "of": "h"
+      }
+    ],
+    "hook": [
+      {
+        "size": "large",
+        "color": "#80102030",
+        "side": "left",
+        "level": 2,
+        "of": "b"
+      }
+    ],
+    "event": [
+      {
+        "size": "full",
+        "of": "g1"
+      },
+      {
+        "color": "#000000",
+        "of": "q"
+      },
+      {
+        "size": "large",
+        "color": "#80102030",
+        "of": "d"
+      }
+    ],
+    "dot": [
+      {
+        "size": "large",
+        "color": "#80102030",
+        "placement": "below",
+        "of": "a"
+      }
+    ],
+    "beam": [
+      {
+        "size": "large",
+        "color": "#80102030",
+        "depth": 1,
+        "of": "b"
+      },
+      {
+        "depth": 0,
+        "of": "g2"
+      },
+      {
+        "depth": 0,
+        "of": "e"
+      }
+    ],
+    "accidental": [
+      {
+        "courtesy": true,
+        "of": "a"
+      },
+      {
+        "size": "large",
+        "color": "#80102030",
+        "with_natural": true,
+        "position": "above",
+        "bracketed": "round",
+        "courtesy": true,
+        "of": "c"
+      },
+      {
+        "smufl": "accidentalFlat",
+        "bracketed": "square",
+        "of": "d"
+      }
+    ]
+  },
+  "music": {
+    "measures": [
+      {
+        "voices": {
+          "w": [
+            {
+              "type": "4",
+              "note": "C4",
+              "id": "f"
+            },
+            {
+              "type": "4",
+              "note": "rest",
+              "id": "q"
+            },
+            {
+              "type": "2",
+              "note": "E4",
+              "id": "h"
+            }
+          ],
+          "v": [
+            {
+              "dots": 1,
+              "type": "8",
+              "note": "C5",
+              "id": "a"
+            },
+            {
+              "type": "16",
+              "note": "D5",
+              "id": "b"
+            },
+            {
+              "graces": [
+                {
+                  "type": "16",
+                  "note": "G5",
+                  "id": "g1"
+                },
+                {
+                  "type": "16",
+                  "note": "A5",
+                  "id": "g2"
+                }
+              ],
+              "type": "4",
+              "note": "F#5",
+              "id": "c"
+            },
+            {
+              "type": "4",
+              "note": "rest",
+              "id": "r"
+            },
+            {
+              "type": "8",
+              "note": "Gb5",
+              "id": "d"
+            },
+            {
+              "type": "8",
+              "note": "C5",
+              "id": "e"
+            }
+          ]
+        },
+        "context": {
+          "clef": [
+            {
+              "staff": "s",
+              "name": "treble"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "w": [
+            {
+              "type": "2",
+              "note": "E4",
+              "id": "u"
+            },
+            {
+              "type": "2",
+              "note": "B3",
+              "id": "t"
+            }
+          ],
+          "v": [
+            {
+              "type": "32",
+              "note": "C5",
+              "id": "i"
+            },
+            {
+              "type": "32",
+              "note": "D5",
+              "id": "j"
+            },
+            {
+              "type": "32",
+              "note": "D5",
+              "id": "k"
+            },
+            {
+              "type": "32",
+              "note": "E5",
+              "id": "l"
+            },
+            {
+              "type": "8",
+              "note": "F5",
+              "id": "m"
+            },
+            {
+              "type": "4",
+              "note": "B4",
+              "id": "n"
+            },
+            {
+              "type": "2",
+              "note": "D5",
+              "id": "o"
+            }
+          ]
+        },
+        "id": "m2"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "s",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

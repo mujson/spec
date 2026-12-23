@@ -1,0 +1,53 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "2", "graces": [
+              {"note": "B3", "type": "8"}
+            ], "tail_graces": [
+              {"note": "D4", "type": "8"}
+            ]},
+            {"id": "b", "note": "E4", "type": "2", "graces": [
+              {"note": "F4", "type": "8"}
+            ], "tail_graces": [
+              {"note": "G4", "type": "8"}
+            ]}
+          ]
+        },
+        "directions": {"text": [{"id": "x", "at": "2", "staff": "s", "text": "words"}]}
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "c", "note": "C4", "type": "2", "tail_graces": [
+              {"note": "D4", "type": "8"}
+            ]},
+            {"id": "d", "note": "E4", "type": "2", "graces": [
+              {"note": "F4", "type": "8"}
+            ]}
+          ]
+        }
+      },
+      {"id": "m3", "voices": {"v": [{"id": "e", "note": "G4", "type": "1"}]}}
+    ],
+    "routes": {
+      "target": [
+        {"id": "t", "at": "m1@2", "text": "${segno}"},
+        {"id": "u", "at": "m3"}
+      ],
+      "jump": [
+        {"to": {"target": "t"}, "at": "m2@2", "text": "D.S."}
+      ]
+    }
+  }
+}

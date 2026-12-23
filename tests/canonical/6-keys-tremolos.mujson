@@ -1,0 +1,117 @@
+{
+  "music": {
+    "spans": {
+      "tremolo": [
+        {
+          "slashes": 2,
+          "to": "b",
+          "from": "a"
+        },
+        {
+          "slashes": 1,
+          "from": "c"
+        }
+      ],
+      "tie": [
+        {
+          "to": "c",
+          "from": "b"
+        }
+      ]
+    },
+    "measures": [
+      {
+        "voices": {
+          "w": [
+            {
+              "items": [
+                {
+                  "type": "8",
+                  "note": "C5",
+                  "id": "e"
+                },
+                {
+                  "type": "8",
+                  "note": "D5",
+                  "id": "f"
+                },
+                {
+                  "type": "8",
+                  "note": "E5",
+                  "id": "g"
+                }
+              ],
+              "tuplet": "3:2"
+            },
+            {
+              "type": "4",
+              "note": "rest"
+            },
+            {
+              "type": "2",
+              "note": "G5"
+            }
+          ],
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a"
+            },
+            {
+              "type": "2",
+              "note": "E4",
+              "id": "b"
+            },
+            {
+              "type": "4",
+              "note": "E4",
+              "id": "c"
+            },
+            {
+              "type": "8",
+              "note": "C4",
+              "id": "d"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "1",
+              "note": "C4",
+              "id": "h"
+            }
+          ]
+        },
+        "id": "m2"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "s",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

@@ -1,0 +1,1 @@
+{"format_version": 0, "derivation_rules": "standard/1", "metadata": {"title": "\u00c9tude \ud834\udd1e a\/b \"c\"\\\u0009\n"}, "music": {"parts": [{"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}], "measures": [{"id": "m1", "time": "4/4", "voices": {"v": [{"note": "C4", "type": "1"}]}}]}}

@@ -1,0 +1,116 @@
+{
+  "music": {
+    "routes": {
+      "jump": [
+        {
+          "times": [
+            2
+          ],
+          "at": "m2@end",
+          "to": "end"
+        },
+        {
+          "at": "m4@end",
+          "to": "start"
+        }
+      ],
+      "repeat": [
+        {
+          "measures": [
+            "m3",
+            "m4"
+          ]
+        }
+      ]
+    },
+    "measures": [
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a1"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b1"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a2"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b2"
+            }
+          ]
+        },
+        "id": "m2"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a3"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b3"
+            }
+          ]
+        },
+        "id": "m3"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a4"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b4"
+            }
+          ]
+        },
+        "id": "m4"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

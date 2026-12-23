@@ -1,0 +1,12 @@
+{
+  "rule": "stacking_order",
+  "values": [
+    {"at": "/music/measures/0/directions/dynamic/0", "value": 2},
+    {"at": "/music/measures/0/directions/figured_bass/0", "value": 1},
+    {"at": "/music/measures/0/directions/harmony/0", "value": 3},
+    {"at": "/music/measures/0/directions/rehearsal/0", "value": 5},
+    {"at": "/music/measures/0/directions/tempo/0", "value": 4},
+    {"at": "/music/measures/0/directions/text/0", "value": 1},
+    {"at": "/music/measures/0/directions/text/1", "value": 2}
+  ]
+}

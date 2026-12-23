@@ -1,0 +1,11 @@
+{
+  "rule": "voice_rank",
+  "values": [
+    {"at": "/music/measures/0", "part": {"kind": "voice", "staff": "s", "voice": "v"}, "value": {"rank": 1, "voices": 3}},
+    {"at": "/music/measures/0", "part": {"kind": "voice", "staff": "s", "voice": "w"}, "value": {"rank": 2, "voices": 3}},
+    {"at": "/music/measures/0", "part": {"kind": "voice", "staff": "s", "voice": "x"}, "value": {"rank": 3, "voices": 3}},
+    {"at": "/music/measures/1", "part": {"kind": "voice", "staff": "s", "voice": "v"}, "value": {"rank": 1, "voices": 2}},
+    {"at": "/music/measures/1", "part": {"kind": "voice", "staff": "s", "voice": "x"}, "value": {"rank": 2, "voices": 2}},
+    {"at": "/music/measures/2", "part": {"kind": "voice", "staff": "s", "voice": "w"}, "value": {"rank": 1, "voices": 1}}
+  ]
+}

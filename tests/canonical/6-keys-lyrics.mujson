@@ -1,0 +1,201 @@
+{
+  "lyrics": {
+    "p": [
+      {
+        "words": [
+          [
+            {
+              "text": "Glo",
+              "note_id": "a"
+            },
+            {
+              "text": "ria",
+              "extender": true,
+              "note_id": "b"
+            }
+          ],
+          [
+            {
+              "text": "me${lyricsElision}un",
+              "note_id": "e"
+            },
+            {
+              "text": "ah",
+              "extender": true,
+              "note_id": "g"
+            }
+          ]
+        ],
+        "language": "de"
+      },
+      {
+        "words": [
+          [
+            {
+              "text": "Zwei",
+              "extender": true,
+              "note_id": "a"
+            }
+          ],
+          [
+            {
+              "text": "drei",
+              "note_id": "y"
+            }
+          ]
+        ],
+        "of": [
+          "m1",
+          "m2"
+        ],
+        "times": [
+          2
+        ],
+        "language": "de"
+      },
+      {
+        "words": [
+          [
+            {
+              "text": "One",
+              "note_id": "a"
+            },
+            {
+              "text": "two",
+              "note_id": "g"
+            }
+          ]
+        ],
+        "language": "en-GB"
+      },
+      {
+        "words": [
+          [
+            {
+              "text": "la",
+              "note_id": "a"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "music": {
+    "routes": {
+      "repeat": [
+        {
+          "measures": [
+            "m1",
+            "m2"
+          ]
+        }
+      ]
+    },
+    "spans": {
+      "tie": [
+        {
+          "to": "e",
+          "from": "d"
+        }
+      ]
+    },
+    "measures": [
+      {
+        "voices": {
+          "w": [
+            {
+              "type": "2",
+              "note": "E3",
+              "id": "x"
+            },
+            {
+              "type": "2",
+              "note": "F3",
+              "id": "y"
+            }
+          ],
+          "v": [
+            {
+              "type": "4",
+              "note": "C4",
+              "id": "a"
+            },
+            {
+              "type": "4",
+              "note": "D4",
+              "id": "b"
+            },
+            {
+              "type": "4",
+              "note": "E4",
+              "id": "c"
+            },
+            {
+              "type": "4",
+              "note": "F4",
+              "id": "d"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "4",
+              "note": "F4",
+              "id": "e"
+            },
+            {
+              "type": "4",
+              "note": "G4",
+              "id": "f"
+            },
+            {
+              "chord": [
+                {
+                  "note": "A4",
+                  "id": "g"
+                },
+                {
+                  "note": "C5",
+                  "id": "gg"
+                }
+              ],
+              "type": "4"
+            },
+            {
+              "type": "4",
+              "note": "rest"
+            }
+          ]
+        },
+        "id": "m2"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "s",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

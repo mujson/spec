@@ -1,0 +1,127 @@
+{
+  "music": {
+    "omissions": [
+      {
+        "voices": [
+          "v"
+        ],
+        "signs": [
+          "vi"
+        ],
+        "to": "m2@2",
+        "from": "m1@2",
+        "id": "om"
+      }
+    ],
+    "routes": {
+      "repeat": [
+        {
+          "measures": [
+            "m1",
+            "m2"
+          ]
+        }
+      ]
+    },
+    "measures": [
+      {
+        "directions": {
+          "text": [
+            {
+              "text": "ad lib.",
+              "staff": "s",
+              "id": "vi"
+            }
+          ]
+        },
+        "voices": {
+          "w": [
+            {
+              "type": "2",
+              "note": "E3",
+              "id": "x"
+            },
+            {
+              "type": "2",
+              "note": "F3",
+              "id": "y"
+            }
+          ],
+          "v": [
+            {
+              "type": "4",
+              "note": "C4",
+              "id": "a"
+            },
+            {
+              "type": "4",
+              "note": "D4",
+              "id": "b"
+            },
+            {
+              "type": "4",
+              "note": "E4",
+              "id": "c"
+            },
+            {
+              "type": "4",
+              "note": "F4",
+              "id": "d"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "4",
+              "note": "C4",
+              "id": "e"
+            },
+            {
+              "type": "4",
+              "note": "D4",
+              "id": "f"
+            },
+            {
+              "type": "4",
+              "note": "E4",
+              "id": "g"
+            },
+            {
+              "type": "4",
+              "note": "F4",
+              "id": "h"
+            }
+          ]
+        },
+        "id": "m2"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "s",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

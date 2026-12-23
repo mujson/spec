@@ -1,0 +1,13 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{}], "voices": []}
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4", "context": {"key": [{"key": []}, {"at": "2", "key": []}]}}
+    ]
+  },
+  "appearance": {"key": [{"of": "m1", "size": "large"}, {"of": "m1@2", "color": "#123456"}]}
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "name": {"value": "Horn"},
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4", "voices": {"v": [{"note": "C4", "type": "1"}]}},
+      {
+        "id": "m2",
+        "context": {"label": [{"part": "p", "name": "${auto}"}]},
+        "voices": {
+          "v": [
+            {"tuplet": "3:2", "items": [
+              {"id": "a", "note": "C4", "type": "8"},
+              {"note": "D4", "type": "8"},
+              {"note": "E4", "type": "8"}
+            ]},
+            {"note": "F4", "type": "2", "dots": 1}
+          ]
+        }
+      },
+      {"id": "m3", "voices": {"v": [{"note": "G4", "type": "1"}]}}
+    ],
+    "routes": {"jump": [{"to": "end", "optional": true, "at": "m3", "text": "${auto}"}]}
+  },
+  "appearance": {"tuplet": [{"of": "a", "depth": 1, "text": "${auto}"}]}
+}

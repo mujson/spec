@@ -1,0 +1,16 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"id": "m1", "time": "6/8"},
+      {"id": "m2", "time": "3/8"},
+      {"id": "m3", "time": "9/8"},
+      {"id": "m4", "time": "6/4"},
+      {"id": "m5", "time": "12/16"}
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 .github/check_links.py
+      - run: python3 schema/coverage.py
+      - run: python3 schema/test_validate.py
+
+  formal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake build
+        working-directory: formal
+
+  # The reference may be behind a change of the tests, so this job does not fail the run.
+  reference:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --depth 1 https://github.com/mujson/mujson-rs ../mujson-rs
+      - run: cargo build --locked --release -p mujson-core --example conformance
+        working-directory: ../mujson-rs
+      - run: |
+          P=../mujson-rs/target/release/examples/conformance
+          python3 tests/run.py --read "$P read" --derive "$P derive" --write "$P write" --check "$P check"

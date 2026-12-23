@@ -1,0 +1,8 @@
+{
+  "rule": "harmony_style",
+  "values": [
+    {"at": "/music/measures/0/directions/harmony/0", "value": {"minor": "minus", "note_names": "letters"}},
+    {"at": "/music/measures/0/directions/harmony/1", "value": {"minor": "minus", "note_names": "letters"}},
+    {"at": "/music/parts/0", "value": {"minor": "minus", "note_names": "solfege"}}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "verdict": "accept",
+  "measures": [
+    {"length": "4", "meter": "4/4", "counted": true, "number": 1}
+  ],
+  "items": [
+    {"at": "/music/measures/0/voices/v/0", "onset": "0", "duration": "1"},
+    {"at": "/music/measures/0/voices/v/1", "onset": "1", "duration": "1"},
+    {"at": "/music/measures/0/voices/v/2", "onset": "2", "duration": "2"},
+    {"at": "/music/measures/0/voices/v/2/graces/0", "host": "/music/measures/0/voices/v/2"},
+    {"at": "/music/measures/0/voices/v/2/graces/1", "host": "/music/measures/0/voices/v/2"},
+    {"at": "/music/measures/0/voices/v/2/tail_graces/0", "host": "/music/measures/0/voices/v/2"},
+    {"at": "/music/measures/0/voices/w/0", "onset": "0", "duration": "4"}
+  ],
+  "heads": [
+    {"at": "/music/measures/0/voices/v/0", "staff": "t", "midi": 60},
+    {"at": "/music/measures/0/voices/v/1", "staff": "s"},
+    {"at": "/music/measures/0/voices/v/2/chord/0", "staff": "s", "midi": 67},
+    {"at": "/music/measures/0/voices/v/2/chord/1", "staff": "t", "midi": 60},
+    {"at": "/music/measures/0/voices/v/2/graces/0", "staff": "t", "midi": 59},
+    {"at": "/music/measures/0/voices/v/2/graces/1", "staff": "s", "midi": 62},
+    {"at": "/music/measures/0/voices/v/2/tail_graces/0/chord/0", "staff": "t", "midi": 64},
+    {"at": "/music/measures/0/voices/v/2/tail_graces/0/chord/1", "staff": "t", "midi": 67},
+    {"at": "/music/measures/0/voices/w/0", "staff": "t", "midi": 48}
+  ],
+  "repeats": [],
+  "strophic": null,
+  "passes": [
+    {"at": "/music/measures/0/voices/v/0", "of": null, "times": [1]},
+    {"at": "/music/measures/0/voices/v/1", "of": null, "times": [1]},
+    {"at": "/music/measures/0/voices/v/2", "of": null, "times": [1]},
+    {"at": "/music/measures/0/voices/w/0", "of": null, "times": [1]}
+  ],
+  "lyrics": [],
+  "ossias": [],
+  "visits": [
+    {"measure": 0, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []}
+  ],
+  "sounding": [
+    ["/music/measures/0/voices/v/0", "/music/measures/0/voices/v/2/chord/0", "/music/measures/0/voices/v/2/chord/1", "/music/measures/0/voices/v/2/graces/0", "/music/measures/0/voices/v/2/graces/1", "/music/measures/0/voices/v/2/tail_graces/0/chord/0", "/music/measures/0/voices/v/2/tail_graces/0/chord/1", "/music/measures/0/voices/w/0"]
+  ],
+  "sung": [
+    []
+  ]
+}

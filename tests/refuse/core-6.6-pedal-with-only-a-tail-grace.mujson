@@ -1,0 +1,28 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"note": "C4", "type": "2", "tail_graces": [
+              {"note": "B3", "type": "8"}
+            ]},
+            {"note": "D4", "type": "2"}
+          ]
+        }
+      }
+    ],
+    "spans": {
+      "pedal": [
+        {"from": "m1@2", "to": "m1@end", "kind": "damper", "part": "p", "after_graces": true}
+      ]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {
+            "id": "s"
+          },
+          {
+            "id": "t"
+          }
+        ],
+        "voices": [
+          {
+            "id": "v",
+            "staff": "s"
+          },
+          {
+            "id": "w",
+            "staff": "t"
+          },
+          {
+            "id": "x",
+            "staff": "low"
+          },
+          {
+            "id": "y",
+            "staff": "high"
+          }
+        ],
+        "ossia": [
+          {
+            "kind": "merge",
+            "staves": [
+              {
+                "id": "low",
+                "host": "t"
+              },
+              {
+                "id": "high",
+                "host": "s"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {
+              "name": "treble",
+              "staff": "s"
+            },
+            {
+              "name": "bass",
+              "staff": "t"
+            },
+            {
+              "name": "alto",
+              "staff": "low"
+            },
+            {
+              "name": "treble",
+              "staff": "high"
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "note": "C5",
+              "type": "1"
+            }
+          ],
+          "w": [
+            {
+              "note": "C3",
+              "type": "1"
+            }
+          ],
+          "x": [
+            {
+              "id": "a",
+              "note": "C3",
+              "type": "1"
+            }
+          ],
+          "y": [
+            {
+              "id": "b",
+              "note": "E5",
+              "type": "1"
+            }
+          ]
+        }
+      }
+    ],
+    "spans": {
+      "arpeggio": [
+        {
+          "bottom": "b",
+          "top": "a"
+        }
+      ]
+    }
+  }
+}

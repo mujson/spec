@@ -1,0 +1,61 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "voices": [
+          {
+            "id": "v",
+            "staff": "s"
+          },
+          {
+            "id": "w",
+            "staff": "s"
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {
+          "clef": []
+        },
+        "directions": {},
+        "barlines": [],
+        "voices": {
+          "v": [
+            {
+              "note": "C4",
+              "type": "1",
+              "marks": [],
+              "graces": []
+            }
+          ],
+          "w": []
+        }
+      }
+    ],
+    "spans": {
+      "slur": []
+    },
+    "routes": {},
+    "omissions": []
+  },
+  "metadata": {},
+  "page_texts": [],
+  "appearance": {
+    "stem": []
+  },
+  "lyrics": {
+    "p": []
+  }
+}

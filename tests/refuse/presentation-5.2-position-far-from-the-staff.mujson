@@ -1,0 +1,23 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "percussion", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"id": "a", "note": "snare_drum", "type": "2"},
+            {"note": "rest", "type": "2"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"position": [{"of": "a", "pitch": "A6"}]}
+}

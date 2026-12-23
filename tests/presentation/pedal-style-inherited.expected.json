@@ -1,0 +1,7 @@
+{
+  "rule": "pedal_style",
+  "values": [
+    {"at": "/music/parts/0", "value": "sign"},
+    {"at": "/music/spans/pedal/0", "value": "bracket"}
+  ]
+}

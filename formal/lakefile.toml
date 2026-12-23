@@ -1,0 +1,12 @@
+name = "mujson-routes"
+defaultTargets = ["MuJSONRoutes", "Axioms", "route-model"]
+
+[[lean_lib]]
+name = "MuJSONRoutes"
+
+[[lean_lib]]
+name = "Axioms"
+
+[[lean_exe]]
+name = "route-model"
+root = "Main"

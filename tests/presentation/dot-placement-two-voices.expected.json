@@ -1,0 +1,7 @@
+{
+  "rule": "dot_placement",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": "above"},
+    {"at": "/music/measures/0/voices/w/0", "value": "below"}
+  ]
+}

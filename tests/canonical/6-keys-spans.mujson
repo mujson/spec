@@ -1,0 +1,332 @@
+{
+  "appearance": {
+    "pedal": [
+      {
+        "style": "bracket",
+        "of": "pe"
+      }
+    ]
+  },
+  "music": {
+    "spans": {
+      "voice_leading": [
+        {
+          "to": "d",
+          "from": "l1",
+          "id": "vl"
+        }
+      ],
+      "tremolo": [
+        {
+          "slashes": 3,
+          "from": "h4",
+          "id": "tr"
+        }
+      ],
+      "tie": [
+        {
+          "to": "b",
+          "from": "a"
+        }
+      ],
+      "slur": [
+        {
+          "to": "c",
+          "from": "g",
+          "id": "sl"
+        },
+        {
+          "to": "k1",
+          "from": "l3"
+        }
+      ],
+      "slide": [
+        {
+          "text": "sl.",
+          "to": "d",
+          "from": "c",
+          "id": "sd"
+        }
+      ],
+      "pull_off": [
+        {
+          "to": "b",
+          "from": "a"
+        },
+        {
+          "to": "x2",
+          "from": "b",
+          "id": "po"
+        }
+      ],
+      "pedal": [
+        {
+          "part": "p",
+          "kind": "soft",
+          "to": "m3",
+          "from": "m1"
+        },
+        {
+          "changes": [
+            {
+              "at": "m1@2",
+              "id": "pc"
+            },
+            {
+              "at": "m2"
+            }
+          ],
+          "after_graces": true,
+          "part": "p",
+          "kind": "damper",
+          "to": "m2@1",
+          "from": "m1",
+          "id": "pe"
+        },
+        {
+          "part": "p",
+          "kind": "sostenuto",
+          "to": "m2@end",
+          "from": "m2@1"
+        }
+      ],
+      "octave_line": [
+        {
+          "text": "8",
+          "after_graces": true,
+          "staff": "s",
+          "sign": "8va",
+          "to": "m2",
+          "from": "m1",
+          "id": "ol"
+        },
+        {
+          "staff": "t",
+          "sign": "15mb",
+          "to": "m2@end",
+          "from": "m2"
+        }
+      ],
+      "non_arpeggiate": [
+        {
+          "top": "h3",
+          "bottom": "h3",
+          "id": "na"
+        }
+      ],
+      "line": [
+        {
+          "text": "*cresc.*",
+          "scope": "s",
+          "to": "m2@2",
+          "from": "m1",
+          "id": "li"
+        },
+        {
+          "to": "m3@end",
+          "from": "m2"
+        }
+      ],
+      "hammer_on": [
+        {
+          "text": "",
+          "to": "c",
+          "from": "a",
+          "id": "ho"
+        }
+      ],
+      "glissando": [
+        {
+          "text": "gliss.",
+          "to": "c",
+          "from": "b@end",
+          "id": "gl"
+        }
+      ],
+      "arpeggio": [
+        {
+          "top": "l2",
+          "bottom": "l1"
+        },
+        {
+          "direction": "up",
+          "top": "h2",
+          "bottom": "k1",
+          "id": "ar"
+        }
+      ]
+    },
+    "measures": [
+      {
+        "voices": {
+          "x": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "x1"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "x2"
+            }
+          ],
+          "w": [
+            {
+              "chord": [
+                {
+                  "note": "C3",
+                  "id": "l1"
+                },
+                {
+                  "note": "G3",
+                  "id": "l2"
+                }
+              ],
+              "type": "2"
+            },
+            {
+              "type": "2",
+              "note": "E3",
+              "id": "l3"
+            }
+          ],
+          "v": [
+            {
+              "graces": [
+                {
+                  "type": "8",
+                  "note": "B4",
+                  "id": "g"
+                }
+              ],
+              "type": "4",
+              "note": "C5",
+              "id": "a"
+            },
+            {
+              "type": "4",
+              "note": "C5",
+              "id": "b"
+            },
+            {
+              "type": "4",
+              "note": "E5",
+              "id": "c"
+            },
+            {
+              "type": "4",
+              "note": "F5",
+              "id": "d"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "w": [
+            {
+              "chord": [
+                {
+                  "note": "C3",
+                  "id": "k1"
+                },
+                {
+                  "note": "G3",
+                  "id": "k2"
+                }
+              ],
+              "type": "4"
+            }
+          ],
+          "v": [
+            {
+              "chord": [
+                {
+                  "note": "C5",
+                  "id": "h1"
+                },
+                {
+                  "note": "E5",
+                  "id": "h2"
+                }
+              ],
+              "type": "4"
+            },
+            {
+              "chord": [
+                {
+                  "note": "D5",
+                  "id": "h3"
+                },
+                {
+                  "note": "F5"
+                }
+              ],
+              "type": "4"
+            },
+            {
+              "type": "2",
+              "note": "G5",
+              "id": "h4"
+            }
+          ]
+        },
+        "id": "m2"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "1",
+              "note": "A4",
+              "id": "z"
+            }
+          ]
+        },
+        "id": "m3"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "t",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          },
+          {
+            "id": "t"
+          }
+        ],
+        "id": "p"
+      },
+      {
+        "voices": [
+          {
+            "staff": "u",
+            "id": "x"
+          }
+        ],
+        "staves": [
+          {
+            "id": "u"
+          }
+        ],
+        "id": "q"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

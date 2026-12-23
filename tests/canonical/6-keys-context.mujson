@@ -1,0 +1,262 @@
+{
+  "music": {
+    "measures": [
+      {
+        "voices": {
+          "x": [
+            {
+              "type": "1",
+              "note": "E4"
+            }
+          ],
+          "w": [
+            {
+              "type": "4",
+              "note": "C3"
+            },
+            {
+              "dots": 1,
+              "type": "2",
+              "note": "rest"
+            }
+          ],
+          "v": [
+            {
+              "graces": [
+                {
+                  "type": "8",
+                  "note": "B3"
+                }
+              ],
+              "type": "2",
+              "note": "C4"
+            },
+            {
+              "type": "2",
+              "note": "D4"
+            }
+          ]
+        },
+        "context": {
+          "transpose": [
+            {
+              "key_signature": "none",
+              "transpose": "-M2",
+              "part": "p"
+            },
+            {
+              "transpose": "+m3",
+              "part": "q"
+            }
+          ],
+          "key": [
+            {
+              "key": [
+                "F#",
+                "C#"
+              ]
+            },
+            {
+              "key": [
+                "Bb"
+              ],
+              "scope": "q"
+            },
+            {
+              "key": [],
+              "scope": "u"
+            },
+            {
+              "key": [
+                "Bb",
+                "Eb"
+              ],
+              "scope": "t",
+              "at": "1"
+            }
+          ],
+          "clef": [
+            {
+              "staff": "s",
+              "name": "treble"
+            },
+            {
+              "octave": -1,
+              "staff": "t",
+              "name": "bass"
+            },
+            {
+              "staff": "u",
+              "name": "alto"
+            },
+            {
+              "after_graces": true,
+              "staff": "s",
+              "at": "0",
+              "name": "tenor"
+            },
+            {
+              "staff": "s",
+              "at": "2",
+              "name": "treble"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "barlines": [
+          {
+            "style": "heavy_light",
+            "at": "0"
+          },
+          {
+            "style": "light_heavy",
+            "marks": [
+              "fermata"
+            ],
+            "id": "bar"
+          },
+          {
+            "style": "dotted",
+            "scope": "q"
+          }
+        ],
+        "voices": {
+          "v": [
+            {
+              "type": "1",
+              "note": "C4"
+            }
+          ]
+        },
+        "context": {
+          "label": [
+            {
+              "abbreviation": "Ob.",
+              "name": "Oboe (${auto})",
+              "part": "p"
+            },
+            {
+              "name": "",
+              "part": "p",
+              "at": "2"
+            }
+          ],
+          "transpose": [
+            {
+              "transpose": "+P1",
+              "part": "p",
+              "at": "2"
+            }
+          ],
+          "clef": [
+            {
+              "staff": "s",
+              "at": "1",
+              "name": "soprano"
+            },
+            {
+              "staff": "t",
+              "at": "1",
+              "name": "baritone_f"
+            },
+            {
+              "staff": "s",
+              "at": "2",
+              "name": "mezzo_soprano"
+            },
+            {
+              "staff": "t",
+              "at": "2",
+              "name": "french_violin"
+            },
+            {
+              "staff": "s",
+              "at": "3",
+              "name": "baritone_c"
+            },
+            {
+              "staff": "t",
+              "at": "3",
+              "name": "sub_bass"
+            }
+          ]
+        },
+        "id": "m2"
+      },
+      {
+        "barlines": [
+          {
+            "style": "dashed",
+            "scope": "u",
+            "at": "2"
+          },
+          {
+            "style": "none"
+          },
+          {
+            "style": "tick",
+            "scope": "s"
+          }
+        ],
+        "voices": {
+          "x": [
+            {
+              "type": "2",
+              "note": "C4"
+            },
+            {
+              "type": "2",
+              "note": "D4"
+            }
+          ]
+        },
+        "id": "m3"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "t",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          },
+          {
+            "id": "t"
+          }
+        ],
+        "name": {
+          "value": "Horn"
+        },
+        "id": "p"
+      },
+      {
+        "voices": [
+          {
+            "staff": "u",
+            "id": "x"
+          }
+        ],
+        "staves": [
+          {
+            "id": "u"
+          }
+        ],
+        "id": "q"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

@@ -1,0 +1,129 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "voices": [
+          {
+            "id": "v",
+            "staff": "s"
+          },
+          {
+            "id": "w",
+            "staff": "s"
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "directions": {
+          "text": [
+            {
+              "text": "(*più *) ",
+              "staff": "s",
+              "id": "t",
+              "at": "8/2"
+            },
+            {
+              "text": "arco",
+              "staff": "s"
+            }
+          ],
+          "dynamic": [
+            {
+              "value": "f",
+              "at": "2"
+            },
+            {
+              "value": "p",
+              "at": "0",
+              "text": "${auto}"
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "chord": [
+                {
+                  "note": "C04",
+                  "id": "a"
+                }
+              ],
+              "type": "4"
+            },
+            {
+              "space": "2/2"
+            },
+            {
+              "id": "b",
+              "note": "D4",
+              "type": "2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {
+              "id": "c",
+              "note": "C4",
+              "type": "1"
+            }
+          ],
+          "w": []
+        }
+      }
+    ],
+    "spans": {
+      "hairpin": [
+        {
+          "to": "m2@4",
+          "from": "m1@6/2",
+          "kind": "diminuendo"
+        },
+        {
+          "from": "m1@0",
+          "to": "m1@2",
+          "kind": "crescendo",
+          "niente": false
+        }
+      ],
+      "slur": [
+        {
+          "from": "b",
+          "to": "c"
+        },
+        {
+          "from": "a",
+          "to": "b"
+        }
+      ]
+    }
+  },
+  "appearance": {
+    "stem": [
+      {
+        "of": "b",
+        "direction": "up",
+        "color": "#ff00aa00"
+      },
+      {
+        "of": "a",
+        "direction": "down"
+      }
+    ]
+  }
+}

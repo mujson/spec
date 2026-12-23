@@ -1,0 +1,118 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      },
+      {"id": "q", "staves": [{"id": "u"}], "voices": [{"id": "x", "staff": "u"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4"},
+            {"id": "b", "note": "D4", "type": "4"},
+            {"id": "c", "note": "E4", "type": "4"},
+            {"id": "d", "note": "F4", "type": "4"}
+          ]
+        },
+        "directions": {
+          "rehearsal": [
+            {"id": "ra", "text": "A"}
+          ],
+          "harmony": [
+            {"id": "h1", "staff": "s", "value": "Cmaj7"},
+            {"id": "h2", "at": "1", "staff": "s", "value": "Dm7b5"},
+            {"id": "h3", "at": "2", "staff": "s", "value": "Edim7"},
+            {"id": "h4", "at": "3", "staff": "s", "value": "Faug"},
+            {"id": "h5", "at": "3", "staff": "t", "value": "Gm"}
+          ],
+          "figured_bass": [
+            {"id": "fb", "staff": "t", "figures": [{"number": "6"}, {"prefix": "#", "number": "4"}]}
+          ],
+          "dynamic": [
+            {"id": "dy", "scope": "p", "value": "f"}
+          ],
+          "text": [
+            {"id": "t1", "staff": "s", "text": "one"},
+            {"id": "t2", "staff": "s", "text": "two"},
+            {"id": "t3", "at": "2", "staff": "s", "text": "dolce"}
+          ],
+          "tempo": [
+            {"id": "te", "bpm": 90}
+          ]
+        }
+      },
+      {"id": "m2", "voices": {"v": [{"id": "e", "note": "C4", "type": "1"}]}}
+    ],
+    "spans": {"hairpin": [{"id": "hp", "from": "m1", "to": "m1@2", "kind": "crescendo"}]}
+  },
+  "appearance": {
+    "global": {
+      "stem_policy": "force_up",
+      "beam_policy": "none",
+      "harmony_style": {
+        "major_seventh": "triangle",
+        "minor": "minus",
+        "diminished": "circle",
+        "half_diminished": "slashed_circle",
+        "augmented": "plus",
+        "note_names": "solfege"
+      },
+      "tuplet_bracket_shape": "curved",
+      "pedal_style": "bracket",
+      "pedal_print_release": false,
+      "multi_rest": "condense"
+    },
+    "bass_figure": [
+      {"of": "fb", "figure": 1, "color": "#ABCDEF"},
+      {"of": "fb", "figure": 2, "bracketed": "round", "enclosure": "rectangle", "language": "de", "placement": "above", "color": "#80102030", "size": "large", "font": {"style": "italic", "weight": "bold", "size": "x_large"}}
+    ],
+    "direction": [
+      {"of": "ra", "enclosure": "square"},
+      {"of": "te", "bracketed": "square", "font": {"weight": "bold"}},
+      {"of": "dy", "placement": "above"},
+      {"of": "t1", "order": 5, "alignment": "center", "bracketed": "round", "enclosure": "rectangle", "language": "it", "placement": "above", "color": "#80102030", "size": "large", "font": {"style": "italic", "weight": "bold", "size": "x_large"}},
+      {"of": "fb", "bracketed": "round"},
+      {"of": "t3", "font": {"size": "small"}}
+    ],
+    "display_staff": [
+      {"of": "hp", "staff": "s"},
+      {"of": "te", "staff": "t"}
+    ],
+    "harmony_style": [
+      {"of": "h1", "major_seventh": "maj7", "note_names": "letters"},
+      {"of": "h2", "half_diminished": "m7b5"},
+      {"of": "h3", "diminished": "dim"},
+      {"of": "h4", "augmented": "aug"},
+      {"of": "h5", "minor": "m"}
+    ],
+    "part": [
+      {"of": "p", "stem_policy": "standard", "beam_policy": "standard", "harmony_style": {"minor": "m", "note_names": "letters"}, "tuplet_bracket_shape": "straight", "pedal_style": "sign_bracket", "pedal_print_release": true, "multi_rest": "separate"},
+      {"of": "q", "stem_policy": "force_down", "multi_rest": "condense"}
+    ],
+    "part_group": [
+      {"parts": ["p", "q"], "symbol": "brace", "join_barlines": true}
+    ],
+    "part_label": [
+      {"of": "p", "label": "name", "enclosure": "rectangle", "alignment": "right", "language": "fr", "color": "#80102030", "size": "large", "font": {"style": "italic", "weight": "bold", "size": "x_large"}},
+      {"of": "p", "label": "abbreviation", "size": "cue"}
+    ],
+    "staff": [
+      {"of": "s", "color": "#80102030", "size": "large"},
+      {"of": "u", "size": "cue"}
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "voices": [
+          {
+            "id": "v",
+            "staff": "s"
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {
+              "id": "r",
+              "note": "rest",
+              "type": "4",
+              "marks": [
+                "caesura"
+              ]
+            }
+          ]
+        },
+        "barlines": [
+          {
+            "id": "bar",
+            "marks": [
+              "fermata"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "appearance": {
+    "mark": [
+      {
+        "of": "bar",
+        "mark": "fermata",
+        "placement": "below"
+      },
+      {
+        "of": "r",
+        "mark": "caesura",
+        "smufl": "caesuraCurved"
+      }
+    ]
+  }
+}

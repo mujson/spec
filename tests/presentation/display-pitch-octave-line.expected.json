@@ -1,0 +1,7 @@
+{
+  "rule": "display_pitch",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": "C5"},
+    {"at": "/music/measures/0/voices/v/1", "value": "C5"}
+  ]
+}

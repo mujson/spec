@@ -1,0 +1,26 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"tuplet": "3:2", "items": [
+              {"id": "a", "note": "C4", "type": "8"},
+              {"note": "D4", "type": "8"},
+              {"note": "E4", "type": "8"}
+            ]},
+            {"note": "rest", "type": "2", "dots": 1}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"tuplet": [{"of": "a", "depth": 1, "text": "three\u0001"}]}
+}

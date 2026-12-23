@@ -1,0 +1,7 @@
+{
+  "rule": "arpeggio_unbroken",
+  "values": [
+    {"at": "/music/spans/arpeggio/0", "value": true},
+    {"at": "/music/spans/arpeggio/1", "value": false}
+  ]
+}

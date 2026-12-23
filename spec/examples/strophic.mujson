@@ -1,0 +1,29 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "metadata": {"title": "Two verses and a refrain without repeat signs"},
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {"v": [{"note": "rest", "type": "measure"}]}
+      },
+      {"id": "m2", "voices": {"v": [{"id": "n2", "note": "C4", "type": "2"}]}},
+      {"id": "m3", "voices": {"v": [{"id": "n3", "note": "D4", "type": "2"}]}},
+      {"id": "m4", "voices": {"v": [{"id": "n4", "note": "E4", "type": "2"}]}},
+      {"id": "m5", "voices": {"v": [{"note": "rest", "type": "measure"}]}}
+    ]
+  },
+  "lyrics": {
+    "p": [
+      {"words": [[{"note_id": "n2", "text": "Morn"}, {"note_id": "n3", "text": "ing"}]]},
+      {"words": [[{"note_id": "n2", "text": "Eve"}, {"note_id": "n3", "text": "ning"}]]},
+      {"times": [1, 2], "words": [[{"note_id": "n4", "text": "Peace"}]]}
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "rule": "page_text_alignment",
+  "values": [
+    {"at": "/page_texts/0", "value": "center"},
+    {"at": "/page_texts/1", "value": "center"},
+    {"at": "/page_texts/2", "value": "right"},
+    {"at": "/page_texts/3", "value": "left"},
+    {"at": "/page_texts/4", "value": "left"},
+    {"at": "/page_texts/5", "value": "center"},
+    {"at": "/page_texts/6", "value": "center"},
+    {"at": "/page_texts/7", "value": "center"}
+  ]
+}

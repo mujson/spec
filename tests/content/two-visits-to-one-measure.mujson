@@ -1,0 +1,32 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4", "times": [1]},
+            {"id": "b", "note": "D4", "type": "4"},
+            {"id": "c", "note": "E4", "type": "4"},
+            {"id": "d", "note": "F4", "type": "4", "times": [2]}
+          ]
+        }
+      },
+      {"id": "m2", "voices": {"v": [{"id": "e", "note": "G4", "type": "1"}]}}
+    ],
+    "routes": {
+      "target": [
+        {"id": "t", "at": "m1@3"}
+      ],
+      "jump": [
+        {"to": {"target": "t"}, "at": "m1@1", "text": "${coda}"}
+      ]
+    }
+  }
+}

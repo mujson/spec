@@ -1,0 +1,72 @@
+{
+  "verdict": "accept",
+  "measures": [
+    {"length": "1", "meter": "4/4", "counted": false, "number": 0},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 1},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 2},
+    {"length": "1", "meter": "4/4", "counted": true, "number": 3},
+    {"length": "3", "meter": "4/4", "counted": false, "number": 3},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 4},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 20},
+    {"length": "4", "meter": "4/4", "counted": false, "number": 20},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 21},
+    {"length": "4", "meter": "4/4", "counted": true, "number": -1},
+    {"length": "1", "meter": "4/4", "counted": true, "number": 0},
+    {"length": "4", "meter": "4/4", "counted": true, "number": 1}
+  ],
+  "items": [
+    {"at": "/music/measures/0/voices/v/0", "onset": "0", "duration": "1"}
+  ],
+  "heads": [
+    {"at": "/music/measures/0/voices/v/0", "staff": "s", "midi": 60}
+  ],
+  "repeats": [],
+  "strophic": null,
+  "passes": [
+    {"at": "/music/measures/0/voices/v/0", "of": null, "times": [1]}
+  ],
+  "lyrics": [],
+  "ossias": [],
+  "visits": [
+    {"measure": 0, "from": "0", "to": "1", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 1, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 2, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 3, "from": "0", "to": "1", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 4, "from": "0", "to": "3", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 5, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 6, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 7, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 8, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 9, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 10, "from": "0", "to": "1", "ordinal": 1, "round": 1, "passes": []},
+    {"measure": 11, "from": "0", "to": "4", "ordinal": 1, "round": 1, "passes": []}
+  ],
+  "sounding": [
+    ["/music/measures/0/voices/v/0"],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "sung": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
+}

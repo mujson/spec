@@ -1,0 +1,57 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a1", "note": "C4", "type": "2"},
+            {"id": "b1", "note": "D4", "type": "2"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "a2", "note": "C4", "type": "2"},
+            {"id": "b2", "note": "D4", "type": "2"}
+          ]
+        }
+      },
+      {
+        "id": "m3",
+        "voices": {
+          "v": [
+            {"id": "a3", "note": "C4", "type": "2"},
+            {"id": "b3", "note": "D4", "type": "2"}
+          ]
+        }
+      },
+      {
+        "id": "m4",
+        "voices": {
+          "v": [
+            {"id": "a4", "note": "C4", "type": "2"},
+            {"id": "b4", "note": "D4", "type": "2"}
+          ]
+        }
+      }
+    ],
+    "routes": {
+      "repeat": [
+        {"measures": ["m3", "m4"]}
+      ],
+      "jump": [
+        {"to": "end", "at": "m2@end", "times": [2]},
+        {"to": "start", "at": "m4@end"}
+      ]
+    }
+  }
+}

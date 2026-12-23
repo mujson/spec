@@ -1,0 +1,59 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "voices": [
+          {
+            "id": "v",
+            "staff": "s"
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "directions": {
+          "figured_bass": [
+            {
+              "staff": "s",
+              "figures": [
+                {
+                  "prefix": "#6"
+                },
+                {
+                  "prefix": "b1",
+                  "number": "0",
+                  "suffix": "4+"
+                }
+              ]
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "id": "a",
+              "note": "C4",
+              "type": "2"
+            },
+            {
+              "id": "b",
+              "note": "D4",
+              "type": "2"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

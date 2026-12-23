@@ -1,0 +1,20 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": []}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "directions": {
+          "text": [
+            {"staff": "s", "text": "words"},
+            {"at": "2", "staff": "s", "text": "words"}
+          ]
+        }
+      }
+    ]
+  }
+}

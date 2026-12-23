@@ -1,0 +1,22 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {"v": [{"note": "C4", "type": "1"}]},
+        "directions": {
+          "harmony": [
+            {"staff": "s", "value": "C7", "text": "C9"},
+            {"at": "2", "staff": "s", "value": "C7", "text": "blues"}
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "metadata": {"title": "A repeat, D.C. and Fine"},
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"id": "m1", "time": "2/4"},
+      {"id": "m2"},
+      {"id": "m3"},
+      {"id": "m4"},
+      {"id": "m5"},
+      {"id": "m6"},
+      {"id": "m7"},
+      {"id": "m8"}
+    ],
+    "routes": {
+      "repeat": [
+        {
+          "measures": ["m1", "m4"],
+          "endings": [
+            {"measures": ["m3", "m3"], "times": [1]},
+            {"measures": ["m4", "m4"], "times": [2]}
+          ]
+        }
+      ],
+      "jump": [
+        {"to": "end", "at": "m2@end", "times": [3]},
+        {"to": "start", "at": "m8@end"}
+      ]
+    }
+  }
+}

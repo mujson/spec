@@ -1,0 +1,7 @@
+{
+  "rule": "octave_line_placement",
+  "values": [
+    {"at": "/music/spans/octave_line/0", "value": "above"},
+    {"at": "/music/spans/octave_line/1", "value": "below"}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4"},
+            {"id": "b", "note": "D4", "type": "4"},
+            {"id": "c", "note": "E4", "type": "4"},
+            {"id": "d", "note": "F4", "type": "4"}
+          ],
+          "w": [
+            {"id": "x", "note": "E3", "type": "2"},
+            {"id": "y", "note": "F3", "type": "2"}
+          ]
+        },
+        "directions": {"text": [{"id": "vi", "staff": "s", "text": "ad lib."}]}
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"id": "e", "note": "C4", "type": "4"},
+            {"id": "f", "note": "D4", "type": "4"},
+            {"id": "g", "note": "E4", "type": "4"},
+            {"id": "h", "note": "F4", "type": "4"}
+          ]
+        }
+      }
+    ],
+    "routes": {"repeat": [{"measures": ["m1", "m2"]}]},
+    "omissions": [
+      {"id": "om", "from": "m1@2", "to": "m2@2", "signs": ["vi"], "voices": ["v"]}
+    ]
+  }
+}

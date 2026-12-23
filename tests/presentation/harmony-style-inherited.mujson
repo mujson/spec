@@ -1,0 +1,31 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {"v": [{"note": "C4", "type": "1"}]},
+        "directions": {
+          "harmony": [
+            {"id": "h", "staff": "s", "value": "Cm7"},
+            {"at": "2", "staff": "s", "value": "Cmaj7"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {
+    "global": {"harmony_style": {"minor": "minus", "note_names": "solfege"}},
+    "harmony_style": [
+      {"of": "h", "minor": "m"}
+    ],
+    "part": [
+      {"of": "p", "harmony_style": {"note_names": "letters"}}
+    ]
+  }
+}

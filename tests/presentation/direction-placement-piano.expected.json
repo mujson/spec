@@ -1,0 +1,16 @@
+{
+  "rule": "direction_placement",
+  "values": [
+    {"at": "/music/measures/0/directions/dynamic/0", "value": "below"},
+    {"at": "/music/measures/0/directions/dynamic/1", "value": "below"},
+    {"at": "/music/measures/0/directions/dynamic/2", "value": "below"},
+    {"at": "/music/measures/0/directions/figured_bass/0", "value": "below"},
+    {"at": "/music/measures/0/directions/harmony/0", "value": "above"},
+    {"at": "/music/measures/0/directions/rehearsal/0", "value": "above"},
+    {"at": "/music/measures/0/directions/tempo/0", "value": "above"},
+    {"at": "/music/measures/0/directions/text/0", "value": "above"},
+    {"at": "/music/spans/hairpin/0", "value": "below"},
+    {"at": "/music/spans/line/0", "value": "below"},
+    {"at": "/music/spans/pedal/0", "value": "below"}
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "music": {
+    "omissions": [
+      {
+        "of": [
+          "m1",
+          "m1"
+        ],
+        "times": [
+          2
+        ],
+        "signs": [
+          "sign1"
+        ],
+        "heads": [
+          "a1"
+        ],
+        "id": "om"
+      }
+    ],
+    "routes": {
+      "jump": [
+        {
+          "text": "(vi-de)",
+          "at": "m9",
+          "optional": true,
+          "to": {
+            "target": "after"
+          },
+          "id": "cut"
+        }
+      ],
+      "target": [
+        {
+          "at": "m9@2",
+          "id": "after"
+        }
+      ],
+      "repeat": [
+        {
+          "measures": [
+            "m1",
+            "m1"
+          ]
+        },
+        {
+          "endings": [
+            {
+              "times": [
+                1
+              ],
+              "measures": [
+                "m3",
+                "m3"
+              ]
+            },
+            {
+              "times": [
+                2
+              ],
+              "measures": [
+                "m4",
+                "m4"
+              ]
+            }
+          ],
+          "rounds": "optional",
+          "signs": [
+            "sign3"
+          ],
+          "measures": [
+            "m3",
+            "m4"
+          ],
+          "id": "opt"
+        },
+        {
+          "endings": [
+            {
+              "when": "again",
+              "text": "vamp",
+              "measures": [
+                "m7",
+                "m7"
+              ]
+            },
+            {
+              "when": "exit",
+              "text": "on cue",
+              "measures": [
+                "m8",
+                "m8"
+              ]
+            }
+          ],
+          "rounds": "open",
+          "signs": [
+            "sign6"
+          ],
+          "measures": [
+            "m6",
+            "m8"
+          ],
+          "id": "vamp"
+        }
+      ]
+    },
+    "spans": {
+      "line": [
+        {
+          "to": "m2",
+          "from": "m1",
+          "id": "wavy"
+        }
+      ]
+    },
+    "measures": [
+      {
+        "directions": {
+          "text": [
+            {
+              "text": "ad lib.",
+              "staff": "s",
+              "id": "sign1"
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a1"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b1"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a2"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b2"
+            }
+          ]
+        },
+        "id": "m2"
+      },
+      {
+        "directions": {
+          "text": [
+            {
+              "text": "ad lib.",
+              "staff": "s",
+              "id": "sign3"
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a3"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b3"
+            }
+          ]
+        },
+        "id": "m3"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a4"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b4"
+            }
+          ]
+        },
+        "id": "m4"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a5"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b5"
+            }
+          ]
+        },
+        "id": "m5"
+      },
+      {
+        "directions": {
+          "text": [
+            {
+              "text": "ad lib.",
+              "staff": "s",
+              "id": "sign6"
+            }
+          ]
+        },
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a6"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b6"
+            }
+          ]
+        },
+        "id": "m6"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a7"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b7"
+            }
+          ]
+        },
+        "id": "m7"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a8"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b8"
+            }
+          ]
+        },
+        "id": "m8"
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "2",
+              "note": "C4",
+              "id": "a9"
+            },
+            {
+              "type": "2",
+              "note": "D4",
+              "id": "b9"
+            }
+          ]
+        },
+        "id": "m9"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "s",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "page_texts": [
+    {"id": "ti", "role": "title", "text": "Study"}
+  ],
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "name": {"value": "Horn", "abbreviation": "Hn."},
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4", "voices": {"v": [{"note": "C4", "type": "1"}]}}
+    ]
+  },
+  "appearance": {"page_text": [{"of": "ti", "page": 0}]}
+}

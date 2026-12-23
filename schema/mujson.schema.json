@@ -1,0 +1,4598 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mujson.org/schema/0/mujson.schema.json",
+  "title": "MuJSON score, format version 0",
+  "$comment": "For editors and as a list of the fields. Every valid score validates, but not every file that validates is a valid score: only a checker decides that. This file is generated; see the README.md next to it.",
+  "$ref": "#/$defs/Document",
+  "$defs": {
+    "Document": {
+      "description": "A MuJSON score file.",
+      "x-layout": "object",
+      "x-key-order": ["format_version", "derivation_rules", "metadata", "page_texts", "music", "appearance", "lyrics"],
+      "type": "object",
+      "required": ["format_version", "derivation_rules", "music"],
+      "additionalProperties": false,
+      "properties": {
+        "format_version": {
+          "description": "The version of the format.",
+          "type": "integer",
+          "minimum": 0,
+          "const": 0
+        },
+        "derivation_rules": {
+          "description": "The rule set that gives the values the file does not write, such as `standard/1`.",
+          "$ref": "#/$defs/RuleSet"
+        },
+        "metadata": {
+          "description": "Data for lookup, never printed.",
+          "$ref": "#/$defs/Metadata",
+          "default": {}
+        },
+        "page_texts": {
+          "description": "The texts printed on the page, such as the title and the composer.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PageText"},
+          "default": []
+        },
+        "music": {"description": "The score itself.", "$ref": "#/$defs/Music"},
+        "appearance": {
+          "description": "Choices about how the score is drawn; they never change what sounds.",
+          "$ref": "#/$defs/Appearance",
+          "default": {}
+        },
+        "lyrics": {
+          "description": "The lyrics: under the name of each part, its lines.",
+          "type": "object",
+          "default": {},
+          "propertyNames": {"$ref": "#/$defs/Name"},
+          "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/LyricLine"}}
+        }
+      }
+    },
+    "Metadata": {
+      "description": "Data for lookup and for describing versions; nothing in it is printed.",
+      "x-layout": "object",
+      "x-key-order": ["remarks", "title", "work_number", "opus", "movement_title", "movement_number", "source", "creators", "rights"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "remarks": {
+          "description": "Remarks of the source or the author.",
+          "$ref": "#/$defs/Text",
+          "default": ""
+        },
+        "title": {"description": "The title of the work.", "$ref": "#/$defs/Text", "default": ""},
+        "work_number": {"description": "The number of the work.", "$ref": "#/$defs/Text"},
+        "opus": {"description": "The opus number.", "$ref": "#/$defs/Text"},
+        "movement_title": {"description": "The title of the movement.", "$ref": "#/$defs/Text"},
+        "movement_number": {"description": "The number of the movement.", "$ref": "#/$defs/Text"},
+        "source": {
+          "description": "The provenance that the source states about itself.",
+          "$ref": "#/$defs/Text"
+        },
+        "creators": {
+          "description": "The creators, such as the composer.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Creator"},
+          "default": []
+        },
+        "rights": {
+          "description": "The statements of rights.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Rights"},
+          "default": []
+        }
+      }
+    },
+    "Creator": {
+      "description": "A creator of the work.",
+      "x-layout": "record",
+      "x-key-order": ["role", "text"],
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "description": "The role of the creator, such as `composer`.",
+          "$ref": "#/$defs/Text"
+        },
+        "text": {"description": "The name of the creator.", "$ref": "#/$defs/Text"}
+      }
+    },
+    "Rights": {
+      "description": "A statement of rights.",
+      "x-layout": "record",
+      "x-key-order": ["kind", "text"],
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"description": "The kind of right.", "$ref": "#/$defs/Text"},
+        "text": {"description": "The statement.", "$ref": "#/$defs/Text"}
+      }
+    },
+    "PageText": {
+      "description": "A text printed on the page, independent of `metadata`.",
+      "x-layout": "record",
+      "x-key-order": ["id", "role", "text"],
+      "type": "object",
+      "required": ["role", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "role": {"description": "What the text is.", "$ref": "#/$defs/PageRole"},
+        "text": {"description": "The printed text.", "$ref": "#/$defs/PrintedText"}
+      }
+    },
+    "Music": {
+      "description": "The content of the score.",
+      "x-layout": "object",
+      "x-key-order": ["parts", "measures", "spans", "routes", "omissions"],
+      "type": "object",
+      "required": ["parts", "measures"],
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "description": "The parts, in score order.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Part"},
+          "minItems": 1
+        },
+        "measures": {
+          "description": "The measures, in written order; the first one writes `time`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Measure"},
+          "minItems": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/Measure",
+              "required": ["time"],
+              "properties": {"context": {"properties": {"label": {"items": {"required": ["at"]}}}}}
+            }
+          ]
+        },
+        "spans": {
+          "description": "Ties, slurs, hairpins, pedals and other records with two ends.",
+          "$ref": "#/$defs/Spans",
+          "default": {}
+        },
+        "routes": {
+          "description": "Repeats, endings and jumps, which give the order of play.",
+          "$ref": "#/$defs/Routes",
+          "default": {}
+        },
+        "omissions": {
+          "description": "Passages and notes that may be left out.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Omission"},
+          "default": []
+        }
+      }
+    },
+    "Part": {
+      "description": "One instrument or singer, with its staves and voices.",
+      "x-layout": "object",
+      "x-key-order": ["id", "name", "staves", "ossia", "voices"],
+      "type": "object",
+      "required": ["staves", "voices"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the part; a part with lyrics needs one.",
+          "$ref": "#/$defs/Name"
+        },
+        "name": {"description": "How the part is called.", "$ref": "#/$defs/PartName"},
+        "staves": {
+          "description": "The staves, from top to bottom.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Staff"},
+          "minItems": 1
+        },
+        "ossia": {
+          "description": "Passages printed on staves of their own beside the main ones.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Ossia"},
+          "default": []
+        },
+        "voices": {
+          "description": "The voices, in the order that ranks them.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Voice"}
+        }
+      }
+    },
+    "PartName": {
+      "description": "The name of a part.",
+      "x-layout": "object",
+      "x-key-order": ["value", "text", "abbreviation"],
+      "type": "object",
+      "required": ["value"],
+      "additionalProperties": false,
+      "properties": {
+        "value": {"description": "The name that identifies the part.", "$ref": "#/$defs/PlainText"},
+        "text": {
+          "description": "The full name printed on the first system; omitted, `value`.",
+          "$ref": "#/$defs/PrintedTextWithAutoOrEmpty"
+        },
+        "abbreviation": {
+          "description": "The name printed on later systems; omitted, none.",
+          "$ref": "#/$defs/PrintedTextOrEmpty",
+          "default": ""
+        }
+      }
+    },
+    "Staff": {
+      "description": "A staff of a part.",
+      "x-layout": "object",
+      "x-key-order": ["id"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        }
+      }
+    },
+    "Ossia": {
+      "description": "A passage printed on its own staves beside the main ones.",
+      "x-layout": "record",
+      "x-key-order": ["id", "kind", "text", "main_voices", "staves"],
+      "type": "object",
+      "required": ["kind", "staves"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the ossia; of a `choice`, also the name of the choice point.",
+          "$ref": "#/$defs/Name"
+        },
+        "kind": {
+          "description": "`merge` is always played, `choice` is an alternative to the main notes, `decoration` is printed only.",
+          "$ref": "#/$defs/OssiaKind"
+        },
+        "text": {
+          "description": "The text printed once at the start of the ossia; omitted, none.",
+          "$ref": "#/$defs/PrintedText"
+        },
+        "main_voices": {
+          "description": "The voices that a `choice` replaces; omitted, all ordinary voices of its hosts (rule `ossia_main_voices`).",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "staves": {
+          "description": "The member staves.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/OssiaStaff"},
+          "minItems": 1
+        }
+      },
+      "if": {"properties": {"kind": {"not": {"const": "choice"}}}},
+      "then": {"properties": {"main_voices": false}}
+    },
+    "OssiaStaff": {
+      "description": "A member staff of an ossia.",
+      "x-layout": "record",
+      "x-key-order": ["id", "host"],
+      "type": "object",
+      "required": ["host"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "host": {
+          "description": "The ordinary staff of the same part beside which it is printed.",
+          "$ref": "#/$defs/Name"
+        }
+      }
+    },
+    "Voice": {
+      "description": "A voice of a part.",
+      "x-layout": "record",
+      "x-key-order": ["id", "staff"],
+      "type": "object",
+      "required": ["staff"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the voice, under which its items stand in each measure.",
+          "$ref": "#/$defs/Name"
+        },
+        "staff": {"description": "The home staff of the voice.", "$ref": "#/$defs/Name"}
+      }
+    },
+    "Measure": {
+      "description": "A measure: what all voices do in it.",
+      "x-layout": "object",
+      "x-key-order": ["id", "time", "length", "number_from", "text", "grouping", "align", "numbered", "context", "voices", "directions", "barlines"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "time": {
+          "description": "The printed time signature, such as `6/8`; omitted, the one in force continues (rule `meter_in_force`).",
+          "$ref": "#/$defs/TimeSignature"
+        },
+        "length": {
+          "description": "The length in quarter notes; omitted, that of the time signature in force (rule `measure_duration`).",
+          "$ref": "#/$defs/PositiveRational"
+        },
+        "number_from": {
+          "description": "The number of this measure, from which numbering continues.",
+          "type": "integer"
+        },
+        "text": {
+          "description": "The printed measure label; omitted, the measure number (rule `measure_number`).",
+          "$ref": "#/$defs/PrintedTextWithAutoOrEmpty"
+        },
+        "grouping": {
+          "description": "The beat groups, in units of the finest denominator; omitted, those of the time signature (rule `beat_grouping`).",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1, "maximum": 1024},
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "align": {
+          "description": "The end of the full measure at which a short measure lies.",
+          "$ref": "#/$defs/MeasureAlignment",
+          "default": "left"
+        },
+        "numbered": {
+          "description": "Whether the measure is counted; omitted, unless it is aligned `right` (rule `measure_count`).",
+          "type": "boolean"
+        },
+        "context": {
+          "description": "Clefs, key signatures, transpositions and part labels.",
+          "$ref": "#/$defs/MeasureContext",
+          "default": {}
+        },
+        "voices": {
+          "description": "Under the name of each voice, its items in order.",
+          "type": "object",
+          "default": {},
+          "propertyNames": {"$ref": "#/$defs/Name"},
+          "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/Item"}}
+        },
+        "directions": {
+          "description": "Dynamics, tempo marks, words, chord symbols, figured bass and rehearsal marks.",
+          "$ref": "#/$defs/Directions",
+          "default": {}
+        },
+        "barlines": {
+          "description": "Barlines with a style, a fermata or a name; an ordinary one at the end is not written.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Barline"},
+          "default": [],
+          "uniqueItems": true
+        }
+      },
+      "if": {"required": ["time"], "properties": {"time": {"const": "senza_misura"}}},
+      "then": {"required": ["length"], "properties": {"grouping": false}}
+    },
+    "MeasureContext": {
+      "description": "The signs that stay in force until the next one of their kind.",
+      "x-layout": "object",
+      "x-key-order": ["clef", "key", "transpose", "label"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clef": {
+          "description": "The clefs.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Clef"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "key": {
+          "description": "The key signatures.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Key"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "transpose": {
+          "description": "The transpositions.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Transpose"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "label": {
+          "description": "The changes of printed part names.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Label"},
+          "default": [],
+          "uniqueItems": true
+        }
+      }
+    },
+    "Clef": {
+      "description": "A clef.",
+      "x-layout": "record",
+      "x-key-order": ["name", "at", "staff", "after_graces", "octave"],
+      "type": "object",
+      "required": ["name", "staff"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"description": "The clef.", "$ref": "#/$defs/ClefKind"},
+        "at": {
+          "description": "The cut inside the measure, `0` for after the barline; omitted, at the barline.",
+          "$ref": "#/$defs/NonnegativeRational"
+        },
+        "staff": {"description": "The staff of the clef.", "$ref": "#/$defs/Name"},
+        "after_graces": {
+          "description": "Whether the sign applies after the grace notes at its cut.",
+          "type": "boolean",
+          "default": false
+        },
+        "octave": {
+          "description": "The octaves by which the octave mark of the clef displaces the reading, positive upward.",
+          "type": "integer",
+          "minimum": -2,
+          "maximum": 2,
+          "default": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["name"], "properties": {"name": {"const": "percussion"}}},
+          "then": {"properties": {"octave": {"const": 0}}}
+        },
+        {
+          "if": {"required": ["after_graces"], "properties": {"after_graces": {"const": true}}},
+          "then": {"required": ["at"]}
+        }
+      ]
+    },
+    "Key": {
+      "description": "A key signature.",
+      "x-layout": "record",
+      "x-key-order": ["at", "scope", "key"],
+      "type": "object",
+      "required": ["key"],
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "description": "The cut inside the measure; omitted, at the barline.",
+          "$ref": "#/$defs/PositiveRational"
+        },
+        "scope": {
+          "description": "The part or staff concerned; omitted, the whole score.",
+          "$ref": "#/$defs/Name"
+        },
+        "key": {
+          "description": "The accidentals in printed order, as concert pitch classes such as `F#`; empty for none.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PitchClass"},
+          "uniqueItems": true,
+          "maxItems": 7,
+          "allOf": [
+            {"contains": {"pattern": "^A"}, "minContains": 0, "maxContains": 1},
+            {"contains": {"pattern": "^B"}, "minContains": 0, "maxContains": 1},
+            {"contains": {"pattern": "^C"}, "minContains": 0, "maxContains": 1},
+            {"contains": {"pattern": "^D"}, "minContains": 0, "maxContains": 1},
+            {"contains": {"pattern": "^E"}, "minContains": 0, "maxContains": 1},
+            {"contains": {"pattern": "^F"}, "minContains": 0, "maxContains": 1},
+            {"contains": {"pattern": "^G"}, "minContains": 0, "maxContains": 1}
+          ]
+        }
+      }
+    },
+    "Transpose": {
+      "description": "A transposition of a part.",
+      "x-layout": "record",
+      "x-key-order": ["at", "part", "transpose", "key_signature"],
+      "type": "object",
+      "required": ["part", "transpose"],
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "description": "The cut inside the measure; omitted, at the barline.",
+          "$ref": "#/$defs/PositiveRational"
+        },
+        "part": {"description": "The part that transposes.", "$ref": "#/$defs/Name"},
+        "transpose": {
+          "description": "The interval from written to concert pitch, such as `-M2` for a B flat clarinet.",
+          "$ref": "#/$defs/Interval"
+        },
+        "key_signature": {
+          "description": "Whether the part is written with the key signature that follows, or with none.",
+          "$ref": "#/$defs/KeySignaturePolicy",
+          "default": "derived"
+        }
+      }
+    },
+    "Label": {
+      "description": "A change of the printed name of a part.",
+      "x-layout": "record",
+      "x-key-order": ["at", "part", "name", "abbreviation"],
+      "type": "object",
+      "required": ["part", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "description": "The cut inside the measure; omitted, at the barline.",
+          "$ref": "#/$defs/PositiveRational"
+        },
+        "part": {"description": "The part whose name changes.", "$ref": "#/$defs/Name"},
+        "name": {
+          "description": "The full name printed from here on; `${auto}` inserts the name of the part.",
+          "$ref": "#/$defs/PrintedTextWithAutoOrEmpty"
+        },
+        "abbreviation": {
+          "description": "The name printed on later systems from here on; omitted, none.",
+          "$ref": "#/$defs/PrintedTextOrEmpty",
+          "default": ""
+        }
+      }
+    },
+    "Item": {
+      "description": "An item of a voice: a note or rest, a chord, a tuplet or a space.",
+      "oneOf": [
+        {"$ref": "#/$defs/Note"},
+        {"$ref": "#/$defs/Chord"},
+        {"$ref": "#/$defs/Tuplet"},
+        {"$ref": "#/$defs/Space"}
+      ]
+    },
+    "Note": {
+      "description": "A note or rest.",
+      "x-layout": "group",
+      "x-key-order": ["id", "staff", "note", "type", "dots", "times", "of", "cue", "marks", "fingering", "graces", "tail_graces"],
+      "type": "object",
+      "required": ["note", "type"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "staff": {
+          "description": "The staff on which the head is written; omitted, the home staff of the voice (rule `note_staff`).",
+          "$ref": "#/$defs/Name"
+        },
+        "note": {
+          "description": "The concert pitch, such as `C#4`, or `rest` or `snare_drum`.",
+          "$ref": "#/$defs/PitchOrRest"
+        },
+        "type": {
+          "description": "The written value, such as `4` for a quarter note.",
+          "$ref": "#/$defs/WrittenValue"
+        },
+        "dots": {
+          "description": "The number of augmentation dots.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 0
+        },
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "cue": {
+          "description": "Whether this is a cue note or cue rest, printed small and silent.",
+          "type": "boolean",
+          "default": false
+        },
+        "marks": {
+          "description": "The articulations, ornaments, technical signs and fermatas.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/Mark"},
+          "default": []
+        },
+        "fingering": {
+          "description": "The fingering: digits, joined by hyphens for a change of finger, separated by spaces.",
+          "$ref": "#/$defs/Fingering"
+        },
+        "graces": {
+          "description": "The grace notes played before the item.",
+          "x-item-per-line": true,
+          "type": "array",
+          "items": {"$ref": "#/$defs/Grace"},
+          "default": []
+        },
+        "tail_graces": {
+          "description": "The grace notes played after the item.",
+          "x-item-per-line": true,
+          "type": "array",
+          "items": {"$ref": "#/$defs/Grace"},
+          "default": []
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["note"], "properties": {"note": {"const": "rest"}}},
+          "then": {
+            "properties": {
+              "marks": {
+                "items": {
+                  "anyOf": [
+                    {"enum": ["breath_mark", "caesura", "fermata"]},
+                    {
+                      "type": "object",
+                      "propertyNames": {"enum": ["breath_mark", "caesura", "fermata"]}
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "else": {"properties": {"type": {"not": {"const": "measure"}}}}
+        },
+        {
+          "if": {"required": ["note"], "properties": {"note": {"enum": ["rest", "snare_drum"]}}},
+          "then": {
+            "properties": {
+              "fingering": false,
+              "marks": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "stress", "unstress", "soft_accent", "up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", "trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "vertical_turn", "inverted_vertical_turn", "shake", "mordent", "inverted_mordent", "schleifer", "haydn", "accidental_mark", "other_ornament", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura", "other_articulation", "fermata"]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "enum": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "stress", "unstress", "soft_accent", "up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", "trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "vertical_turn", "inverted_vertical_turn", "shake", "mordent", "inverted_mordent", "schleifer", "haydn", "accidental_mark", "other_ornament", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura", "other_articulation", "fermata"]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"required": ["type"], "properties": {"type": {"const": "measure"}}},
+          "then": {"properties": {"dots": {"const": 0}}}
+        }
+      ]
+    },
+    "Mark": {
+      "description": "A mark: its kind, or an object whose only key is the kind and whose value holds the parameters.",
+      "oneOf": [
+        {
+          "enum": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "stress", "unstress", "soft_accent", "up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", "trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "vertical_turn", "inverted_vertical_turn", "shake", "mordent", "inverted_mordent", "schleifer", "haydn", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura", "fermata", "let_ring"]
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "staccato": {"type": "object", "maxProperties": 0},
+            "staccatissimo": {"type": "object", "maxProperties": 0},
+            "tenuto": {"type": "object", "maxProperties": 0},
+            "detached_legato": {"type": "object", "maxProperties": 0},
+            "spiccato": {"type": "object", "maxProperties": 0},
+            "accent": {"type": "object", "maxProperties": 0},
+            "strong_accent": {"type": "object", "maxProperties": 0},
+            "strong_accent_down": {"type": "object", "maxProperties": 0},
+            "stress": {"type": "object", "maxProperties": 0},
+            "unstress": {"type": "object", "maxProperties": 0},
+            "soft_accent": {"type": "object", "maxProperties": 0},
+            "up_bow": {"type": "object", "maxProperties": 0},
+            "down_bow": {"type": "object", "maxProperties": 0},
+            "open_string": {"type": "object", "maxProperties": 0},
+            "snap_pizzicato": {"type": "object", "maxProperties": 0},
+            "thumb_position": {"type": "object", "maxProperties": 0},
+            "stopped": {"type": "object", "maxProperties": 0},
+            "harmonic": {"type": "object", "maxProperties": 0},
+            "string": {"$ref": "#/$defs/StringNumber"},
+            "trill": {"$ref": "#/$defs/Trill"},
+            "turn": {"$ref": "#/$defs/Turn"},
+            "delayed_turn": {"$ref": "#/$defs/Turn"},
+            "inverted_turn": {"$ref": "#/$defs/Turn"},
+            "delayed_inverted_turn": {"$ref": "#/$defs/Turn"},
+            "vertical_turn": {"type": "object", "maxProperties": 0},
+            "inverted_vertical_turn": {"type": "object", "maxProperties": 0},
+            "shake": {"type": "object", "maxProperties": 0},
+            "mordent": {"$ref": "#/$defs/Mordent"},
+            "inverted_mordent": {"$ref": "#/$defs/Mordent"},
+            "schleifer": {"type": "object", "maxProperties": 0},
+            "haydn": {"type": "object", "maxProperties": 0},
+            "accidental_mark": {"$ref": "#/$defs/AccidentalMark"},
+            "other_ornament": {"$ref": "#/$defs/OtherOrnament"},
+            "scoop": {"type": "object", "maxProperties": 0},
+            "plop": {"type": "object", "maxProperties": 0},
+            "doit": {"type": "object", "maxProperties": 0},
+            "falloff": {"type": "object", "maxProperties": 0},
+            "breath_mark": {"type": "object", "maxProperties": 0},
+            "caesura": {"type": "object", "maxProperties": 0},
+            "other_articulation": {"$ref": "#/$defs/OtherArticulation"},
+            "fermata": {"$ref": "#/$defs/Fermata"},
+            "let_ring": {"type": "object", "maxProperties": 0}
+          }
+        }
+      ]
+    },
+    "StringNumber": {
+      "description": "The parameters of the mark `string`.",
+      "x-layout": "record",
+      "x-key-order": ["number"],
+      "type": "object",
+      "required": ["number"],
+      "additionalProperties": false,
+      "properties": {
+        "number": {"description": "The string, counted from 1.", "type": "integer", "minimum": 1}
+      }
+    },
+    "Trill": {
+      "description": "The parameters of the mark `trill`.",
+      "x-layout": "record",
+      "x-key-order": ["lower_accidental", "text", "accidental"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lower_accidental": {
+          "description": "The accidental printed for the lower auxiliary note.",
+          "type": "string",
+          "enum": ["natural", "flat", "sharp", "flat_flat", "double_sharp"]
+        },
+        "text": {
+          "description": "A text printed with the sign; it does not change its meaning.",
+          "$ref": "#/$defs/PrintedText"
+        },
+        "accidental": {
+          "description": "The accidental printed for the upper auxiliary note.",
+          "type": "string",
+          "enum": ["natural", "flat", "sharp", "flat_flat", "double_sharp"]
+        }
+      }
+    },
+    "Turn": {
+      "description": "The parameters of a turn.",
+      "x-layout": "record",
+      "x-key-order": ["lower_accidental", "text", "accidental", "slash"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lower_accidental": {
+          "description": "The accidental printed for the lower auxiliary note.",
+          "type": "string",
+          "enum": ["natural", "flat", "sharp", "flat_flat", "double_sharp"]
+        },
+        "text": {
+          "description": "A text printed with the sign; it does not change its meaning.",
+          "$ref": "#/$defs/PrintedText"
+        },
+        "accidental": {
+          "description": "The accidental printed for the upper auxiliary note.",
+          "type": "string",
+          "enum": ["natural", "flat", "sharp", "flat_flat", "double_sharp"]
+        },
+        "slash": {
+          "description": "Whether the turn has a vertical stroke.",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "Mordent": {
+      "description": "The parameters of a mordent.",
+      "x-layout": "record",
+      "x-key-order": ["long", "lower_accidental", "text", "accidental", "approach", "departure"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "long": {
+          "description": "Whether it is a long mordent.",
+          "type": "boolean",
+          "default": false
+        },
+        "lower_accidental": {
+          "description": "The accidental printed for the lower auxiliary note.",
+          "type": "string",
+          "enum": ["natural", "flat", "sharp", "flat_flat", "double_sharp"]
+        },
+        "text": {
+          "description": "A text printed with the sign; it does not change its meaning.",
+          "$ref": "#/$defs/PrintedText"
+        },
+        "accidental": {
+          "description": "The accidental printed for the upper auxiliary note.",
+          "type": "string",
+          "enum": ["natural", "flat", "sharp", "flat_flat", "double_sharp"]
+        },
+        "approach": {
+          "description": "The side from which the mordent starts.",
+          "$ref": "#/$defs/Placement"
+        },
+        "departure": {
+          "description": "The side on which the mordent ends.",
+          "$ref": "#/$defs/Placement"
+        }
+      }
+    },
+    "AccidentalMark": {
+      "description": "The parameters of the mark `accidental_mark`.",
+      "x-layout": "record",
+      "x-key-order": ["accidental"],
+      "type": "object",
+      "required": ["accidental"],
+      "additionalProperties": false,
+      "properties": {
+        "accidental": {
+          "description": "The free-standing accidental.",
+          "type": "string",
+          "enum": ["sharp", "natural", "flat", "double_sharp", "flat_flat", "quarter_flat", "quarter_sharp", "three_quarters_flat", "three_quarters_sharp", "sharp_down", "sharp_up", "natural_down", "natural_up", "flat_down", "flat_up", "double_sharp_down", "double_sharp_up", "flat_flat_down", "flat_flat_up", "arrow_down", "arrow_up", "triple_sharp", "triple_flat", "slash_quarter_sharp", "slash_sharp", "slash_flat", "double_slash_flat", "sharp_1", "sharp_2", "sharp_3", "sharp_5", "flat_1", "flat_2", "flat_3", "flat_4", "sori", "koron"]
+        }
+      }
+    },
+    "OtherOrnament": {
+      "description": "The parameters of the mark `other_ornament`.",
+      "x-layout": "record",
+      "x-key-order": ["text"],
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {"description": "The text, printed as written.", "$ref": "#/$defs/PrintedText"}
+      }
+    },
+    "OtherArticulation": {
+      "description": "The parameters of the mark `other_articulation`.",
+      "x-layout": "record",
+      "x-key-order": ["texts"],
+      "type": "object",
+      "required": ["texts"],
+      "additionalProperties": false,
+      "properties": {
+        "texts": {
+          "description": "The texts, in printed order.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PlainText"},
+          "minItems": 1
+        }
+      }
+    },
+    "Fermata": {
+      "description": "The parameters of the mark `fermata`.",
+      "x-layout": "record",
+      "x-key-order": ["shape"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "description": "The shape of the fermata.",
+          "$ref": "#/$defs/FermataShape",
+          "default": "normal"
+        }
+      }
+    },
+    "Grace": {
+      "description": "A grace note or grace chord.",
+      "oneOf": [{"$ref": "#/$defs/GraceNote"}, {"$ref": "#/$defs/GraceChord"}]
+    },
+    "GraceNote": {
+      "description": "A grace note, which takes no musical time.",
+      "x-layout": "record",
+      "x-key-order": ["id", "staff", "note", "type", "dots", "marks", "fingering", "slash"],
+      "type": "object",
+      "required": ["note", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "staff": {
+          "description": "The staff on which the head is written; omitted, that of its host (rule `grace_staff`).",
+          "$ref": "#/$defs/Name"
+        },
+        "note": {"description": "The concert pitch, such as `C#4`.", "$ref": "#/$defs/Pitch"},
+        "type": {
+          "description": "The written value, such as `4` for a quarter note.",
+          "$ref": "#/$defs/WrittenValue",
+          "not": {"const": "measure"}
+        },
+        "dots": {
+          "description": "The number of augmentation dots.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 0
+        },
+        "marks": {
+          "description": "The articulations, ornaments, technical signs and fermatas.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/Mark"},
+          "default": []
+        },
+        "fingering": {
+          "description": "The fingering: digits, joined by hyphens for a change of finger, separated by spaces.",
+          "$ref": "#/$defs/Fingering"
+        },
+        "slash": {
+          "description": "Whether the stem has a slash.",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "if": {"required": ["slash"], "properties": {"slash": {"const": true}}},
+      "then": {
+        "properties": {"type": {"not": {"enum": ["maxima", "long", "breve", "1", "measure"]}}}
+      }
+    },
+    "GraceChord": {
+      "description": "A grace chord, which takes no musical time.",
+      "x-layout": "record",
+      "x-key-order": ["type", "dots", "marks", "slash", "chord"],
+      "type": "object",
+      "required": ["type", "chord"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "The written value, such as `4` for a quarter note.",
+          "$ref": "#/$defs/WrittenValue",
+          "not": {"const": "measure"}
+        },
+        "dots": {
+          "description": "The number of augmentation dots.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 0
+        },
+        "marks": {
+          "description": "The marks of the whole chord: articulations, breaths and fermatas.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Mark",
+            "anyOf": [
+              {
+                "enum": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "stress", "unstress", "soft_accent", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura", "other_articulation", "fermata"]
+              },
+              {
+                "type": "object",
+                "propertyNames": {
+                  "enum": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "stress", "unstress", "soft_accent", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura", "other_articulation", "fermata"]
+                }
+              }
+            ]
+          },
+          "default": []
+        },
+        "slash": {
+          "description": "Whether the stem has a slash.",
+          "type": "boolean",
+          "default": false
+        },
+        "chord": {
+          "description": "The heads of the chord, at least two.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Head",
+            "properties": {
+              "cue": {"const": false},
+              "marks": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "enum": ["up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", "string", "trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "vertical_turn", "inverted_vertical_turn", "shake", "mordent", "inverted_mordent", "schleifer", "haydn", "accidental_mark", "other_ornament", "let_ring"]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "enum": ["up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", "string", "trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "vertical_turn", "inverted_vertical_turn", "shake", "mordent", "inverted_mordent", "schleifer", "haydn", "accidental_mark", "other_ornament", "let_ring"]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "minItems": 2
+        }
+      },
+      "if": {"required": ["slash"], "properties": {"slash": {"const": true}}},
+      "then": {
+        "properties": {"type": {"not": {"enum": ["maxima", "long", "breve", "1", "measure"]}}}
+      }
+    },
+    "Head": {
+      "description": "A head of a chord.",
+      "x-layout": "record",
+      "x-key-order": ["id", "staff", "note", "cue", "marks", "fingering"],
+      "type": "object",
+      "required": ["note"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "staff": {
+          "description": "The staff on which the head is written; omitted, the home staff of the voice (rule `note_staff`), or in a grace chord the staff of its host (rule `grace_staff`).",
+          "$ref": "#/$defs/Name"
+        },
+        "note": {"description": "The concert pitch, such as `C#4`.", "$ref": "#/$defs/Pitch"},
+        "cue": {
+          "description": "Whether this is a cue head, printed small and silent.",
+          "type": "boolean",
+          "default": false
+        },
+        "marks": {
+          "description": "The marks of this head: ornaments and technical signs.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/Mark"},
+          "default": []
+        },
+        "fingering": {
+          "description": "The fingering: digits, joined by hyphens for a change of finger, separated by spaces.",
+          "$ref": "#/$defs/Fingering"
+        }
+      }
+    },
+    "Chord": {
+      "description": "A chord; with one head it is read as a single note.",
+      "x-layout": "group",
+      "x-key-order": ["type", "dots", "times", "of", "marks", "graces", "chord", "tail_graces"],
+      "type": "object",
+      "required": ["type", "chord"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "The written value, such as `4` for a quarter note.",
+          "$ref": "#/$defs/WrittenValue",
+          "not": {"const": "measure"}
+        },
+        "dots": {
+          "description": "The number of augmentation dots.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "default": 0
+        },
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "marks": {
+          "description": "The marks of the whole chord: articulations, breaths and fermatas.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/Mark"},
+          "default": []
+        },
+        "graces": {
+          "description": "The grace notes played before the item.",
+          "x-item-per-line": true,
+          "type": "array",
+          "items": {"$ref": "#/$defs/Grace"},
+          "default": []
+        },
+        "chord": {
+          "description": "The heads of the chord.",
+          "x-item-per-line": true,
+          "type": "array",
+          "items": {"$ref": "#/$defs/Head"},
+          "minItems": 1
+        },
+        "tail_graces": {
+          "description": "The grace notes played after the item.",
+          "x-item-per-line": true,
+          "type": "array",
+          "items": {"$ref": "#/$defs/Grace"},
+          "default": []
+        }
+      },
+      "$comment": "A chord with one head takes every mark at either place.",
+      "if": {"required": ["chord"], "properties": {"chord": {"minItems": 2}}},
+      "then": {
+        "properties": {
+          "marks": {
+            "items": {
+              "anyOf": [
+                {
+                  "enum": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "stress", "unstress", "soft_accent", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura", "other_articulation", "fermata"]
+                },
+                {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "stress", "unstress", "soft_accent", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura", "other_articulation", "fermata"]
+                  }
+                }
+              ]
+            }
+          },
+          "chord": {
+            "items": {
+              "properties": {
+                "marks": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "enum": ["up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", "string", "trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "vertical_turn", "inverted_vertical_turn", "shake", "mordent", "inverted_mordent", "schleifer", "haydn", "accidental_mark", "other_ornament", "let_ring"]
+                      },
+                      {
+                        "type": "object",
+                        "propertyNames": {
+                          "enum": ["up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", "string", "trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "vertical_turn", "inverted_vertical_turn", "shake", "mordent", "inverted_mordent", "schleifer", "haydn", "accidental_mark", "other_ornament", "let_ring"]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Tuplet": {
+      "description": "A tuplet.",
+      "x-layout": "group",
+      "x-key-order": ["tuplet", "items"],
+      "type": "object",
+      "required": ["tuplet", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "tuplet": {
+          "description": "The ratio `actual:normal`, such as `3:2` for a triplet.",
+          "$ref": "#/$defs/TupletRatio"
+        },
+        "items": {
+          "description": "The items, which fill the tuplet.",
+          "x-item-per-line": true,
+          "type": "array",
+          "items": {"$ref": "#/$defs/Item", "properties": {"type": {"not": {"const": "measure"}}}},
+          "minItems": 1,
+          "maxItems": 64,
+          "contains": {"not": {"required": ["space"]}}
+        }
+      }
+    },
+    "Space": {
+      "description": "Time in a voice in which nothing is printed or played.",
+      "x-layout": "record",
+      "x-key-order": ["space"],
+      "type": "object",
+      "required": ["space"],
+      "additionalProperties": false,
+      "properties": {
+        "space": {
+          "description": "The length in quarter notes.",
+          "$ref": "#/$defs/PositiveRational"
+        }
+      }
+    },
+    "Directions": {
+      "description": "The directions of a measure, one list for each kind.",
+      "x-layout": "object",
+      "x-key-order": ["rehearsal", "harmony", "figured_bass", "dynamic", "text", "tempo"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rehearsal": {
+          "description": "The rehearsal marks.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Rehearsal"},
+          "default": []
+        },
+        "harmony": {
+          "description": "The chord symbols.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Harmony"},
+          "default": []
+        },
+        "figured_bass": {
+          "description": "The figured bass.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/FiguredBass"},
+          "default": []
+        },
+        "dynamic": {
+          "description": "The dynamics.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Dynamic"},
+          "default": []
+        },
+        "text": {
+          "description": "The printed words.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/TextDirection"},
+          "default": []
+        },
+        "tempo": {
+          "description": "The tempo marks.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Tempo"},
+          "default": []
+        }
+      }
+    },
+    "Rehearsal": {
+      "description": "A rehearsal mark, for the whole score.",
+      "x-layout": "record",
+      "x-key-order": ["id", "at", "text", "times", "of"],
+      "type": "object",
+      "required": ["text"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {
+          "description": "The cut in the measure: an offset in quarter notes such as `3/2`, or `end`.",
+          "default": "0",
+          "$ref": "#/$defs/LocalCut"
+        },
+        "text": {"description": "The printed mark.", "$ref": "#/$defs/PrintedText"},
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "Harmony": {
+      "description": "A chord symbol.",
+      "x-layout": "record",
+      "x-key-order": ["id", "at", "staff", "value", "text", "times", "of"],
+      "type": "object",
+      "required": ["staff", "value"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {
+          "description": "The cut in the measure: an offset in quarter notes such as `3/2`, or `end`.",
+          "default": "0",
+          "$ref": "#/$defs/LocalCut"
+        },
+        "staff": {"description": "The staff at which the symbol stands.", "$ref": "#/$defs/Name"},
+        "value": {
+          "description": "The chord, such as `Cmaj7(b9)/E`, or `N.C.` for no chord.",
+          "$ref": "#/$defs/ChordSymbol"
+        },
+        "text": {
+          "description": "The text printed in place of the symbol; omitted, the symbol in its style (rule `harmony_style`).",
+          "$ref": "#/$defs/PrintedTextWithAuto"
+        },
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "FiguredBass": {
+      "description": "The figured bass at one cut.",
+      "x-layout": "record",
+      "x-key-order": ["id", "at", "staff", "times", "of", "figures"],
+      "type": "object",
+      "required": ["staff", "figures"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {
+          "description": "The cut in the measure: an offset in quarter notes such as `3/2`, or `end`.",
+          "default": "0",
+          "$ref": "#/$defs/LocalCut"
+        },
+        "staff": {"description": "The staff at which the figures stand.", "$ref": "#/$defs/Name"},
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "figures": {
+          "description": "The figures, from top to bottom.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Figure"},
+          "minItems": 1,
+          "maxItems": 64
+        }
+      }
+    },
+    "Figure": {
+      "description": "One figure of a figured bass.",
+      "x-layout": "record",
+      "x-key-order": ["prefix", "number", "suffix", "extend"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "prefix": {"description": "The signs before the number.", "$ref": "#/$defs/PlainText"},
+        "number": {"description": "The number.", "$ref": "#/$defs/PlainText"},
+        "suffix": {"description": "The signs after the number.", "$ref": "#/$defs/PlainText"},
+        "extend": {
+          "description": "Whether an extension line starts, continues or stops here.",
+          "type": "string",
+          "enum": ["start", "continue", "stop"]
+        }
+      },
+      "minProperties": 1
+    },
+    "Dynamic": {
+      "description": "A dynamic, which holds for its scope until the next one.",
+      "x-layout": "record",
+      "x-key-order": ["id", "return_to", "at", "scope", "value", "text", "times", "of"],
+      "type": "object",
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "return_to": {
+          "description": "The earlier dynamic to which the music returns, in place of a `value`.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {
+          "description": "The cut in the measure: an offset in quarter notes such as `3/2`, or `end`.",
+          "default": "0",
+          "$ref": "#/$defs/LocalCut"
+        },
+        "scope": {
+          "description": "The part, staff or voice concerned; omitted, the whole score.",
+          "$ref": "#/$defs/Name"
+        },
+        "value": {
+          "description": "The dynamic; required without `return_to`.",
+          "type": "string",
+          "enum": ["p", "pp", "ppp", "pppp", "ppppp", "pppppp", "f", "ff", "fff", "ffff", "fffff", "ffffff", "mp", "mf", "fp", "sf", "sfp", "sfpp", "sfz", "sff", "sffz", "sfff", "sfffz", "ffz", "ffp", "sfzp", "rf", "rfz", "fz", "n", "pf"]
+        },
+        "text": {
+          "description": "The text printed in place of the dynamic sign; `${auto}` inserts the sign.",
+          "$ref": "#/$defs/PrintedTextWithAuto"
+        },
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "if": {"required": ["return_to"]},
+      "then": {
+        "required": ["text"],
+        "properties": {"value": false, "text": {"$ref": "#/$defs/PrintedText"}}
+      },
+      "else": {"required": ["value"]}
+    },
+    "TextDirection": {
+      "description": "Printed words at a staff.",
+      "x-layout": "record",
+      "x-key-order": ["id", "at", "staff", "text", "times", "of"],
+      "type": "object",
+      "required": ["staff", "text"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {
+          "description": "The cut in the measure: an offset in quarter notes such as `3/2`, or `end`.",
+          "default": "0",
+          "$ref": "#/$defs/LocalCut"
+        },
+        "staff": {"description": "The staff at which the words stand.", "$ref": "#/$defs/Name"},
+        "text": {"description": "The words.", "$ref": "#/$defs/PrintedText"},
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "Tempo": {
+      "description": "A tempo mark, for the whole score.",
+      "x-layout": "record",
+      "x-key-order": ["id", "return_to", "at", "text", "beat", "bpm", "equals", "times", "of"],
+      "type": "object",
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "return_to": {
+          "description": "The earlier tempo to which the music returns.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {
+          "description": "The cut in the measure: an offset in quarter notes such as `3/2`, or `end`.",
+          "default": "0",
+          "$ref": "#/$defs/LocalCut"
+        },
+        "text": {
+          "description": "The printed text; `${auto}` inserts the metronome mark, which is also the text when omitted.",
+          "$ref": "#/$defs/PrintedTextWithAuto"
+        },
+        "beat": {
+          "description": "The note value counted, or the left side of an equation of note values.",
+          "$ref": "#/$defs/MetronomeValue",
+          "default": "4"
+        },
+        "bpm": {
+          "description": "The number of beats per minute.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "equals": {
+          "description": "The right side of an equation of note values, in place of `bpm`.",
+          "$ref": "#/$defs/MetronomeValue"
+        },
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "allOf": [
+        {"if": {"required": ["bpm"]}, "then": {"properties": {"equals": false}}},
+        {
+          "if": {"anyOf": [{"required": ["bpm"]}, {"required": ["equals"]}]},
+          "then": {
+            "properties": {
+              "return_to": false,
+              "text": {
+                "pattern": "^(?:[^$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{[0-9A-Za-z]+\\})*\\$\\{auto\\}"
+              }
+            }
+          },
+          "else": {
+            "required": ["text"],
+            "properties": {"beat": {"const": "4"}, "text": {"$ref": "#/$defs/PrintedText"}}
+          }
+        }
+      ]
+    },
+    "Barline": {
+      "description": "A barline with a style, a fermata or a name.",
+      "x-layout": "record",
+      "x-key-order": ["id", "at", "scope", "marks", "style"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {
+          "description": "The cut of the barline: `end`, `0` for the left barline, or a cut inside the measure.",
+          "$ref": "#/$defs/LocalCut",
+          "default": "end"
+        },
+        "scope": {
+          "description": "The part or staff concerned; omitted, the whole score.",
+          "$ref": "#/$defs/Name"
+        },
+        "marks": {
+          "description": "The fermata on the barline.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Mark",
+            "anyOf": [
+              {"enum": ["fermata"]},
+              {"type": "object", "propertyNames": {"enum": ["fermata"]}}
+            ]
+          },
+          "default": [],
+          "maxItems": 1
+        },
+        "style": {
+          "description": "How the barline is drawn.",
+          "$ref": "#/$defs/BarlineKind",
+          "default": "regular"
+        }
+      }
+    },
+    "Spans": {
+      "description": "The records with two ends, one list for each kind.",
+      "x-layout": "object",
+      "x-key-order": ["arpeggio", "glissando", "hairpin", "hammer_on", "line", "non_arpeggiate", "octave_line", "pedal", "pull_off", "slide", "slur", "tie", "tremolo", "voice_leading"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arpeggio": {
+          "description": "Chords broken from one head to another.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Arpeggio"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "glissando": {
+          "description": "Glissandos.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Glissando"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "hairpin": {
+          "description": "Crescendos and diminuendos.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Hairpin"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "hammer_on": {
+          "description": "Hammer-ons.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/HammerOn"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "line": {
+          "description": "Position lines: lines on the page, with or without text.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Line"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "non_arpeggiate": {
+          "description": "Brackets around heads that are not broken.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/NonArpeggiate"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "octave_line": {
+          "description": "Octave lines.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/OctaveLine"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "pedal": {
+          "description": "Pedals.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Pedal"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "pull_off": {
+          "description": "Pull-offs.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PullOff"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "slide": {
+          "description": "Slides.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Slide"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "slur": {
+          "description": "Slurs.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Slur"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "tie": {
+          "description": "Ties.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Tie"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "tremolo": {
+          "description": "Measured tremolos.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Tremolo"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "voice_leading": {
+          "description": "Lines that show the course of a voice.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/VoiceLeading"},
+          "default": [],
+          "uniqueItems": true
+        }
+      }
+    },
+    "Arpeggio": {
+      "description": "A chord broken from one head to another.",
+      "x-layout": "record",
+      "x-key-order": ["id", "bottom", "top", "direction"],
+      "type": "object",
+      "required": ["bottom", "top"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "bottom": {"description": "The lowest head.", "$ref": "#/$defs/Name"},
+        "top": {"description": "The highest head.", "$ref": "#/$defs/Name"},
+        "direction": {
+          "description": "The direction of the arrow; omitted, no arrow.",
+          "type": "string",
+          "enum": ["up", "down"]
+        }
+      }
+    },
+    "Glissando": {
+      "description": "A glissando between two points.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "text"],
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The point where the line starts: a head, or `n@end` for the end of its note.",
+          "$ref": "#/$defs/NotePoint"
+        },
+        "to": {
+          "description": "The point where the line ends: a head, or `n@end` for the end of its note.",
+          "$ref": "#/$defs/NotePoint"
+        },
+        "text": {
+          "description": "The printed text; empty, only the line or arc is printed.",
+          "$ref": "#/$defs/PrintedTextOrEmpty",
+          "default": ""
+        }
+      }
+    },
+    "Hairpin": {
+      "description": "A crescendo or diminuendo.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "kind", "scope", "times", "of", "niente"],
+      "type": "object",
+      "required": ["from", "to", "kind"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The global cut where the hairpin starts, such as `m2@3/2`.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "to": {
+          "description": "The global cut where the hairpin ends.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "kind": {
+          "description": "Whether it is a crescendo or a diminuendo.",
+          "$ref": "#/$defs/HairpinKind"
+        },
+        "scope": {
+          "description": "The part, staff or voice concerned; omitted, the whole score.",
+          "$ref": "#/$defs/Name"
+        },
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "niente": {
+          "description": "Whether it comes from silence, or goes to silence.",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "HammerOn": {
+      "description": "A hammer-on between two points.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "text"],
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The point where the line starts: a head, or `n@end` for the end of its note.",
+          "$ref": "#/$defs/NotePoint"
+        },
+        "to": {
+          "description": "The point where the line ends: a head, or `n@end` for the end of its note.",
+          "$ref": "#/$defs/NotePoint"
+        },
+        "text": {
+          "description": "The printed text; empty, only the line or arc is printed.",
+          "$ref": "#/$defs/PrintedTextWithAutoOrEmpty",
+          "default": "H"
+        }
+      }
+    },
+    "Line": {
+      "description": "A position line: a line at a place of the score, printed only.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "scope", "text"],
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The global cut where the line starts, such as `m2@3/2`.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "to": {"description": "The global cut where the line ends.", "$ref": "#/$defs/GlobalCut"},
+        "scope": {
+          "description": "The part, staff or voice concerned; omitted, the whole score.",
+          "$ref": "#/$defs/Name"
+        },
+        "text": {
+          "description": "The text printed at the start of the line.",
+          "$ref": "#/$defs/PrintedTextOrEmpty",
+          "default": ""
+        }
+      }
+    },
+    "NonArpeggiate": {
+      "description": "A bracket around heads that are not broken.",
+      "x-layout": "record",
+      "x-key-order": ["id", "bottom", "top"],
+      "type": "object",
+      "required": ["bottom", "top"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "bottom": {"description": "The lowest head.", "$ref": "#/$defs/Name"},
+        "top": {"description": "The highest head.", "$ref": "#/$defs/Name"}
+      }
+    },
+    "OctaveLine": {
+      "description": "An octave line; pitches are concert pitches, so it does not change what sounds.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "sign", "staff", "after_graces", "text"],
+      "type": "object",
+      "required": ["from", "to", "sign", "staff"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The global cut where the line starts, such as `m2@3/2`.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "to": {"description": "The global cut where the line ends.", "$ref": "#/$defs/GlobalCut"},
+        "sign": {
+          "description": "The displacement, which is also the default label.",
+          "type": "string",
+          "enum": ["8va", "8vb", "15ma", "15mb", "22ma", "22mb"]
+        },
+        "staff": {"description": "The staff on which the line acts.", "$ref": "#/$defs/Name"},
+        "after_graces": {
+          "description": "Whether the sign applies after the grace notes at its cut.",
+          "type": "boolean",
+          "default": false
+        },
+        "text": {
+          "description": "The printed label; omitted, that of `sign`; empty, none.",
+          "$ref": "#/$defs/PrintedTextWithAutoOrEmpty"
+        }
+      }
+    },
+    "Pedal": {
+      "description": "A pedal, from its press to its release.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "kind", "part", "after_graces", "changes"],
+      "type": "object",
+      "required": ["from", "to", "kind", "part"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The global cut of the press, such as `m2@3/2`.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "to": {"description": "The global cut of the release.", "$ref": "#/$defs/GlobalCut"},
+        "kind": {"description": "The pedal.", "$ref": "#/$defs/PedalKind"},
+        "part": {"description": "The part that uses the pedal.", "$ref": "#/$defs/Name"},
+        "after_graces": {
+          "description": "Whether the pedal is pressed after the grace notes at its cut.",
+          "type": "boolean",
+          "default": false
+        },
+        "changes": {
+          "description": "The points where the pedal is released and pressed again.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PedalChange"},
+          "default": []
+        }
+      },
+      "if": {"required": ["kind"], "properties": {"kind": {"const": "soft"}}},
+      "then": {"properties": {"changes": {"maxItems": 0}}}
+    },
+    "PedalChange": {
+      "description": "A point where a pedal is released and pressed again.",
+      "x-layout": "record",
+      "x-key-order": ["id", "at"],
+      "type": "object",
+      "required": ["at"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {"description": "The global cut of the change.", "$ref": "#/$defs/GlobalCut"}
+      }
+    },
+    "PullOff": {
+      "description": "A pull-off between two points.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "text"],
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The point where the line starts: a head, or `n@end` for the end of its note.",
+          "$ref": "#/$defs/NotePoint"
+        },
+        "to": {
+          "description": "The point where the line ends: a head, or `n@end` for the end of its note.",
+          "$ref": "#/$defs/NotePoint"
+        },
+        "text": {
+          "description": "The printed text; empty, only the line or arc is printed.",
+          "$ref": "#/$defs/PrintedTextWithAutoOrEmpty",
+          "default": "P"
+        }
+      }
+    },
+    "Slide": {
+      "description": "A slide between two points.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "text"],
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The point where the line starts: a head, or `n@end` for the end of its note.",
+          "$ref": "#/$defs/NotePoint"
+        },
+        "to": {
+          "description": "The point where the line ends: a head, or `n@end` for the end of its note.",
+          "$ref": "#/$defs/NotePoint"
+        },
+        "text": {
+          "description": "The printed text; empty, only the line or arc is printed.",
+          "$ref": "#/$defs/PrintedTextOrEmpty",
+          "default": ""
+        }
+      }
+    },
+    "Slur": {
+      "description": "A slur.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to"],
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {"description": "The head where the slur starts.", "$ref": "#/$defs/NoteAttack"},
+        "to": {"description": "The head where the slur ends.", "$ref": "#/$defs/NoteAttack"}
+      }
+    },
+    "Tie": {
+      "description": "A tie, which joins two heads of the same key into one sound.",
+      "x-layout": "record",
+      "x-key-order": ["from", "to"],
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "from": {"description": "The head that sounds.", "$ref": "#/$defs/NoteAttack"},
+        "to": {"description": "The head that is not struck again.", "$ref": "#/$defs/NoteAttack"}
+      }
+    },
+    "Tremolo": {
+      "description": "A measured tremolo.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "slashes"],
+      "type": "object",
+      "required": ["from", "slashes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The first or only note; for a chord, its representative head.",
+          "$ref": "#/$defs/Name"
+        },
+        "to": {
+          "description": "The second note; omitted, the first is repeated.",
+          "$ref": "#/$defs/Name"
+        },
+        "slashes": {
+          "description": "The number of slashes.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      }
+    },
+    "VoiceLeading": {
+      "description": "A line that shows the course of a voice; printed only.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to"],
+      "type": "object",
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {"description": "The head where the line starts.", "$ref": "#/$defs/NoteAttack"},
+        "to": {"description": "The head where the line ends.", "$ref": "#/$defs/NoteAttack"}
+      }
+    },
+    "Routes": {
+      "description": "What gives the order in which the measures are played.",
+      "x-layout": "object",
+      "x-key-order": ["repeat", "target", "jump"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repeat": {
+          "description": "The repeats, with their endings.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Repeat"},
+          "default": []
+        },
+        "target": {
+          "description": "The places to which a jump can go.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/RouteTarget"},
+          "default": []
+        },
+        "jump": {
+          "description": "The jumps: D.C., D.S., To Coda, Fine and optional cuts.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Jump"},
+          "default": []
+        }
+      }
+    },
+    "Repeat": {
+      "description": "A passage that is played more than once.",
+      "x-layout": "object",
+      "x-key-order": ["id", "measures", "signs", "rounds", "endings"],
+      "type": "object",
+      "required": ["measures"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "measures": {
+          "description": "The first and last measure of the repeat, its endings included.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "signs": {
+          "description": "The text directions or position lines that tell the player about the choice; required for an optional or open repeat.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "uniqueItems": true,
+          "default": []
+        },
+        "rounds": {
+          "description": "How often the repeat is played, or `optional` or `open` for a choice of the player; omitted, 2 or the highest number of its endings (rule `repeat_rounds`).",
+          "oneOf": [{"type": "integer", "minimum": 1}, {"enum": ["optional", "open"]}]
+        },
+        "endings": {
+          "description": "The endings.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Ending"},
+          "default": []
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["rounds"], "properties": {"rounds": {"type": "string"}}},
+          "then": {"required": ["signs"], "properties": {"signs": {"minItems": 1}}}
+        },
+        {
+          "if": {"required": ["rounds"], "properties": {"rounds": {"const": "open"}}},
+          "then": {
+            "properties": {
+              "endings": {
+                "items": {"$ref": "#/$defs/OpenEnding"},
+                "anyOf": [
+                  {"maxItems": 0},
+                  {
+                    "maxItems": 2,
+                    "allOf": [
+                      {
+                        "contains": {
+                          "required": ["when"],
+                          "properties": {"when": {"const": "again"}}
+                        }
+                      },
+                      {
+                        "contains": {
+                          "required": ["when"],
+                          "properties": {"when": {"const": "exit"}}
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "else": {"properties": {"endings": {"items": {"$ref": "#/$defs/CountedEnding"}}}}
+        },
+        {
+          "if": {"required": ["rounds"], "properties": {"rounds": {"const": "optional"}}},
+          "then": {
+            "properties": {
+              "endings": {"items": {"properties": {"times": {"items": {"maximum": 2}}}}}
+            }
+          }
+        }
+      ]
+    },
+    "Ending": {
+      "description": "An ending: of an open repeat with `when`, of every other repeat with `times`.",
+      "oneOf": [{"$ref": "#/$defs/CountedEnding"}, {"$ref": "#/$defs/OpenEnding"}]
+    },
+    "CountedEnding": {
+      "description": "An ending played on the listed passes.",
+      "x-layout": "record",
+      "x-key-order": ["measures", "text", "times"],
+      "type": "object",
+      "required": ["measures", "times"],
+      "additionalProperties": false,
+      "properties": {
+        "measures": {
+          "description": "The first and last measure under the bracket.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "text": {
+          "description": "The printed label; omitted, the pass numbers.",
+          "$ref": "#/$defs/PrintedTextWithAuto"
+        },
+        "times": {
+          "description": "The passes on which the ending is taken.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "OpenEnding": {
+      "description": "An ending of an open repeat.",
+      "x-layout": "record",
+      "x-key-order": ["measures", "text", "when"],
+      "type": "object",
+      "required": ["measures", "text", "when"],
+      "additionalProperties": false,
+      "properties": {
+        "measures": {
+          "description": "The first and last measure under the bracket.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "text": {"description": "The printed label.", "$ref": "#/$defs/PrintedText"},
+        "when": {
+          "description": "Whether the ending is taken before playing again or on leaving the repeat.",
+          "$ref": "#/$defs/EndingWhen"
+        }
+      }
+    },
+    "RouteTarget": {
+      "description": "A place to which a jump can go.",
+      "x-layout": "record",
+      "x-key-order": ["id", "at", "text"],
+      "type": "object",
+      "required": ["at"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "at": {
+          "description": "The global cut of the target, such as `m2` or `m2@end`.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "text": {
+          "description": "The printed sign or text, such as `${segno}`.",
+          "$ref": "#/$defs/PrintedTextOrEmpty",
+          "default": ""
+        }
+      }
+    },
+    "Jump": {
+      "description": "A jump: D.C., D.S., To Coda, Fine or an optional cut.",
+      "x-layout": "record",
+      "x-key-order": ["id", "to", "optional", "at", "text", "times", "replica"],
+      "type": "object",
+      "required": ["to", "at"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "to": {
+          "description": "Where the music goes on: the start or end of the score, or a target.",
+          "oneOf": [{"enum": ["start", "end"]}, {"$ref": "#/$defs/JumpTarget"}]
+        },
+        "optional": {
+          "description": "Whether the jump is an optional cut, which the player may take.",
+          "type": "boolean",
+          "default": false
+        },
+        "at": {
+          "description": "The global cut where the jump leaves, such as `m8@end`.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "text": {
+          "description": "The printed words or sign; omitted, `D.C.` for `start` and `Fine` for `end`.",
+          "$ref": "#/$defs/PrintedTextWithAuto"
+        },
+        "times": {
+          "description": "The arrivals at `at` on which the jump is taken, counted from 1.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true,
+          "default": [1]
+        },
+        "replica": {
+          "description": "Whether repeats are played again after the return (`con`) or once (`senza`).",
+          "$ref": "#/$defs/RepeatReplica",
+          "default": "senza"
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"to": {"type": "object"}}},
+          "then": {"required": ["text"], "properties": {"text": {"$ref": "#/$defs/PrintedText"}}}
+        },
+        {
+          "if": {"required": ["optional"], "properties": {"optional": {"const": true}}},
+          "then": {
+            "required": ["text"],
+            "properties": {"to": {"not": {"const": "start"}}, "replica": {"const": "senza"}}
+          }
+        },
+        {
+          "if": {"properties": {"to": {"const": "end"}}},
+          "then": {"properties": {"replica": {"const": "senza"}}}
+        }
+      ]
+    },
+    "JumpTarget": {
+      "description": "A target as the destination of a jump.",
+      "x-layout": "record",
+      "x-key-order": ["target"],
+      "type": "object",
+      "required": ["target"],
+      "additionalProperties": false,
+      "properties": {"target": {"description": "The name of the target.", "$ref": "#/$defs/Name"}}
+    },
+    "Omission": {
+      "description": "A passage of some voices, or single notes, that may be left out.",
+      "oneOf": [{"$ref": "#/$defs/OmissionRange"}, {"$ref": "#/$defs/OmissionHeads"}]
+    },
+    "OmissionRange": {
+      "description": "A passage that may be left out.",
+      "x-layout": "record",
+      "x-key-order": ["id", "from", "to", "signs", "voices", "times", "of"],
+      "type": "object",
+      "required": ["from", "to", "voices"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "from": {
+          "description": "The global cut where the passage starts, such as `m5`.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "to": {
+          "description": "The global cut where it ends, not included.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "signs": {
+          "description": "The text directions or position lines that tell the player about the choice.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "uniqueItems": true,
+          "default": []
+        },
+        "voices": {
+          "description": "The ordinary voices whose notes may be left out.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "OmissionHeads": {
+      "description": "Single notes that may be left out.",
+      "x-layout": "record",
+      "x-key-order": ["id", "heads", "signs", "times", "of"],
+      "type": "object",
+      "required": ["heads"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "The name of the record, unique in the score; other records and files refer to it.",
+          "$ref": "#/$defs/Name"
+        },
+        "heads": {
+          "description": "The heads that may be left out.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "signs": {
+          "description": "The text directions or position lines that tell the player about the choice.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "uniqueItems": true,
+          "default": []
+        },
+        "times": {
+          "description": "The passes on which this applies, counted in the repeat around it; omitted, by rule `pass_set_times`.",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, by rule `pass_set_of`.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "Appearance": {
+      "description": "How the score is drawn: one table for each graphic part, whose rows name the objects they style.",
+      "x-layout": "object",
+      "x-key-order": ["global", "accidental", "barline", "bass_figure", "beam", "clef", "cross_staff_beam", "direction", "display_staff", "dot", "ending", "event", "fingering", "harmony_style", "hook", "key", "lyric", "mark", "notehead", "ornament_accidental", "ossia", "other_articulation", "page_text", "part", "part_group", "part_label", "pedal", "position", "repeat", "rest", "route_sign", "shared_stem", "span", "span_end", "staff", "stem", "tie", "time_form", "tuplet"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "global": {
+          "description": "The choices for the whole score.",
+          "$ref": "#/$defs/GlobalStyle",
+          "default": {}
+        },
+        "accidental": {
+          "description": "Accidentals.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/AccidentalStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "barline": {
+          "description": "Barlines.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/BarlineStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "bass_figure": {
+          "description": "Single figures of a figured bass.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/BassFigureStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "beam": {
+          "description": "Beams.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/BeamStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "clef": {
+          "description": "Clefs.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/ClefStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "cross_staff_beam": {
+          "description": "Beams of groups across two staves.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/CrossStaffBeamStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "direction": {
+          "description": "Texts of directions.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/DirectionStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "display_staff": {
+          "description": "The staves on which directions, route signs and spans are printed.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/DisplayStaff"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "dot": {
+          "description": "Augmentation dots.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/DotStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "ending": {
+          "description": "Brackets and labels of endings.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/EndingStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "event": {
+          "description": "Whole notes and rests.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/EventStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "fingering": {
+          "description": "Fingerings.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/FingeringStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "harmony_style": {
+          "description": "Styles of single chord symbols.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/HarmonyStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "hook": {
+          "description": "Partial beams.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/HookStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "key": {
+          "description": "Key signatures.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/KeyStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "lyric": {
+          "description": "Syllables.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/LyricStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "mark": {
+          "description": "Marks.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/MarkStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "notehead": {
+          "description": "Noteheads.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/NoteheadStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "ornament_accidental": {
+          "description": "Accidentals of ornaments.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/OrnamentAccidentalStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "ossia": {
+          "description": "Ossias.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/OssiaStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "other_articulation": {
+          "description": "Texts of `other_articulation` marks.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/OtherArticulationStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "page_text": {
+          "description": "Page texts.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PageTextStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "part": {
+          "description": "Choices for single parts.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PartStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "part_group": {
+          "description": "Groups of staves across parts.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PartGroup"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "part_label": {
+          "description": "Part names.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PartLabelStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "pedal": {
+          "description": "Pedals.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PedalAppearance"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "position": {
+          "description": "Staff positions of rests and unpitched notes.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/PositionStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "repeat": {
+          "description": "Repeat signs.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/RepeatStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "rest": {
+          "description": "Rests.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/RestStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "route_sign": {
+          "description": "Signs and texts of targets and jumps.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/RouteSignStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "shared_stem": {
+          "description": "Stems shared by two items.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/SharedStemStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "span": {
+          "description": "Lines and texts of spans.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/SpanStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "span_end": {
+          "description": "Ends of position lines and pedals.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/SpanEndStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "staff": {
+          "description": "Staves.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/StaffStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "stem": {
+          "description": "Stems.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/StemStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "tie": {
+          "description": "Arcs of ties.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/TieStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "time_form": {
+          "description": "Time signatures.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/TimeFormStyle"},
+          "default": [],
+          "uniqueItems": true
+        },
+        "tuplet": {
+          "description": "Tuplet numbers and brackets.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/TupletStyle"},
+          "default": [],
+          "uniqueItems": true
+        }
+      }
+    },
+    "GlobalStyle": {
+      "description": "The choices for the whole score.",
+      "x-layout": "object",
+      "x-key-order": ["stem_policy", "beam_policy", "harmony_style", "tuplet_bracket_shape", "pedal_style", "pedal_print_release", "multi_rest"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stem_policy": {
+          "description": "The direction of the stems without a choice of their own: by rule `stem_direction`, or all up or down.",
+          "$ref": "#/$defs/StemPolicy",
+          "default": "standard"
+        },
+        "beam_policy": {
+          "description": "Whether there are default beams, or only the explicit ones.",
+          "$ref": "#/$defs/BeamPolicy",
+          "default": "standard"
+        },
+        "harmony_style": {
+          "description": "The style of the chord symbols.",
+          "$ref": "#/$defs/GlobalHarmonyStyle",
+          "default": {}
+        },
+        "tuplet_bracket_shape": {
+          "description": "The shape of the tuplet brackets.",
+          "$ref": "#/$defs/BracketShape",
+          "default": "straight"
+        },
+        "pedal_style": {
+          "description": "How pedals are printed: with signs, with a bracket, or with both.",
+          "$ref": "#/$defs/PedalStyle",
+          "default": "sign"
+        },
+        "pedal_print_release": {
+          "description": "Whether the release of a pedal is printed.",
+          "type": "boolean",
+          "default": true
+        },
+        "multi_rest": {
+          "description": "Whether consecutive empty measures are printed as one rest.",
+          "$ref": "#/$defs/MultiRestPolicy",
+          "default": "separate"
+        }
+      }
+    },
+    "GlobalHarmonyStyle": {
+      "description": "The style of the chord symbols of the score.",
+      "x-layout": "object",
+      "x-key-order": ["major_seventh", "minor", "diminished", "half_diminished", "augmented", "note_names"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "major_seventh": {
+          "description": "The sign for a major seventh.",
+          "type": "string",
+          "enum": ["maj7", "triangle"],
+          "default": "maj7"
+        },
+        "minor": {
+          "description": "The sign for a minor chord.",
+          "type": "string",
+          "enum": ["m", "minus"],
+          "default": "m"
+        },
+        "diminished": {
+          "description": "The sign for a diminished chord.",
+          "type": "string",
+          "enum": ["dim", "circle"],
+          "default": "dim"
+        },
+        "half_diminished": {
+          "description": "The sign for a half-diminished chord.",
+          "type": "string",
+          "enum": ["m7b5", "slashed_circle"],
+          "default": "m7b5"
+        },
+        "augmented": {
+          "description": "The sign for an augmented chord.",
+          "type": "string",
+          "enum": ["aug", "plus"],
+          "default": "aug"
+        },
+        "note_names": {
+          "description": "How root and bass are named.",
+          "type": "string",
+          "enum": ["letters", "solfege"],
+          "default": "letters"
+        }
+      }
+    },
+    "AccidentalStyle": {
+      "description": "The accidental of a head.",
+      "x-layout": "record",
+      "x-key-order": ["of", "courtesy", "bracketed", "position", "with_natural", "smufl", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The pitched head.", "$ref": "#/$defs/Name"},
+        "courtesy": {
+          "description": "Whether a courtesy accidental is printed.",
+          "type": "boolean",
+          "default": false
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "position": {
+          "description": "Whether the accidental is printed before or above the head.",
+          "type": "string",
+          "enum": ["before", "above"],
+          "default": "before"
+        },
+        "with_natural": {
+          "description": "Whether a natural is printed with the accidental.",
+          "type": "boolean",
+          "default": false
+        },
+        "smufl": {
+          "description": "The SMuFL name of a synonym of the default glyph.",
+          "$ref": "#/$defs/GlyphName"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "if": {"required": ["with_natural"], "properties": {"with_natural": {"const": true}}},
+      "then": {"properties": {"smufl": false}},
+      "minProperties": 2
+    },
+    "BarlineStyle": {
+      "description": "A printed barline.",
+      "x-layout": "record",
+      "x-key-order": ["of", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The barline.", "$ref": "#/$defs/Name"},
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 2
+    },
+    "BassFigureStyle": {
+      "description": "A printed figure of a figured bass.",
+      "x-layout": "record",
+      "x-key-order": ["of", "figure", "bracketed", "enclosure", "language", "placement", "color", "size", "font"],
+      "type": "object",
+      "required": ["of", "figure"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The figured bass.", "$ref": "#/$defs/Name"},
+        "figure": {
+          "description": "The number of the figure, counted from 1.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "language": {
+          "description": "The language of the text, a BCP 47 tag.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "placement": {
+          "description": "The side of the staff; omitted, that of the figured bass (rule `direction_placement`).",
+          "$ref": "#/$defs/Placement"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 3
+    },
+    "Font": {
+      "description": "The font of a text; a field left out is inherited, and is at last normal, normal and medium.",
+      "x-layout": "object",
+      "x-key-order": ["style", "weight", "size"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "description": "The style of the font.",
+          "type": "string",
+          "enum": ["normal", "italic"]
+        },
+        "weight": {
+          "description": "The weight of the font.",
+          "type": "string",
+          "enum": ["normal", "bold"]
+        },
+        "size": {
+          "description": "The size of the font.",
+          "type": "string",
+          "enum": ["xx_small", "x_small", "small", "medium", "large", "x_large", "xx_large"]
+        }
+      }
+    },
+    "BeamStyle": {
+      "description": "The beam between an item and the one before.",
+      "x-layout": "record",
+      "x-key-order": ["of", "depth", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The note or rest concerned; for a chord, the head that carries the stem on its staff.",
+          "$ref": "#/$defs/Name"
+        },
+        "depth": {
+          "description": "The number of beam levels that join the item to the one before, 0 for none; omitted, by rule `beam_grouping`.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 2
+    },
+    "ClefStyle": {
+      "description": "A printed clef.",
+      "x-layout": "record",
+      "x-key-order": ["of", "staff", "smufl", "color", "size"],
+      "type": "object",
+      "required": ["of", "staff"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The cut of the clef: `m1` for the opening clef, `m1@0` for the clef after the barline, or a cut inside the measure.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "staff": {"description": "The staff of the clef.", "$ref": "#/$defs/Name"},
+        "smufl": {
+          "description": "The SMuFL name of a synonym of the default glyph.",
+          "$ref": "#/$defs/GlyphName"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 3
+    },
+    "CrossStaffBeamStyle": {
+      "description": "The beam of a group across two staves.",
+      "x-layout": "record",
+      "x-key-order": ["of", "placement", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The first head of the group; for a chord, its representative head.",
+          "$ref": "#/$defs/Name"
+        },
+        "placement": {
+          "description": "The side of the beam.",
+          "$ref": "#/$defs/Placement",
+          "default": "above"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 2
+    },
+    "DirectionStyle": {
+      "description": "The printed text of a direction.",
+      "x-layout": "record",
+      "x-key-order": ["of", "order", "alignment", "bracketed", "enclosure", "language", "placement", "color", "size", "font"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The direction.", "$ref": "#/$defs/Name"},
+        "order": {
+          "description": "The rank on its side, counted from 1 next to the head or staff; omitted, by rule `stacking_order`.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "alignment": {
+          "description": "The horizontal alignment of the text; omitted, left, but right for a route text at the end of a measure.",
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "language": {
+          "description": "The language of the text, a BCP 47 tag.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "placement": {
+          "description": "The side of the staff; omitted, by rule `direction_placement`.",
+          "$ref": "#/$defs/Placement"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 2
+    },
+    "DisplayStaff": {
+      "description": "The staff on which a direction, route sign or span is printed.",
+      "x-layout": "record",
+      "x-key-order": ["of", "staff"],
+      "type": "object",
+      "required": ["of", "staff"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The dynamic, tempo, rehearsal mark, target, jump, hairpin, position line or pedal.",
+          "$ref": "#/$defs/Name"
+        },
+        "staff": {
+          "description": "The staff; without a row, by rule `direction_display_staff`.",
+          "$ref": "#/$defs/Name"
+        }
+      }
+    },
+    "DotStyle": {
+      "description": "The augmentation dots of a head or rest.",
+      "x-layout": "record",
+      "x-key-order": ["of", "placement", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The head or rest.", "$ref": "#/$defs/Name"},
+        "placement": {
+          "description": "The side to which the dots move; omitted, by rule `dot_placement`.",
+          "$ref": "#/$defs/Placement"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 2
+    },
+    "EndingStyle": {
+      "description": "The printed bracket and label of an ending.",
+      "x-layout": "record",
+      "x-key-order": ["of", "print_bracket", "print_label", "enclosure", "alignment", "language", "placement", "color", "size", "font", "line_end"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The first measure of the ending.", "$ref": "#/$defs/Name"},
+        "print_bracket": {
+          "description": "Whether the bracket is printed.",
+          "type": "boolean",
+          "default": true
+        },
+        "print_label": {
+          "description": "Whether the label is printed.",
+          "type": "boolean",
+          "default": true
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "alignment": {
+          "description": "The horizontal alignment of the text; omitted, left, but right for a route text at the end of a measure.",
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "language": {
+          "description": "The language of the text, a BCP 47 tag.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "placement": {
+          "description": "The side of the staff.",
+          "$ref": "#/$defs/Placement",
+          "default": "above"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}},
+        "line_end": {
+          "description": "The hook at the end of the bracket; omitted, by rule `ending_line_end`.",
+          "$ref": "#/$defs/LineEnd"
+        }
+      },
+      "if": {"required": ["print_bracket"], "properties": {"print_bracket": {"const": false}}},
+      "then": {"properties": {"print_label": {"const": true}}},
+      "minProperties": 2
+    },
+    "EventStyle": {
+      "description": "The colour and size of a whole note or rest.",
+      "x-layout": "record",
+      "x-key-order": ["of", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The note or rest.", "$ref": "#/$defs/Name"},
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 2
+    },
+    "FingeringStyle": {
+      "description": "A printed fingering.",
+      "x-layout": "record",
+      "x-key-order": ["of", "entry", "bracketed", "enclosure", "placement", "color", "size", "font"],
+      "type": "object",
+      "required": ["of", "entry"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The head with the fingering.", "$ref": "#/$defs/Name"},
+        "entry": {
+          "description": "The number of the entry in the fingering, counted from 1.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "placement": {
+          "description": "The side of the fingering.",
+          "$ref": "#/$defs/Placement",
+          "default": "above"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 3
+    },
+    "HarmonyStyle": {
+      "description": "The style of one chord symbol; a field left out is inherited by rule `harmony_style`.",
+      "x-layout": "record",
+      "x-key-order": ["of", "major_seventh", "minor", "diminished", "half_diminished", "augmented", "note_names"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The chord symbol.", "$ref": "#/$defs/Name"},
+        "major_seventh": {
+          "description": "The sign for a major seventh.",
+          "type": "string",
+          "enum": ["maj7", "triangle"]
+        },
+        "minor": {
+          "description": "The sign for a minor chord.",
+          "type": "string",
+          "enum": ["m", "minus"]
+        },
+        "diminished": {
+          "description": "The sign for a diminished chord.",
+          "type": "string",
+          "enum": ["dim", "circle"]
+        },
+        "half_diminished": {
+          "description": "The sign for a half-diminished chord.",
+          "type": "string",
+          "enum": ["m7b5", "slashed_circle"]
+        },
+        "augmented": {
+          "description": "The sign for an augmented chord.",
+          "type": "string",
+          "enum": ["aug", "plus"]
+        },
+        "note_names": {
+          "description": "How root and bass are named.",
+          "type": "string",
+          "enum": ["letters", "solfege"]
+        }
+      },
+      "minProperties": 2
+    },
+    "HookStyle": {
+      "description": "A partial beam.",
+      "x-layout": "record",
+      "x-key-order": ["of", "level", "side", "color", "size"],
+      "type": "object",
+      "required": ["of", "level"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The note or rest concerned; for a chord, the head that carries the stem on its staff.",
+          "$ref": "#/$defs/Name"
+        },
+        "level": {
+          "description": "The beam level of the partial beam.",
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 8
+        },
+        "side": {
+          "description": "The side of the stem on which it lies; omitted, by rule `beam_hooks`.",
+          "$ref": "#/$defs/HookSide"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 3
+    },
+    "KeyStyle": {
+      "description": "A printed key signature.",
+      "x-layout": "record",
+      "x-key-order": ["of", "scope", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The cut of the key signature, such as `m1`.",
+          "$ref": "#/$defs/GlobalCut"
+        },
+        "scope": {
+          "description": "The part or staff of the key signature; omitted, the whole score.",
+          "$ref": "#/$defs/Name"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "if": {"required": ["scope"]},
+      "then": {"minProperties": 3},
+      "else": {"minProperties": 2}
+    },
+    "LyricStyle": {
+      "description": "A printed syllable.",
+      "x-layout": "record",
+      "x-key-order": ["of", "line", "bracketed", "enclosure", "alignment", "placement", "color", "size", "font"],
+      "type": "object",
+      "required": ["of", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The head with the syllable.", "$ref": "#/$defs/Name"},
+        "line": {
+          "description": "The number of the line in the lyrics of the part, counted from 1.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "alignment": {
+          "description": "The horizontal alignment of the text; omitted, left, but right for a route text at the end of a measure.",
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "placement": {
+          "description": "The side of the staff.",
+          "$ref": "#/$defs/Placement",
+          "default": "below"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 3
+    },
+    "MarkStyle": {
+      "description": "A printed mark.",
+      "x-layout": "record",
+      "x-key-order": ["of", "mark", "order", "bracketed", "enclosure", "smufl", "with_natural", "placement", "color", "size", "font"],
+      "type": "object",
+      "required": ["of", "mark"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The head, rest or barline with the mark; for a chord, its representative head.",
+          "$ref": "#/$defs/Name"
+        },
+        "mark": {"description": "The kind of the mark.", "$ref": "#/$defs/MarkKind"},
+        "order": {
+          "description": "The rank on its side, counted from 1 next to the head or staff; omitted, by rule `stacking_order`.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "smufl": {
+          "description": "The SMuFL name of a synonym of the default glyph.",
+          "$ref": "#/$defs/GlyphName"
+        },
+        "with_natural": {
+          "description": "Whether a natural is printed with the accidental.",
+          "type": "boolean",
+          "default": false
+        },
+        "placement": {
+          "description": "The side of the mark; omitted, `above` for a fermata, for others by rule `mark_placement`.",
+          "$ref": "#/$defs/Placement"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "$comment": "With `mark: \"fermata\"`, `placement` is written directly after `order`.",
+      "if": {"required": ["with_natural"], "properties": {"with_natural": {"const": true}}},
+      "then": {"properties": {"mark": {"const": "accidental_mark"}}},
+      "minProperties": 3
+    },
+    "NoteheadStyle": {
+      "description": "A printed notehead.",
+      "x-layout": "record",
+      "x-key-order": ["of", "smufl", "shape", "filled", "bracketed", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The head.", "$ref": "#/$defs/Name"},
+        "smufl": {
+          "description": "The SMuFL name of a synonym of the default glyph.",
+          "$ref": "#/$defs/GlyphName"
+        },
+        "shape": {
+          "description": "The shape of the notehead.",
+          "$ref": "#/$defs/NoteheadShape",
+          "default": "normal"
+        },
+        "filled": {
+          "description": "Whether the head is filled; omitted, by rule `notehead_filled`.",
+          "type": "boolean"
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "if": {"required": ["smufl"]},
+      "then": {"properties": {"shape": {"enum": ["normal", "diamond"]}}},
+      "minProperties": 2
+    },
+    "OrnamentAccidentalStyle": {
+      "description": "The accidental printed with an ornament.",
+      "x-layout": "record",
+      "x-key-order": ["of", "mark", "auxiliary", "bracketed", "smufl", "placement", "color", "size"],
+      "type": "object",
+      "required": ["of", "mark", "auxiliary"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The head with the ornament.", "$ref": "#/$defs/Name"},
+        "mark": {
+          "description": "The kind of the ornament.",
+          "$ref": "#/$defs/MarkKind",
+          "enum": ["trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "mordent", "inverted_mordent"]
+        },
+        "auxiliary": {
+          "description": "Whether the accidental is that of the upper or the lower auxiliary note.",
+          "$ref": "#/$defs/AuxiliarySide"
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "smufl": {
+          "description": "The SMuFL name of a synonym of the default glyph.",
+          "$ref": "#/$defs/GlyphName"
+        },
+        "placement": {
+          "description": "The side of the accidental; omitted, that of its ornament.",
+          "$ref": "#/$defs/Placement"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 4
+    },
+    "OssiaStyle": {
+      "description": "The way an ossia is printed.",
+      "x-layout": "record",
+      "x-key-order": ["of", "side", "print_clef", "print_key", "barline_link", "enclosure", "color", "size", "font"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The ossia.", "$ref": "#/$defs/Name"},
+        "side": {
+          "description": "Where the ossia is printed: above or below its host, or on the same staff.",
+          "$ref": "#/$defs/OssiaSide",
+          "default": "above"
+        },
+        "print_clef": {
+          "description": "Whether the clef of the ossia is printed.",
+          "type": "boolean",
+          "default": true
+        },
+        "print_key": {
+          "description": "Whether the key signature of the ossia is printed.",
+          "type": "boolean",
+          "default": true
+        },
+        "barline_link": {
+          "description": "The line that links the barlines of the ossia with those of its host.",
+          "type": "string",
+          "enum": ["none", "solid", "dashed", "dotted", "wavy"],
+          "default": "none"
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize",
+          "default": "cue",
+          "not": {"const": "grace_cue"}
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "if": {"required": ["side"], "properties": {"side": {"const": "same_staff"}}},
+      "then": {
+        "properties": {
+          "print_clef": {"const": true},
+          "print_key": {"const": true},
+          "barline_link": {"const": "none"}
+        }
+      },
+      "minProperties": 2
+    },
+    "OtherArticulationStyle": {
+      "description": "A printed text of an `other_articulation`.",
+      "x-layout": "record",
+      "x-key-order": ["of", "entry", "order", "bracketed", "enclosure", "placement", "color", "size", "font"],
+      "type": "object",
+      "required": ["of", "entry"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The head with the mark; for a chord, its representative head.",
+          "$ref": "#/$defs/Name"
+        },
+        "entry": {
+          "description": "The number of the text in the mark, counted from 1.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "order": {
+          "description": "The rank on its side, counted from 1 next to the head or staff; omitted, by rule `stacking_order`.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "placement": {
+          "description": "The side of the text; omitted, by rule `mark_placement`.",
+          "$ref": "#/$defs/Placement"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 3
+    },
+    "PageTextStyle": {
+      "description": "A printed page text.",
+      "x-layout": "record",
+      "x-key-order": ["of", "page", "area", "valign", "enclosure", "alignment", "language", "color", "size", "font"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The page text.", "$ref": "#/$defs/Name"},
+        "page": {
+          "description": "The page, counted from 1.",
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "area": {
+          "description": "The area of the page; omitted, by rule `page_text_area`.",
+          "type": "string",
+          "enum": ["head", "foot"]
+        },
+        "valign": {
+          "description": "The vertical alignment in the area.",
+          "type": "string",
+          "enum": ["top", "middle", "bottom"],
+          "default": "middle"
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "alignment": {
+          "description": "The horizontal alignment; omitted, by rule `page_text_alignment`.",
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "language": {
+          "description": "The language of the text, a BCP 47 tag.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 2
+    },
+    "PartStyle": {
+      "description": "The choices for one part; a field left out has the value of `global`.",
+      "x-layout": "record",
+      "x-key-order": ["of", "stem_policy", "beam_policy", "harmony_style", "tuplet_bracket_shape", "pedal_style", "pedal_print_release", "multi_rest"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The part.", "$ref": "#/$defs/Name"},
+        "stem_policy": {
+          "description": "The direction of the stems without a choice of their own: by rule `stem_direction`, or all up or down.",
+          "$ref": "#/$defs/StemPolicy"
+        },
+        "beam_policy": {
+          "description": "Whether there are default beams, or only the explicit ones.",
+          "$ref": "#/$defs/BeamPolicy"
+        },
+        "harmony_style": {
+          "description": "The style of the chord symbols.",
+          "$ref": "#/$defs/HarmonyPolicy",
+          "default": {}
+        },
+        "tuplet_bracket_shape": {
+          "description": "The shape of the tuplet brackets.",
+          "$ref": "#/$defs/BracketShape"
+        },
+        "pedal_style": {
+          "description": "How pedals are printed: with signs, with a bracket, or with both.",
+          "$ref": "#/$defs/PedalStyle"
+        },
+        "pedal_print_release": {
+          "description": "Whether the release of a pedal is printed.",
+          "type": "boolean"
+        },
+        "multi_rest": {
+          "description": "Whether consecutive empty measures are printed as one rest.",
+          "$ref": "#/$defs/MultiRestPolicy"
+        }
+      },
+      "minProperties": 2
+    },
+    "HarmonyPolicy": {
+      "description": "The style of the chord symbols of a part; a field left out is inherited by rule `harmony_style`.",
+      "x-layout": "object",
+      "x-key-order": ["major_seventh", "minor", "diminished", "half_diminished", "augmented", "note_names"],
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "major_seventh": {
+          "description": "The sign for a major seventh.",
+          "type": "string",
+          "enum": ["maj7", "triangle"]
+        },
+        "minor": {
+          "description": "The sign for a minor chord.",
+          "type": "string",
+          "enum": ["m", "minus"]
+        },
+        "diminished": {
+          "description": "The sign for a diminished chord.",
+          "type": "string",
+          "enum": ["dim", "circle"]
+        },
+        "half_diminished": {
+          "description": "The sign for a half-diminished chord.",
+          "type": "string",
+          "enum": ["m7b5", "slashed_circle"]
+        },
+        "augmented": {
+          "description": "The sign for an augmented chord.",
+          "type": "string",
+          "enum": ["aug", "plus"]
+        },
+        "note_names": {
+          "description": "How root and bass are named.",
+          "type": "string",
+          "enum": ["letters", "solfege"]
+        }
+      }
+    },
+    "PartGroup": {
+      "description": "A group of staves across parts.",
+      "x-layout": "record",
+      "x-key-order": ["parts", "symbol", "join_barlines"],
+      "type": "object",
+      "required": ["parts", "symbol"],
+      "additionalProperties": false,
+      "properties": {
+        "parts": {
+          "description": "The adjacent parts of the group, in written order.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "symbol": {
+          "description": "The symbol before the staves.",
+          "type": "string",
+          "enum": ["bracket", "brace", "square"]
+        },
+        "join_barlines": {
+          "description": "Whether the barlines run through all staves of the group.",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "PartLabelStyle": {
+      "description": "A printed part name.",
+      "x-layout": "record",
+      "x-key-order": ["of", "label", "enclosure", "alignment", "language", "color", "size", "font"],
+      "type": "object",
+      "required": ["of", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The part.", "$ref": "#/$defs/Name"},
+        "label": {
+          "description": "Whether the name or its abbreviation is concerned.",
+          "$ref": "#/$defs/PartLabelKind"
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "alignment": {
+          "description": "The horizontal alignment of the text; omitted, left, but right for a route text at the end of a measure.",
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "language": {
+          "description": "The language of the text, a BCP 47 tag.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 3
+    },
+    "PedalAppearance": {
+      "description": "The printed signs of a pedal.",
+      "x-layout": "record",
+      "x-key-order": ["of", "enclosure", "placement", "style", "print_release", "color", "size", "font"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The pedal.", "$ref": "#/$defs/Name"},
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "placement": {
+          "description": "The side of the staff.",
+          "$ref": "#/$defs/Placement",
+          "default": "below"
+        },
+        "style": {
+          "description": "How the pedal is printed; omitted, by rule `pedal_style`.",
+          "$ref": "#/$defs/PedalStyle"
+        },
+        "print_release": {
+          "description": "Whether the release is printed; omitted, by rule `pedal_print_release`.",
+          "type": "boolean"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 2
+    },
+    "PositionStyle": {
+      "description": "The staff position of a rest or an unpitched note.",
+      "x-layout": "record",
+      "x-key-order": ["of", "pitch"],
+      "type": "object",
+      "required": ["of", "pitch"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The rest or unpitched note.", "$ref": "#/$defs/Name"},
+        "pitch": {
+          "description": "The written step and octave, such as `B4`; without a row, by rule `unpitched_staff_position` or left to layout.",
+          "$ref": "#/$defs/NaturalPitch"
+        }
+      }
+    },
+    "RepeatStyle": {
+      "description": "The printed signs of a repeat.",
+      "x-layout": "record",
+      "x-key-order": ["of", "end", "print_start", "repeat_wings", "color", "size"],
+      "type": "object",
+      "required": ["of", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The first measure of the repeat.", "$ref": "#/$defs/Name"},
+        "end": {"description": "The last measure of the repeat.", "$ref": "#/$defs/Name"},
+        "print_start": {
+          "description": "Whether the start sign is printed; omitted, by rule `repeat_print_start`.",
+          "type": "boolean"
+        },
+        "repeat_wings": {
+          "description": "The wings of the repeat signs.",
+          "type": "string",
+          "enum": ["none", "straight", "curved", "double_straight", "double_curved"],
+          "default": "none"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 3
+    },
+    "RestStyle": {
+      "description": "A printed rest.",
+      "x-layout": "record",
+      "x-key-order": ["of", "bracketed", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The rest.", "$ref": "#/$defs/Name"},
+        "bracketed": {
+          "description": "The brackets around the printed object; omitted, none.",
+          "type": "string",
+          "enum": ["round", "square"]
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 2
+    },
+    "RouteSignStyle": {
+      "description": "The printed sign or text of a target or jump.",
+      "x-layout": "record",
+      "x-key-order": ["of", "alignment", "smufl", "enclosure", "language", "placement", "color", "size", "font"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The target or jump.", "$ref": "#/$defs/Name"},
+        "alignment": {
+          "description": "The horizontal alignment of the text; omitted, left, but right for a route text at the end of a measure.",
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "smufl": {
+          "description": "The SMuFL name of a synonym of the default glyph.",
+          "$ref": "#/$defs/GlyphName"
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "language": {
+          "description": "The language of the text, a BCP 47 tag.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "placement": {
+          "description": "The side of the staff.",
+          "$ref": "#/$defs/Placement",
+          "default": "above"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 2
+    },
+    "SharedStemStyle": {
+      "description": "One stem shared by two items of different voices.",
+      "x-layout": "record",
+      "x-key-order": ["items", "direction", "color", "size"],
+      "type": "object",
+      "required": ["items"],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "description": "The two notes or chords, each by its representative head.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "direction": {
+          "description": "The direction of the stem; omitted, by rule `shared_stem.direction`.",
+          "$ref": "#/$defs/StemDirection",
+          "enum": ["up", "down"]
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      }
+    },
+    "SpanStyle": {
+      "description": "The printed line and text of a span.",
+      "x-layout": "record",
+      "x-key-order": ["of", "spread", "enclosure", "language", "unbroken", "placement", "color", "size", "font", "line_type", "dash_length", "space_length", "segments"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The span.", "$ref": "#/$defs/Name"},
+        "spread": {
+          "description": "The pieces of the text of a position line, spread evenly along the line.",
+          "type": "array",
+          "items": {"type": "string", "$ref": "#/$defs/PrintedText"},
+          "minItems": 2
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "language": {
+          "description": "The language of the text, a BCP 47 tag.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "unbroken": {
+          "description": "Whether an arpeggio is drawn as one stroke across staves; omitted, by rule `arpeggio_unbroken`.",
+          "type": "boolean"
+        },
+        "placement": {
+          "description": "The side of the span; omitted, by rule `slur_placement` for arcs, by rule `octave_line_placement` for octave lines, for others by rule `direction_placement`.",
+          "$ref": "#/$defs/Placement"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}},
+        "line_type": {
+          "description": "The stroke of the line; omitted, the usual one of its kind.",
+          "$ref": "#/$defs/LineType"
+        },
+        "dash_length": {
+          "description": "The length of the dashes; omitted, left to layout.",
+          "$ref": "#/$defs/NonnegativeRational"
+        },
+        "space_length": {
+          "description": "The length of the gaps between dashes; omitted, left to layout.",
+          "$ref": "#/$defs/NonnegativeRational"
+        },
+        "segments": {
+          "description": "The points where the span is continued in print, for example at a line break.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Segment"},
+          "default": []
+        }
+      },
+      "minProperties": 2
+    },
+    "Segment": {
+      "description": "A point where a span is continued in print.",
+      "x-layout": "record",
+      "x-key-order": ["at"],
+      "type": "object",
+      "required": ["at"],
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "description": "A global cut for hairpins and position lines; for other spans a head, or `n@end` for the end of its note.",
+          "type": "string"
+        }
+      }
+    },
+    "SpanEndStyle": {
+      "description": "One end of a position line or pedal.",
+      "x-layout": "record",
+      "x-key-order": ["of", "end", "color", "size", "line_end"],
+      "type": "object",
+      "required": ["of", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The position line or pedal.", "$ref": "#/$defs/Name"},
+        "end": {"description": "The end concerned.", "$ref": "#/$defs/SpanEndpoint"},
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "line_end": {
+          "description": "The hook or arrow at this end of a position line.",
+          "$ref": "#/$defs/LineEnd",
+          "default": "none"
+        }
+      },
+      "minProperties": 3
+    },
+    "StaffStyle": {
+      "description": "A printed staff.",
+      "x-layout": "record",
+      "x-key-order": ["of", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The staff.", "$ref": "#/$defs/Name"},
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 2
+    },
+    "StemStyle": {
+      "description": "The stem of a note or chord on one staff.",
+      "x-layout": "record",
+      "x-key-order": ["of", "direction", "color", "size"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The note or rest concerned; for a chord, the head that carries the stem on its staff.",
+          "$ref": "#/$defs/Name"
+        },
+        "direction": {
+          "description": "The direction of the stem; omitted, by rule `stem_direction`.",
+          "$ref": "#/$defs/StemDirection"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        }
+      },
+      "minProperties": 2
+    },
+    "TieStyle": {
+      "description": "The printed arc of a tie.",
+      "x-layout": "record",
+      "x-key-order": ["of", "to", "placement", "print_start", "color", "size", "line_type", "dash_length", "space_length", "segments"],
+      "type": "object",
+      "required": ["of", "to"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {"description": "The first head of the tie.", "$ref": "#/$defs/Name"},
+        "to": {"description": "The second head of the tie.", "$ref": "#/$defs/Name"},
+        "placement": {
+          "description": "The side of the arc; omitted, by rule `tie_placement`.",
+          "$ref": "#/$defs/Placement"
+        },
+        "print_start": {
+          "description": "Whether the start of the arc is printed; omitted, by rule `tie_start_visible`.",
+          "type": "boolean"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "line_type": {
+          "description": "The stroke of the line; omitted, the usual one of its kind.",
+          "$ref": "#/$defs/LineType"
+        },
+        "dash_length": {
+          "description": "The length of the dashes; omitted, left to layout.",
+          "$ref": "#/$defs/NonnegativeRational"
+        },
+        "space_length": {
+          "description": "The length of the gaps between dashes; omitted, left to layout.",
+          "$ref": "#/$defs/NonnegativeRational"
+        },
+        "segments": {
+          "description": "The points where the span is continued in print, for example at a line break.",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Segment"},
+          "default": []
+        }
+      },
+      "minProperties": 3
+    },
+    "TimeFormStyle": {
+      "description": "A printed time signature.",
+      "x-layout": "record",
+      "x-key-order": ["of", "scope", "form", "alignment", "language", "color", "size", "font"],
+      "type": "object",
+      "required": ["of"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The measure that writes the time signature.",
+          "$ref": "#/$defs/Name"
+        },
+        "scope": {"description": "The part concerned; omitted, all parts.", "$ref": "#/$defs/Name"},
+        "form": {
+          "description": "The form of the time signature; omitted, `fraction`, or `none` in free time (rule `time_form`).",
+          "oneOf": [
+            {"$ref": "#/$defs/TimeFormName"},
+            {"$ref": "#/$defs/Interchangeable"},
+            {"$ref": "#/$defs/TimeSymbol"},
+            {"$ref": "#/$defs/TimeText"}
+          ]
+        },
+        "alignment": {
+          "description": "The horizontal alignment of the text; omitted, left, but right for a route text at the end of a measure.",
+          "type": "string",
+          "enum": ["left", "center", "right"]
+        },
+        "language": {
+          "description": "The language of the text, a BCP 47 tag.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "if": {"required": ["scope"]},
+      "then": {"minProperties": 3},
+      "else": {"minProperties": 2}
+    },
+    "Interchangeable": {
+      "description": "The form of a time signature printed with a second one.",
+      "x-layout": "record",
+      "x-key-order": ["interchangeable"],
+      "type": "object",
+      "required": ["interchangeable"],
+      "additionalProperties": false,
+      "properties": {
+        "interchangeable": {
+          "description": "The other time signature, of the same length.",
+          "$ref": "#/$defs/TimeSignature",
+          "not": {"const": "senza_misura"}
+        }
+      }
+    },
+    "TimeSymbol": {
+      "description": "The form of a time signature printed as a symbol.",
+      "x-layout": "record",
+      "x-key-order": ["symbol"],
+      "type": "object",
+      "required": ["symbol"],
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {"description": "The symbol, 1 to 64 characters.", "$ref": "#/$defs/PlainText"}
+      }
+    },
+    "TimeText": {
+      "description": "The form of a time signature printed as a text.",
+      "x-layout": "record",
+      "x-key-order": ["text"],
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {"description": "The text, 1 to 64 characters.", "$ref": "#/$defs/PrintedText"}
+      }
+    },
+    "TupletStyle": {
+      "description": "The number and bracket of a tuplet.",
+      "x-layout": "record",
+      "x-key-order": ["of", "depth", "enclosure", "number", "text", "print_bracket", "bracket_shape", "placement", "color", "size", "font"],
+      "type": "object",
+      "required": ["of", "depth"],
+      "additionalProperties": false,
+      "properties": {
+        "of": {
+          "description": "The first note of the tuplet; for a chord, its representative head.",
+          "$ref": "#/$defs/Name"
+        },
+        "depth": {
+          "description": "The level of the tuplet, counted from the outside in.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "enclosure": {
+          "description": "The shape around the text.",
+          "type": "string",
+          "enum": ["rectangle", "square", "oval", "circle", "bracket", "inverted_bracket", "triangle", "diamond", "pentagon", "hexagon", "heptagon", "octagon", "nonagon", "decagon", "none"],
+          "default": "none"
+        },
+        "number": {
+          "description": "Whether the first number of the ratio or the whole ratio is printed.",
+          "type": "string",
+          "enum": ["actual", "ratio"],
+          "default": "actual"
+        },
+        "text": {
+          "description": "The text printed in place of the number; `${auto}` inserts the number; empty, none.",
+          "$ref": "#/$defs/PrintedTextWithAutoOrEmpty"
+        },
+        "print_bracket": {
+          "description": "Whether the bracket is printed; omitted, by rule `tuplet_bracket`.",
+          "type": "boolean"
+        },
+        "bracket_shape": {
+          "description": "The shape of the bracket; omitted, by rule `tuplet_bracket_shape`.",
+          "$ref": "#/$defs/BracketShape"
+        },
+        "placement": {
+          "description": "The side of the tuplet; omitted, by rule `tuplet_placement`.",
+          "$ref": "#/$defs/Placement"
+        },
+        "color": {
+          "description": "The colour, `#RRGGBB` or `#AARRGGBB`; omitted, the usual one.",
+          "$ref": "#/$defs/Color"
+        },
+        "size": {
+          "description": "The size relative to the base size of the graphic; omitted, the usual one.",
+          "$ref": "#/$defs/NotationSize"
+        },
+        "font": {"description": "The font of the text.", "$ref": "#/$defs/Font", "default": {}}
+      },
+      "minProperties": 3
+    },
+    "LyricLine": {
+      "description": "A verse.",
+      "x-layout": "object",
+      "x-key-order": ["language", "times", "of", "words"],
+      "type": "object",
+      "required": ["words"],
+      "dependentRequired": {"of": ["times"]},
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "description": "The language of the line, a BCP 47 tag; lines in one language form a group.",
+          "$ref": "#/$defs/LanguageTag"
+        },
+        "times": {
+          "description": "The passes on which the line is sung; omitted, the lines of a group take turns (rule `lyric_round`).",
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "of": {
+          "description": "The first and last measure of the repeat whose passes `times` counts; omitted, the innermost one (rule `lyric_round`).",
+          "type": "array",
+          "items": {"$ref": "#/$defs/Name"},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "words": {
+          "description": "The words, each a list of syllables.",
+          "type": "array",
+          "items": {
+            "description": "A word: its syllables in order.",
+            "x-layout": "record",
+            "type": "array",
+            "minItems": 1,
+            "items": {"$ref": "#/$defs/Syllable"}
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "Syllable": {
+      "description": "A syllable on one note.",
+      "x-layout": "record",
+      "x-key-order": ["note_id", "extender", "text"],
+      "type": "object",
+      "required": ["note_id", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "note_id": {
+          "description": "The note of the syllable; for a chord, its representative head.",
+          "$ref": "#/$defs/Name"
+        },
+        "extender": {
+          "description": "Whether an extender line is printed after the syllable.",
+          "type": "boolean",
+          "default": false
+        },
+        "text": {"description": "The printed syllable.", "$ref": "#/$defs/PrintedText"}
+      }
+    },
+    "Text": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff]*$",
+      "$comment": "Any text that XML can hold."
+    },
+    "PageRole": {
+      "type": "string",
+      "enum": ["title", "subtitle", "composer", "lyricist", "arranger", "rights", "part_name", "other"]
+    },
+    "Name": {
+      "type": "string",
+      "pattern": "^(?!score(?:@|$))[^@\\u0000-\\u0020\\u007f-\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufffe\\uffff]+$",
+      "$comment": "A name: no white space, no control character, no `@`, and not the word `score`."
+    },
+    "PrintedText": {
+      "type": "string",
+      "pattern": "^[\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb*]*(?:[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb*$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{(?!auto\\})[0-9A-Za-z]+\\})(?:[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{(?!auto\\})[0-9A-Za-z]+\\})*$",
+      "$comment": "A visible text with the markup of printed texts: `*italic*`, `**bold**`, `${glyphName}`, and `\\*`, `$$`, `\\\\` for the characters themselves."
+    },
+    "PlainText": {
+      "type": "string",
+      "pattern": "^[\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb]*[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb][^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff]*$",
+      "$comment": "A visible text without markup."
+    },
+    "PrintedTextWithAutoOrEmpty": {
+      "type": "string",
+      "pattern": "^(?:[\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb*]*(?:[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb*$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{[0-9A-Za-z]+\\})(?:[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{[0-9A-Za-z]+\\})*)?$",
+      "$comment": "A printed text in which `${auto}` stands for the default text, or the empty string."
+    },
+    "PrintedTextOrEmpty": {
+      "type": "string",
+      "pattern": "^(?:[\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb*]*(?:[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb*$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{(?!auto\\})[0-9A-Za-z]+\\})(?:[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{(?!auto\\})[0-9A-Za-z]+\\})*)?$",
+      "$comment": "A printed text, or the empty string."
+    },
+    "OssiaKind": {"type": "string", "enum": ["merge", "choice", "decoration"]},
+    "MeasureAlignment": {"type": "string", "enum": ["left", "right"]},
+    "ClefKind": {
+      "type": "string",
+      "enum": ["treble", "bass", "alto", "tenor", "percussion", "soprano", "mezzo_soprano", "baritone_c", "baritone_f", "french_violin", "sub_bass"]
+    },
+    "LocalCut": {
+      "type": "string",
+      "pattern": "^(?:end|[+-]?0+(?:/[+-]?0*[1-9][0-9]*)?|\\+?0*[1-9][0-9]*(?:/\\+?0*[1-9][0-9]*)?|-0*[1-9][0-9]*/-0*[1-9][0-9]*)$",
+      "$comment": "A point in the measure that holds the record: an offset in quarter notes, or `end`."
+    },
+    "PitchClass": {
+      "type": "string",
+      "pattern": "^[A-G](?:##?|bb?)?$",
+      "$comment": "A letter with its accidental; the letter alone is a natural."
+    },
+    "KeySignaturePolicy": {"type": "string", "enum": ["derived", "none"]},
+    "Interval": {
+      "type": "string",
+      "pattern": "^[+-](?:P0*(?:1|4|5|8|11|12|15|18|19|22|25|26|29|32|33|36|39|40|43|46|47|50|53|54|57|60|61|64|67|68|71)|[Mm]0*(?:2|3|6|7|9|10|13|14|16|17|20|21|23|24|27|28|30|31|34|35|37|38|41|42|44|45|48|49|51|52|55|56|58|59|62|63|65|66|69|70)|(?:A{1,120}|d{1,120})0*(?:[1-9]|[1-6][0-9]|7[01]))$",
+      "$comment": "A direction, a quality and a degree from 1 to 71, such as `-M2`; `+P1` is no transposition."
+    },
+    "WrittenValue": {
+      "type": "string",
+      "enum": ["maxima", "long", "breve", "1", "2", "4", "8", "16", "32", "64", "128", "256", "512", "1024", "measure"]
+    },
+    "Placement": {"type": "string", "enum": ["above", "below"]},
+    "FermataShape": {
+      "type": "string",
+      "enum": ["normal", "very_short", "short", "long", "very_long"]
+    },
+    "Pitch": {
+      "type": "string",
+      "pattern": "^(?:[A-G](?:##?|bb?)?(?:0*[0-8]|-0+)|(?:C(?:##?)?|[D-GAB](?:##?|bb?)?)-0*1|B##?-0*2|(?:[C-F](?:##?|bb?)?|G(?:bb?)?|Abb)0*9)$",
+      "$comment": "A concert pitch from `C-1` to `G9`; `C4` is middle C."
+    },
+    "Fingering": {
+      "type": "string",
+      "pattern": "^(?=.{1,4096}$)[0-5](?:[ -][0-5])*$",
+      "$comment": "Digits from 0 to 5, joined by hyphens for a change of finger, separated by single spaces."
+    },
+    "PitchOrRest": {
+      "type": "string",
+      "pattern": "^(?:rest|snare_drum|[A-G](?:##?|bb?)?(?:0*[0-8]|-0+)|(?:C(?:##?)?|[D-GAB](?:##?|bb?)?)-0*1|B##?-0*2|(?:[C-F](?:##?|bb?)?|G(?:bb?)?|Abb)0*9)$",
+      "$comment": "A concert pitch from `C-1` to `G9`, `rest` or `snare_drum`; `C4` is middle C."
+    },
+    "TupletRatio": {
+      "type": "string",
+      "pattern": "^0*(?:[1-9]|[1-5][0-9]|6[0-4]):0*(?:[1-9]|[1-5][0-9]|6[0-4])$",
+      "$comment": "A ratio `actual:normal`, both from 1 to 64."
+    },
+    "PositiveRational": {
+      "type": "string",
+      "pattern": "^(?:\\+?0*[1-9][0-9]*(?:/\\+?0*[1-9][0-9]*)?|-0*[1-9][0-9]*/-0*[1-9][0-9]*)$",
+      "$comment": "A positive rational such as `3` or `3/2`; lengths are in quarter notes."
+    },
+    "ChordSymbol": {
+      "type": "string",
+      "pattern": "^[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*(?:N\\.C\\.?|NC|(?:[A-Ga-g]|Do|Re|Mi|Fa|Sol|La|Si)(?:##|♯♯|𝄪|bb|♭♭|𝄫|#|♯|b|♭)?(?:m|-|min|aug|dim|7|maj7|m7|-7|min7|dim7|aug7|m7b5|-7b5|min7b5|mMaj7|-Maj7|minMaj7|6|m6|-6|min6|9|maj9|m9|-9|min9|11|maj11|m11|-11|min11|13|maj13|m13|-13|min13|sus2|sus4|5|M|maj|\\+|\\+7|°|o|°7|o7|ø|ø7|Δ|Δ7|M7|mΔ|-Δ|mΔ7|-Δ7|Δ9|Δ11|Δ13|sus)?(?:\\([\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*(?:(?:##|♯♯|𝄪|bb|♭♭|𝄫|#|♯|b|♭)|add(?:##|♯♯|𝄪|bb|♭♭|𝄫|#|♯|b|♭)?|omit|no)[1-9][0-9]?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*(?:,[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*(?:(?:##|♯♯|𝄪|bb|♭♭|𝄫|#|♯|b|♭)|add(?:##|♯♯|𝄪|bb|♭♭|𝄫|#|♯|b|♭)?|omit|no)[1-9][0-9]?[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*)*\\))?(?:/(?:[A-Ga-g]|Do|Re|Mi|Fa|Sol|La|Si)(?:##|♯♯|𝄪|bb|♭♭|𝄫|#|♯|b|♭)?)?)[\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]*$",
+      "$comment": "Root, quality, modifications in brackets and bass, such as `Cmaj7(b9)/E`, or `N.C.`."
+    },
+    "PrintedTextWithAuto": {
+      "type": "string",
+      "pattern": "^[\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb*]*(?:[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff\\u0009\\u000a\\u000d\\u0020\\u0085\\u00a0\\u00ad\\u034f\\u061c\\u115f\\u1160\\u1680\\u17b4\\u17b5\\u180b-\\u180f\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u206f\\u2800\\u3000\\u3164\\ufe00-\\ufe0f\\ufeff\\uffa0\\ufff9-\\ufffb*$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{[0-9A-Za-z]+\\})(?:[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\ufffe\\uffff\\ue000-\\uf8ff$\\\\]|\\$\\$|\\\\[*\\\\]|\\$\\{[0-9A-Za-z]+\\})*$",
+      "$comment": "A printed text in which `${auto}` stands for the default text."
+    },
+    "MetronomeValue": {
+      "type": "string",
+      "pattern": "^(?:maxima|long|breve|1|2|4|8|16|32|64|128|256|512|1024)\\.{0,2}$",
+      "$comment": "A written value with up to two dots, such as `4.`."
+    },
+    "BarlineKind": {
+      "type": "string",
+      "enum": ["regular", "dotted", "dashed", "heavy", "light_light", "light_heavy", "heavy_light", "heavy_heavy", "tick", "short", "none"]
+    },
+    "TimeSignature": {
+      "type": "string",
+      "pattern": "^(?:senza_misura|(?:0*[1-9][0-9]{0,3}(?:/0*(?:1|2|4|8|16|32|64|128|256|512|1024))?\\+){0,15}0*[1-9][0-9]{0,3}/0*(?:1|2|4|8|16|32|64|128|256|512|1024))$",
+      "$comment": "A time signature such as `4/4`, `3+2/8` or `2/4+3/8`, or `senza_misura` for free time."
+    },
+    "NotePoint": {
+      "type": "string",
+      "pattern": "^(?!score(?:@|$))[^@\\u0000-\\u0020\\u007f-\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufffe\\uffff]+(?:@(?:end|[+-]?0+(?:/[+-]?0*[1-9][0-9]*)?))?$",
+      "$comment": "The name n of a head for its attack, or `n@end` for the end of its note."
+    },
+    "HairpinKind": {"type": "string", "enum": ["crescendo", "diminuendo"]},
+    "GlobalCut": {
+      "type": "string",
+      "pattern": "^(?!score(?:@|$))[^@\\u0000-\\u0020\\u007f-\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufffe\\uffff]+(?:@(?:end|[+-]?0+(?:/[+-]?0*[1-9][0-9]*)?|\\+?0*[1-9][0-9]*(?:/\\+?0*[1-9][0-9]*)?|-0*[1-9][0-9]*/-0*[1-9][0-9]*))?$",
+      "$comment": "A point in the score: `m` for the start of the measure named m, `m@3/2` for an offset in it, `m@end` for its end."
+    },
+    "PedalKind": {"type": "string", "enum": ["damper", "soft", "sostenuto"]},
+    "NoteAttack": {
+      "type": "string",
+      "pattern": "^(?!score(?:@|$))[^@\\u0000-\\u0020\\u007f-\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufffe\\uffff]+(?:@[+-]?0+(?:/[+-]?0*[1-9][0-9]*)?)?$",
+      "$comment": "The name of a head, for its attack."
+    },
+    "EndingWhen": {"type": "string", "enum": ["again", "exit"]},
+    "RepeatReplica": {"type": "string", "enum": ["senza", "con"]},
+    "StemPolicy": {"type": "string", "enum": ["standard", "force_up", "force_down"]},
+    "BeamPolicy": {"type": "string", "enum": ["standard", "none"]},
+    "BracketShape": {"type": "string", "enum": ["straight", "curved"]},
+    "PedalStyle": {"type": "string", "enum": ["sign", "bracket", "sign_bracket"]},
+    "MultiRestPolicy": {"type": "string", "enum": ["separate", "condense"]},
+    "NotationSize": {"type": "string", "enum": ["full", "cue", "grace_cue", "large"]},
+    "GlyphName": {
+      "type": "string",
+      "pattern": "^[0-9A-Za-z]+$",
+      "$comment": "The name of a SMuFL glyph."
+    },
+    "Color": {
+      "type": "string",
+      "pattern": "^#(?:[0-9A-Fa-f]{6}|(?!00)[0-9A-Fa-f]{8})$",
+      "$comment": "`#RRGGBB`, or `#AARRGGBB` with an alpha other than 00."
+    },
+    "LanguageTag": {
+      "type": "string",
+      "pattern": "^(?:(?:[A-Za-z]{2,3}(?:-[A-Za-z]{3}){0,3}|[A-Za-z]{4,8})(?:-[A-Za-z]{4})?(?:-(?:[A-Za-z]{2}|[0-9]{3}))?(?:-(?:[0-9A-Za-z]{5,8}|[0-9][0-9A-Za-z]{3}))*(?:-[0-9A-WYZa-wyz](?:-[0-9A-Za-z]{2,8})+)*(?:-[Xx](?:-[0-9A-Za-z]{1,8})+)?|[Xx](?:-[0-9A-Za-z]{1,8})+|[Ii]-[A-Za-z]{3,8}|[Ee][Nn]-[Gg][Bb]-[Oo][Ee][Dd]|[Ss][Gg][Nn]-(?:[Bb][Ee]-(?:[Ff][Rr]|[Nn][Ll])|[Cc][Hh]-[Dd][Ee]))$",
+      "$comment": "A language tag of BCP 47, such as `de` or `zh-Hant`."
+    },
+    "LineEnd": {"type": "string", "enum": ["up", "down", "both", "arrow", "none"]},
+    "HookSide": {"type": "string", "enum": ["left", "right"]},
+    "MarkKind": {
+      "type": "string",
+      "enum": ["staccato", "staccatissimo", "tenuto", "detached_legato", "spiccato", "accent", "strong_accent", "strong_accent_down", "stress", "unstress", "soft_accent", "up_bow", "down_bow", "open_string", "snap_pizzicato", "thumb_position", "stopped", "harmonic", "string", "trill", "turn", "delayed_turn", "inverted_turn", "delayed_inverted_turn", "vertical_turn", "inverted_vertical_turn", "shake", "mordent", "inverted_mordent", "schleifer", "haydn", "accidental_mark", "other_ornament", "scoop", "plop", "doit", "falloff", "breath_mark", "caesura", "other_articulation", "fermata", "let_ring"]
+    },
+    "NoteheadShape": {
+      "type": "string",
+      "enum": ["slash", "triangle", "diamond", "square", "cross", "x", "circle_x", "inverted_triangle", "arrow_down", "arrow_up", "circled", "slashed", "back_slashed", "normal", "cluster", "circle_dot", "left_triangle", "rectangle", "do", "re", "mi", "fa", "fa_up", "so", "la", "ti"]
+    },
+    "AuxiliarySide": {"type": "string", "enum": ["upper", "lower"]},
+    "OssiaSide": {"type": "string", "enum": ["above", "below", "same_staff"]},
+    "PartLabelKind": {"type": "string", "enum": ["name", "abbreviation"]},
+    "NaturalPitch": {
+      "type": "string",
+      "pattern": "^(?:[A-G](?:0*[0-8]|-0*[01])|[C-G]0*9)$",
+      "$comment": "A step and an octave; `C4` is middle C."
+    },
+    "StemDirection": {"type": "string", "enum": ["up", "down", "none"]},
+    "LineType": {"type": "string", "enum": ["solid", "dashed", "dotted", "wavy"]},
+    "NonnegativeRational": {
+      "type": "string",
+      "pattern": "^(?:[+-]?0+(?:/[+-]?0*[1-9][0-9]*)?|\\+?0*[1-9][0-9]*(?:/\\+?0*[1-9][0-9]*)?|-0*[1-9][0-9]*/-0*[1-9][0-9]*)$",
+      "$comment": "A rational from 0, such as `3` or `3/2`; lengths are in quarter notes."
+    },
+    "SpanEndpoint": {"type": "string", "enum": ["start", "end"]},
+    "TimeFormName": {
+      "type": "string",
+      "enum": ["fraction", "common", "cut", "single_number", "note", "dotted_note", "none"]
+    },
+    "RuleSet": {
+      "type": "string",
+      "pattern": "^(?:unspecified|(?:standard|[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+)/[1-9][0-9]*)$",
+      "$comment": "`standard/1`, `unspecified`, or a rule set of one's own such as `com.example.house/3`."
+    }
+  }
+}

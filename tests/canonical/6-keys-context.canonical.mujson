@@ -1,0 +1,96 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "name": {"value": "Horn"},
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      },
+      {"id": "q", "staves": [{"id": "u"}], "voices": [{"id": "x", "staff": "u"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "s"},
+            {"name": "bass", "staff": "t", "octave": -1},
+            {"name": "alto", "staff": "u"},
+            {"name": "tenor", "at": "0", "staff": "s", "after_graces": true},
+            {"name": "treble", "at": "2", "staff": "s"}
+          ],
+          "key": [
+            {"key": ["F#", "C#"]},
+            {"scope": "q", "key": ["Bb"]},
+            {"scope": "u", "key": []},
+            {"at": "1", "scope": "t", "key": ["Bb", "Eb"]}
+          ],
+          "transpose": [
+            {"part": "p", "transpose": "-M2", "key_signature": "none"},
+            {"part": "q", "transpose": "+m3"}
+          ]
+        },
+        "voices": {
+          "v": [
+            {"note": "C4", "type": "2", "graces": [
+              {"note": "B3", "type": "8"}
+            ]},
+            {"note": "D4", "type": "2"}
+          ],
+          "w": [
+            {"note": "C3", "type": "4"},
+            {"note": "rest", "type": "2", "dots": 1}
+          ],
+          "x": [
+            {"note": "E4", "type": "1"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "context": {
+          "clef": [
+            {"name": "soprano", "at": "1", "staff": "s"},
+            {"name": "baritone_f", "at": "1", "staff": "t"},
+            {"name": "mezzo_soprano", "at": "2", "staff": "s"},
+            {"name": "french_violin", "at": "2", "staff": "t"},
+            {"name": "baritone_c", "at": "3", "staff": "s"},
+            {"name": "sub_bass", "at": "3", "staff": "t"}
+          ],
+          "transpose": [
+            {"at": "2", "part": "p", "transpose": "+P1"}
+          ],
+          "label": [
+            {"part": "p", "name": "Oboe (${auto})", "abbreviation": "Ob."},
+            {"at": "2", "part": "p", "name": ""}
+          ]
+        },
+        "voices": {"v": [{"note": "C4", "type": "1"}]},
+        "barlines": [
+          {"at": "0", "style": "heavy_light"},
+          {"id": "bar", "marks": ["fermata"], "style": "light_heavy"},
+          {"scope": "q", "style": "dotted"}
+        ]
+      },
+      {
+        "id": "m3",
+        "voices": {"x": [{"note": "C4", "type": "2"}, {"note": "D4", "type": "2"}]},
+        "barlines": [
+          {"at": "2", "scope": "u", "style": "dashed"},
+          {"style": "none"},
+          {"scope": "s", "style": "tick"}
+        ]
+      }
+    ]
+  }
+}

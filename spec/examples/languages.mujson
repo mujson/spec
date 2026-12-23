@@ -1,0 +1,50 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "metadata": {"title": "Two languages and two verses"},
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4"},
+            {"id": "b", "note": "D4", "type": "4"}
+          ]
+        }
+      },
+      {"id": "m2", "voices": {"v": [{"id": "c", "note": "E4", "type": "2"}]}}
+    ],
+    "routes": {"repeat": [{"measures": ["m1", "m1"]}, {"measures": ["m2", "m2"]}]}
+  },
+  "lyrics": {
+    "p": [
+      {
+        "language": "de",
+        "words": [
+          [{"note_id": "a", "text": "Lie"}, {"note_id": "b", "text": "der"}],
+          [{"note_id": "c", "extender": true, "text": "klingt"}]
+        ]
+      },
+      {
+        "language": "en",
+        "words": [
+          [{"note_id": "a", "text": "Sing"}],
+          [{"note_id": "b", "text": "it"}],
+          [{"note_id": "c", "text": "now"}]
+        ]
+      },
+      {
+        "language": "DE",
+        "words": [
+          [{"note_id": "a", "text": "Hö"}, {"note_id": "b", "text": "re"}]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"time": "4/4", "voices": {"v": [{"id": "f", "note": "C4", "type": "2"}]}}
+    ]
+  },
+  "lyrics": {"p": [{"times": [1, 2], "words": [[{"note_id": "f", "text": "f"}]]}]}
+}

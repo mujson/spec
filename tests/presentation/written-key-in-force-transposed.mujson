@@ -1,0 +1,32 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}], "key": [{"key": ["Bb", "Eb"]}]},
+        "voices": {"v": [{"id": "a", "note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m2",
+        "context": {"transpose": [{"part": "p", "transpose": "-M2"}]},
+        "voices": {"v": [{"id": "b", "note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m3",
+        "context": {"clef": [{"name": "bass", "at": "2", "staff": "s"}], "key": [{"key": ["F#"]}]},
+        "voices": {
+          "v": [
+            {"id": "c", "note": "C4", "type": "2"},
+            {"id": "d", "note": "C4", "type": "2"}
+          ]
+        }
+      }
+    ]
+  }
+}

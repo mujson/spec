@@ -1,0 +1,39 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"note": "C4", "type": "8"},
+            {"note": "Cb4", "type": "8"},
+            {"note": "B#3", "type": "8"},
+            {"note": "B##3", "type": "8"},
+            {"note": "Fbb4", "type": "8"},
+            {"note": "E##4", "type": "8"},
+            {"note": "C-1", "type": "8"},
+            {"note": "G9", "type": "8"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v": [
+            {"note": "F##4", "type": "4", "graces": [
+              {"note": "Cb5", "type": "8"}
+            ]},
+            {"note": "snare_drum", "type": "4"},
+            {"note": "rest", "type": "2"}
+          ]
+        }
+      }
+    ]
+  }
+}

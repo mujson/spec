@@ -1,0 +1,7 @@
+{
+  "rule": "multi_rest",
+  "values": [
+    {"at": "/music/parts/0", "value": "condense"},
+    {"at": "/music/parts/1", "value": "condense"}
+  ]
+}

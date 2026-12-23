@@ -1,0 +1,106 @@
+{
+  "appearance": {
+    "stem": [
+      {
+        "direction": "up",
+        "of": "c"
+      },
+      {
+        "direction": "down",
+        "of": "d"
+      }
+    ],
+    "cross_staff_beam": [
+      {
+        "size": "large",
+        "color": "#80102030",
+        "placement": "below",
+        "of": "a"
+      }
+    ],
+    "beam": [
+      {
+        "depth": 1,
+        "of": "b"
+      }
+    ]
+  },
+  "music": {
+    "measures": [
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "8",
+              "note": "C4",
+              "id": "a"
+            },
+            {
+              "type": "8",
+              "note": "C3",
+              "staff": "t",
+              "id": "b"
+            },
+            {
+              "chord": [
+                {
+                  "note": "E4",
+                  "id": "c"
+                },
+                {
+                  "note": "C3",
+                  "staff": "t",
+                  "id": "d"
+                }
+              ],
+              "type": "4"
+            },
+            {
+              "type": "2",
+              "note": "rest"
+            }
+          ]
+        },
+        "context": {
+          "clef": [
+            {
+              "staff": "s",
+              "name": "treble"
+            },
+            {
+              "staff": "t",
+              "name": "bass"
+            }
+          ]
+        },
+        "time": "4/4",
+        "id": "m1"
+      }
+    ],
+    "parts": [
+      {
+        "voices": [
+          {
+            "staff": "s",
+            "id": "v"
+          },
+          {
+            "staff": "t",
+            "id": "w"
+          }
+        ],
+        "staves": [
+          {
+            "id": "s"
+          },
+          {
+            "id": "t"
+          }
+        ],
+        "id": "p"
+      }
+    ]
+  },
+  "derivation_rules": "standard/1",
+  "format_version": 0
+}

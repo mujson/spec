@@ -1,0 +1,23 @@
+{
+  "about": "Accepted files and the findings about their content (canonical.md, Section 5.2): `at` is the record.",
+  "tests": [
+    {"file": "unreached-note.mujson", "shows": "A note on pass 3 of two.", "findings": [{"at": "/music/measures/0/voices/v/1", "kind": "unreachable content"}]},
+    {"file": "unreached-chord-and-rest.mujson", "shows": "A chord on pass 3 of two, and a rest whose pass 2 is a second visit that does not come.", "findings": [{"at": "/music/measures/0/voices/v/0", "kind": "unreachable content"}, {"at": "/music/measures/1/voices/v/0", "kind": "unreachable content"}]},
+    {"file": "unreached-direction.mujson", "shows": "A dynamic on pass 3 of two.", "findings": [{"at": "/music/measures/0/directions/dynamic/1", "kind": "unreachable content"}]},
+    {"file": "unreached-hairpin.mujson", "shows": "A hairpin on pass 2 of a measure that is visited once.", "findings": [{"at": "/music/spans/hairpin/0", "kind": "unreachable content"}]},
+    {"file": "unreached-tie.mujson", "shows": "A tie to a note that no reading selects.", "findings": [{"at": "/music/measures/1/voices/v/0", "kind": "unreachable content"}, {"at": "/music/spans/tie/0", "kind": "unreachable content"}]},
+    {"file": "unreached-jump.mujson", "shows": "A Fine on the first arrival after a D.C. on the same arrival, and a Fine whose arrival does not come.", "findings": [{"at": "/music/routes/jump/0", "kind": "unreachable content"}, {"at": "/music/routes/jump/2", "kind": "unreachable content"}]},
+    {"file": "unreached-omission.mujson", "shows": "An omission on pass 3 of two.", "findings": [{"at": "/music/omissions/0", "kind": "unreachable content"}]},
+    {"file": "unreached-ossia.mujson", "shows": "An ossia choice in a measure that a jump leaves out.", "findings": [{"at": "/music/parts/0/ossia/0", "kind": "unreachable content"}]},
+    {"file": "unreached-verse.mujson", "shows": "A third verse under a repeat of two rounds.", "findings": [{"at": "/lyrics/p/2", "kind": "unreachable content"}]},
+    {"file": "reached-only-by-a-choice.mujson", "shows": "What only another reading reaches is no finding: here the open repeat may be played three times.", "findings": []},
+    {"file": "reached-by-the-third-round-of-a-vamp.mujson", "shows": "The number of rounds that the readings try comes from every written pass, here from a lyric line; on pass 4 no note is left to sing.", "findings": [{"at": "/lyrics/p/1", "kind": "unreachable content"}]},
+    {"file": "dynamic-against-its-value.mujson", "shows": "The sign in the text is another dynamic; a sign that only holds one is not.", "findings": [{"at": "/music/measures/0/directions/dynamic/0", "kind": "text against value"}]},
+    {"file": "chord-symbol-against-its-value.mujson", "shows": "The text reads as another chord.", "findings": [{"at": "/music/measures/0/directions/harmony/0", "kind": "text against value"}]},
+    {"file": "chord-symbol-in-brackets.mujson", "shows": "One pair of brackets around the text of an unnamed chord symbol is no part of the chord.", "findings": [{"at": "/music/measures/0/directions/harmony/0", "kind": "text against value"}]},
+    {"file": "ending-against-its-passes.mujson", "shows": "The label names other passes than `times`.", "findings": [{"at": "/music/routes/repeat/0/endings/0", "kind": "text against value"}]},
+    {"file": "jump-against-its-destination.mujson", "shows": "The words D.C. at a jump to the end.", "findings": [{"at": "/music/routes/jump/0", "kind": "text against value"}]},
+    {"file": "unknown-rule-set.mujson", "shows": "Another rule set than `standard/1`.", "findings": [{"at": "", "kind": "unknown rule set"}]},
+    {"file": "rule-set-unspecified.mujson", "shows": "`unspecified` is no finding.", "findings": []}
+  ]
+}

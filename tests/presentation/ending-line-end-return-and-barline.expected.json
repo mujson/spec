@@ -1,0 +1,9 @@
+{
+  "rule": "ending_line_end",
+  "values": [
+    {"at": "/music/routes/repeat/0/endings/0", "value": "down"},
+    {"at": "/music/routes/repeat/0/endings/1", "value": "none"},
+    {"at": "/music/routes/repeat/1/endings/0", "value": "down"},
+    {"at": "/music/routes/repeat/1/endings/1", "value": "down"}
+  ]
+}

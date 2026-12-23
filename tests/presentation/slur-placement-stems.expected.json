@@ -1,0 +1,8 @@
+{
+  "rule": "slur_placement",
+  "values": [
+    {"at": "/music/spans/slur/0", "value": "above"},
+    {"at": "/music/spans/slur/1", "value": "below"},
+    {"at": "/music/spans/slur/2", "value": "above"}
+  ]
+}

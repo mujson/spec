@@ -1,0 +1,25 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "voices": {
+          "v": [
+            {"id": "a", "note": "C4", "type": "4"},
+            {"id": "b", "note": "C4", "type": "4"},
+            {"id": "d", "note": "snare_drum", "type": "4"},
+            {"id": "c", "note": "C4", "type": "4"}
+          ]
+        }
+      }
+    ],
+    "spans": {"slur": [{"from": "a", "to": "c"}], "tie": [{"from": "a", "to": "b"}]}
+  },
+  "lyrics": {"p": [{"words": [[{"note_id": "d", "text": "la"}]]}]}
+}

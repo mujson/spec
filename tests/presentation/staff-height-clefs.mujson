@@ -1,0 +1,67 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m2",
+        "context": {"clef": [{"name": "bass", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m3",
+        "context": {"clef": [{"name": "alto", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m4",
+        "context": {"clef": [{"name": "tenor", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m5",
+        "context": {"clef": [{"name": "soprano", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m6",
+        "context": {"clef": [{"name": "mezzo_soprano", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m7",
+        "context": {"clef": [{"name": "baritone_c", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m8",
+        "context": {"clef": [{"name": "baritone_f", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m9",
+        "context": {"clef": [{"name": "french_violin", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m10",
+        "context": {"clef": [{"name": "sub_bass", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      },
+      {
+        "id": "m11",
+        "context": {"clef": [{"name": "treble", "staff": "s", "octave": -1}]},
+        "voices": {"v": [{"note": "C4", "type": "1"}]}
+      }
+    ]
+  }
+}

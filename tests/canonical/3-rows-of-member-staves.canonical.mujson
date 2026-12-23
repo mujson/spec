@@ -1,0 +1,53 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "ossia": [
+          {"kind": "merge", "staves": [{"id": "high", "host": "s"}, {"id": "low", "host": "t"}]}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"},
+          {"id": "y", "staff": "high"},
+          {"id": "x", "staff": "low"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "s"},
+            {"name": "bass", "staff": "t"},
+            {"name": "treble", "staff": "high"},
+            {"name": "alto", "staff": "low"}
+          ]
+        },
+        "voices": {
+          "v": [
+            {"note": "C5", "type": "1"}
+          ],
+          "w": [
+            {"note": "C3", "type": "1"}
+          ],
+          "y": [
+            {"id": "b", "note": "E5", "type": "1"}
+          ],
+          "x": [
+            {"id": "a", "note": "C3", "type": "1"}
+          ]
+        }
+      }
+    ],
+    "spans": {"arpeggio": [{"bottom": "a", "top": "b"}]}
+  }
+}

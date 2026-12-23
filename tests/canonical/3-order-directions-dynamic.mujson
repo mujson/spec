@@ -1,0 +1,32 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {
+            "id": "s"
+          }
+        ],
+        "voices": []
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "directions": {
+          "dynamic": [
+            {
+              "scope": "s",
+              "value": "sfz"
+            },
+            {
+              "value": "mf"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

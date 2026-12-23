@@ -1,0 +1,94 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {
+            "id": "s"
+          },
+          {
+            "id": "t"
+          }
+        ],
+        "voices": [
+          {
+            "id": "v",
+            "staff": "s"
+          },
+          {
+            "id": "w",
+            "staff": "t"
+          }
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "voices": {
+          "w": [
+            {
+              "type": "2",
+              "chord": [
+                {
+                  "id": "l1",
+                  "note": "C3"
+                },
+                {
+                  "id": "l2",
+                  "note": "G3"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "voices": {
+          "v": [
+            {
+              "type": "4",
+              "chord": [
+                {
+                  "note": "C5"
+                },
+                {
+                  "id": "h2",
+                  "note": "E5"
+                }
+              ]
+            }
+          ],
+          "w": [
+            {
+              "type": "4",
+              "chord": [
+                {
+                  "id": "k1",
+                  "note": "C3"
+                },
+                {
+                  "note": "G3"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "spans": {
+      "arpeggio": [
+        {
+          "bottom": "k1",
+          "top": "h2"
+        },
+        {
+          "bottom": "l1",
+          "top": "l2"
+        }
+      ]
+    }
+  }
+}

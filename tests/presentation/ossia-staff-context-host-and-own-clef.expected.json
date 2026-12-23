@@ -1,0 +1,7 @@
+{
+  "rule": "ossia_staff_context",
+  "values": [
+    {"at": "/music/parts/0/ossia/0/staves/0", "part": {"kind": "ossia_boundary", "end": false}, "value": {"clef": "treble", "octave": 0, "key": ["F#"], "time": "4/4", "steps": 0, "semitones": 0}},
+    {"at": "/music/parts/0/ossia/0/staves/0", "part": {"kind": "ossia_boundary", "end": true}, "value": {"clef": "bass", "octave": 0, "key": ["F#"], "time": "4/4", "steps": 0, "semitones": 0}}
+  ]
+}

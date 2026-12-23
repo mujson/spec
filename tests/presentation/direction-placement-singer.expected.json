@@ -1,0 +1,7 @@
+{
+  "rule": "direction_placement",
+  "values": [
+    {"at": "/music/measures/0/directions/dynamic/0", "value": "above"},
+    {"at": "/music/spans/hairpin/0", "value": "above"}
+  ]
+}

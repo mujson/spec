@@ -1,0 +1,65 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {}
+        ],
+        "voices": []
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4"
+      },
+      {
+        "id": "m2"
+      },
+      {
+        "id": "m3"
+      }
+    ],
+    "spans": {
+      "line": [
+        {
+          "id": "l1",
+          "from": "m1",
+          "to": "m3"
+        },
+        {
+          "id": "l3",
+          "from": "m2",
+          "to": "m3@end"
+        },
+        {
+          "id": "l2",
+          "from": "m2@1",
+          "to": "m2@1"
+        }
+      ]
+    }
+  },
+  "appearance": {
+    "span": [
+      {
+        "of": "l2",
+        "line_type": "wavy"
+      }
+    ],
+    "span_end": [
+      {
+        "of": "l3",
+        "end": "end",
+        "line_end": "both"
+      },
+      {
+        "of": "l1",
+        "end": "end",
+        "line_end": "arrow"
+      }
+    ]
+  }
+}

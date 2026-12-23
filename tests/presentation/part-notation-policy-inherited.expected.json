@@ -1,0 +1,7 @@
+{
+  "rule": "part_notation_policy",
+  "values": [
+    {"at": "/music/parts/0", "value": {"stem_policy": "force_up", "beam_policy": "none"}},
+    {"at": "/music/parts/1", "value": {"stem_policy": "force_up", "beam_policy": "none"}}
+  ]
+}

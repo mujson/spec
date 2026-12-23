@@ -1,0 +1,15 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4", "voices": {"v": [{"note": "C4", "type": "1"}]}},
+      {"id": "m2", "voices": {"v": [{"note": "D4", "type": "1"}]}}
+    ],
+    "routes": {"target": [{"id": "se", "at": "m1", "text": "${segno}"}, {"id": "x", "at": "m2"}]}
+  },
+  "appearance": {"route_sign": [{"of": "se", "smufl": "coda"}]}
+}

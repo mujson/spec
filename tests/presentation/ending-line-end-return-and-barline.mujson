@@ -1,0 +1,35 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {"id": "m1", "time": "4/4"},
+      {"id": "m2"},
+      {"id": "m3"},
+      {"id": "m4"},
+      {"id": "m5"},
+      {"id": "m6", "barlines": [{"style": "light_heavy"}]}
+    ],
+    "routes": {
+      "repeat": [
+        {
+          "measures": ["m1", "m3"],
+          "endings": [
+            {"measures": ["m2", "m2"], "times": [1]},
+            {"measures": ["m3", "m3"], "times": [2]}
+          ]
+        },
+        {
+          "measures": ["m4", "m6"],
+          "endings": [
+            {"measures": ["m5", "m5"], "times": [1]},
+            {"measures": ["m6", "m6"], "times": [2]}
+          ]
+        }
+      ]
+    }
+  }
+}

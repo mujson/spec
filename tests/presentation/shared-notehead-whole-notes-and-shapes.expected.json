@@ -1,0 +1,11 @@
+{
+  "rule": "shared_notehead",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": []},
+    {"at": "/music/measures/0/voices/w/0", "value": []},
+    {"at": "/music/measures/1/voices/v/0", "value": []},
+    {"at": "/music/measures/1/voices/v/1", "value": []},
+    {"at": "/music/measures/1/voices/w/0", "value": []},
+    {"at": "/music/measures/1/voices/w/1", "value": []}
+  ]
+}

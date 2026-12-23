@@ -1,0 +1,33 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {
+            "id": "staff"
+          }
+        ],
+        "voices": []
+      }
+    ],
+    "measures": [
+      {
+        "id": "m0",
+        "length": "4",
+        "time": "4/4"
+      }
+    ],
+    "routes": {
+      "jump": [
+        {
+          "to": "end",
+          "at": "m0@end",
+          "text": "Fine",
+          "replica": "con"
+        }
+      ]
+    }
+  }
+}

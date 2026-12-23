@@ -1,0 +1,7 @@
+{
+  "rule": "tie_placement",
+  "values": [
+    {"at": "/music/spans/tie/0", "value": "above"},
+    {"at": "/music/spans/tie/1", "value": "below"}
+  ]
+}

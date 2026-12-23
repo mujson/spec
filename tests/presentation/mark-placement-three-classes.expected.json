@@ -1,0 +1,13 @@
+{
+  "rule": "mark_placement",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "fermata"}, "value": "above"},
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "staccato"}, "value": "above"},
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "strong_accent"}, "value": "above"},
+    {"at": "/music/measures/0/voices/v/0", "part": {"kind": "mark", "mark": "trill"}, "value": "above"},
+    {"at": "/music/measures/0/voices/v/1", "part": {"kind": "mark", "mark": "staccato"}, "value": "below"},
+    {"at": "/music/measures/0/voices/v/1", "part": {"kind": "mark", "mark": "strong_accent_down"}, "value": "below"},
+    {"at": "/music/measures/0/voices/v/2", "part": {"kind": "mark", "mark": "accent"}, "value": "above"},
+    {"at": "/music/measures/0/voices/v/2", "part": {"kind": "mark", "mark": "breath_mark"}, "value": "above"}
+  ]
+}

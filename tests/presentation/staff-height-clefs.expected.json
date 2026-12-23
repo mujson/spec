@@ -1,0 +1,16 @@
+{
+  "rule": "staff_height",
+  "values": [
+    {"at": "/music/measures/0/voices/v/0", "value": -2},
+    {"at": "/music/measures/1/voices/v/0", "value": 10},
+    {"at": "/music/measures/10/voices/v/0", "value": 5},
+    {"at": "/music/measures/2/voices/v/0", "value": 4},
+    {"at": "/music/measures/3/voices/v/0", "value": 6},
+    {"at": "/music/measures/4/voices/v/0", "value": 0},
+    {"at": "/music/measures/5/voices/v/0", "value": 2},
+    {"at": "/music/measures/6/voices/v/0", "value": 8},
+    {"at": "/music/measures/7/voices/v/0", "value": 8},
+    {"at": "/music/measures/8/voices/v/0", "value": -4},
+    {"at": "/music/measures/9/voices/v/0", "value": 12}
+  ]
+}

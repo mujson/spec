@@ -1,0 +1,41 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "p",
+        "staves": [
+          {}
+        ],
+        "voices": []
+      },
+      {
+        "id": "q",
+        "staves": [
+          {}
+        ],
+        "voices": []
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4"
+      }
+    ]
+  },
+  "appearance": {
+    "part_label": [
+      {
+        "of": "q",
+        "label": "name",
+        "size": "cue"
+      },
+      {
+        "of": "p",
+        "label": "name",
+        "size": "cue"
+      }
+    ]
+  }
+}
