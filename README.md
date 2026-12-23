@@ -1,4 +1,15 @@
-# MuJSON score format
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/mujson-dark.svg">
+  <img src=".github/images/mujson-light.svg" alt="MuJSON" width="260">
+</picture>
+</h1>
+
+[![Format version: 0, draft](https://img.shields.io/badge/format-version_0_(draft)-8e2a2a)](spec/core.md#41-top-level-fields)
+[![Check](https://github.com/mujson/spec/actions/workflows/check.yml/badge.svg)](https://github.com/mujson/spec/actions/workflows/check.yml)
+[![Conformance tests](https://img.shields.io/badge/conformance_tests-819-555)](tests/README.md)
+[![Specification: CC BY 4.0](https://img.shields.io/badge/specification-CC_BY_4.0-555)](#licences)
+[![Tests and schema: CC0](https://img.shields.io/badge/tests_and_schema-CC0-555)](#licences)
 
 MuJSON is an open format for music scores, based on JSON. It records the musical structure of a piece: notes, voices, repeats and endings. Values that are left out follow from fixed rules, so every file has exactly one meaning, and the same content is always written the same way.
 
@@ -11,15 +22,16 @@ MuJSON is an open format for music scores, based on JSON. It records the musical
 
 This repository holds the specification, the conformance tests and the JSON Schema.
 
-## Status
-
-This is format version 0, **a draft**. It may change without a new number, and later programs need not read it. Keep the source of a score that you want to keep.
-
-Version 1 comes when a second implementation has confirmed the presentation rules and the checker, and others have used the format. Version 1 then does not change; every later change gets a new number.
-
 ## Example
 
-The right hand of the first two measures of a minuet (BWV Anh. 114), as a complete file. The staccato dots were added for this example.
+The right hand of the first two measures of a minuet (BWV Anh. 114):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/images/minuet-dark.svg">
+  <img src=".github/images/minuet-light.svg" alt="Two measures in three-four time with one sharp: D5 as a quarter note, G4, A4, B4 and C5 as eighth notes in two beams, then D5, and G4 twice with staccato dots" width="560">
+</picture>
+
+The staccato dots were added for this example. This is the complete file:
 
 ```json
 {
@@ -60,6 +72,12 @@ The right hand of the first two measures of a minuet (BWV Anh. 114), as a comple
 The file does not say where the stems point, which notes are beamed, or on which side the staccato dots are. Rules give the answers. To get something else, write it: a written value comes before the rule.
 
 The extension is `.mujson` and the encoding UTF-8.
+
+## Status
+
+This is format version 0, **a draft**. It may change without a new number, and later programs need not read it. Keep the source of a score that you want to keep.
+
+Version 1 comes when a second implementation has confirmed the presentation rules and the checker, and others have used the format. Version 1 then does not change; every later change gets a new number.
 
 ## What is here
 
