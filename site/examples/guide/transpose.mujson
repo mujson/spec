@@ -1,0 +1,42 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "clarinet",
+        "name": {"value": "Clarinet"},
+        "staves": [
+          {"id": "s"}
+        ],
+        "voices": [
+          {"id": "v1", "staff": "s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "s"}
+          ],
+          "key": [
+            {"key": ["Bb", "Eb"]}
+          ],
+          "transpose": [
+            {"part": "clarinet", "transpose": "-M2"}
+          ]
+        },
+        "voices": {
+          "v1": [
+            {"note": "Bb4", "type": "4"},
+            {"note": "C5", "type": "4"},
+            {"note": "D5", "type": "4"},
+            {"note": "Eb5", "type": "4"}
+          ]
+        }
+      }
+    ]
+  }
+}

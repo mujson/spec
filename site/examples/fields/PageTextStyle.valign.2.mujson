@@ -1,0 +1,28 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "page_texts": [
+    {"id": "x", "role": "title", "text": "Luna"},
+    {"id": "top", "role": "lyricist", "text": "Poem"},
+    {"id": "lower", "role": "composer", "text": "Music"}
+  ],
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {"v": [{"note": "G4", "type": "4"}]}
+      }
+    ]
+  },
+  "appearance": {
+    "page_text": [
+      {"of": "x", "valign": "top"},
+      {"of": "top", "valign": "top"},
+      {"of": "lower", "valign": "bottom"}
+    ]
+  }
+}

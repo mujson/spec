@@ -1,12 +1,12 @@
 The parts of this repository have different licences.
 
-- The specification, in spec/, and the other texts: Creative Commons
-  Attribution 4.0 International (spec/LICENSE). The author to name is
+- The specification, in spec/, the texts of the website, in site/, and the
+  other texts: Creative Commons Attribution 4.0 International (spec/LICENSE). The author to name is
   "The MuJSON authors".
 - The list of glyph names, spec/smufl-names.txt: the terms at the beginning of
   that file.
-- The examples of the specification, in spec/examples/, the conformance tests, in
+- The examples, in spec/examples/ and site/examples/, the conformance tests, in
   tests/, and the JSON Schema, in schema/: CC0 1.0 Universal, a dedication to the
   public domain (spec/examples/LICENSE, tests/LICENSE, schema/LICENSE).
-- Programs, which are formal/ and the files *.py in tests/, schema/ and .github/:
+- Programs, which are formal/ and the programs in site/, tests/, schema/ and .github/:
   MIT (LICENSE-MIT) or Apache-2.0 (LICENSE-APACHE), at your option.

@@ -1,0 +1,110 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "vn1",
+        "name": {"value": "Violin I"},
+        "staves": [
+          {"id": "vn1-s"}
+        ],
+        "voices": [
+          {"id": "vn1-v", "staff": "vn1-s"}
+        ]
+      },
+      {
+        "id": "vn2",
+        "name": {"value": "Violin II"},
+        "staves": [
+          {"id": "vn2-s"}
+        ],
+        "voices": [
+          {"id": "vn2-v", "staff": "vn2-s"}
+        ]
+      },
+      {
+        "id": "va",
+        "name": {"value": "Viola"},
+        "staves": [
+          {"id": "va-s"}
+        ],
+        "voices": [
+          {"id": "va-v", "staff": "va-s"}
+        ]
+      },
+      {
+        "id": "vc",
+        "name": {"value": "Cello"},
+        "staves": [
+          {"id": "vc-s"}
+        ],
+        "voices": [
+          {"id": "vc-v", "staff": "vc-s"}
+        ]
+      },
+      {
+        "id": "rh",
+        "name": {"value": "Piano"},
+        "staves": [
+          {"id": "rh-s"}
+        ],
+        "voices": [
+          {"id": "rh-v", "staff": "rh-s"}
+        ]
+      },
+      {
+        "id": "lh",
+        "name": {"value": "Piano"},
+        "staves": [
+          {"id": "lh-s"}
+        ],
+        "voices": [
+          {"id": "lh-v", "staff": "lh-s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "vn1-s"},
+            {"name": "treble", "staff": "vn2-s"},
+            {"name": "alto", "staff": "va-s"},
+            {"name": "bass", "staff": "vc-s"},
+            {"name": "treble", "staff": "rh-s"},
+            {"name": "bass", "staff": "lh-s"}
+          ]
+        },
+        "voices": {
+          "vn1-v": [
+            {"note": "E5", "type": "1"}
+          ],
+          "vn2-v": [
+            {"note": "C5", "type": "1"}
+          ],
+          "va-v": [
+            {"note": "G4", "type": "1"}
+          ],
+          "vc-v": [
+            {"note": "C3", "type": "1"}
+          ],
+          "rh-v": [
+            {"note": "E4", "type": "1"}
+          ],
+          "lh-v": [
+            {"note": "C3", "type": "1"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {
+    "part_group": [
+      {"parts": ["vn1", "vn2", "va", "vc"], "symbol": "square"},
+      {"parts": ["vn1", "vn2"], "symbol": "square"},
+      {"parts": ["rh", "lh"], "symbol": "brace", "join_barlines": true}
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {"id": "P1-s1"}
+        ],
+        "ossia": [
+          {"id": "o1", "kind": "choice", "text": "facilité", "staves": [{"id": "o1-s", "host": "P1-s1"}]}
+        ],
+        "voices": [
+          {"id": "P1-v1", "staff": "P1-s1"},
+          {"id": "P1-v2", "staff": "o1-s"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "6/8",
+        "context": {"clef": [{"name": "treble", "staff": "P1-s1"}], "key": [{"key": ["Bb", "Eb"]}]},
+        "voices": {
+          "P1-v1": [
+            {"note": "D5", "type": "8"},
+            {"note": "A5", "type": "8"},
+            {"note": "G#5", "type": "8"},
+            {"note": "G5", "type": "8"},
+            {"note": "F#5", "type": "8"},
+            {"note": "E5", "type": "8"}
+          ],
+          "P1-v2": [
+            {"note": "D5", "type": "4", "dots": 1},
+            {"note": "D5", "type": "8"},
+            {"note": "C#5", "type": "8", "graces": [
+              {"note": "Eb5", "type": "16"},
+              {"note": "D5", "type": "16"}
+            ]},
+            {"note": "D5", "type": "8"}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"ossia": [{"of": "o1", "side": "same_staff", "size": "full"}]}
+}

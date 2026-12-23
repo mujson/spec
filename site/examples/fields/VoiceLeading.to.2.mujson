@@ -1,0 +1,36 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {"id": "r"},
+          {"id": "l"}
+        ],
+        "voices": [
+          {"id": "rh", "staff": "r"},
+          {"id": "lh", "staff": "l"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "r"}, {"name": "bass", "staff": "l"}]},
+        "voices": {
+          "rh": [
+            {"space": "1"},
+            {"id": "upper0", "note": "F4", "type": "4"},
+            {"id": "upper", "note": "G4", "type": "4"}
+          ],
+          "lh": [
+            {"id": "lower", "note": "E3", "type": "4"},
+            {"note": "F3", "type": "4"}
+          ]
+        }
+      }
+    ],
+    "spans": {"voice_leading": [{"from": "lower", "to": "upper0"}]}
+  }
+}

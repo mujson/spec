@@ -1,0 +1,1213 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "metadata": {
+    "title": "6 Lieder, Op.7",
+    "work_number": "7",
+    "movement_title": "Bitte",
+    "movement_number": "5",
+    "source": "http://musescore.com/user/27638568/scores/5987963",
+    "creators": [
+      {"role": "arranger", "text": "Transcribed by pental from IMSLP #558449.  Source: https://imslp.org/wiki/6_Lieder,_Op.7_(Hensel,_Fanny)"},
+      {"role": "composer", "text": "Fanny (Mendelssohn) Hensel"},
+      {"role": "lyricist", "text": "Nikolaus Lenau"}
+    ],
+    "rights": [
+      {"text": "OpenScore (CC0)"}
+    ]
+  },
+  "page_texts": [
+    {"role": "title", "text": "Bitte"},
+    {"role": "subtitle", "text": "6 Lieder, Op.7"},
+    {"role": "composer", "text": "Fanny (Mendelssohn) Hensel"},
+    {"role": "lyricist", "text": "Nikolaus Lenau"}
+  ],
+  "music": {
+    "parts": [
+      {
+        "id": "P1",
+        "name": {"value": "Gesang\nVoice"},
+        "staves": [
+          {"id": "P1-s1"}
+        ],
+        "voices": [
+          {"id": "P1-v1", "staff": "P1-s1"}
+        ]
+      },
+      {
+        "id": "P2",
+        "name": {"value": "Piano"},
+        "staves": [
+          {"id": "P2-s1"},
+          {"id": "P2-s2"}
+        ],
+        "voices": [
+          {"id": "P2-v1", "staff": "P2-s1"},
+          {"id": "P2-v2", "staff": "P2-s2"},
+          {"id": "P2-v3", "staff": "P2-s2"},
+          {"id": "P2-v4", "staff": "P2-s1"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "6/8",
+        "length": "3/2",
+        "numbered": false,
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "P1-s1"},
+            {"name": "treble", "staff": "P2-s1"},
+            {"name": "bass", "staff": "P2-s2"}
+          ],
+          "key": [
+            {"key": ["Bb", "Eb", "Ab", "Db"]}
+          ]
+        },
+        "voices": {
+          "P1-v1": [
+            {"note": "rest", "type": "4"},
+            {"note": "rest", "type": "8"}
+          ],
+          "P2-v1": [
+            {"note": "rest", "type": "4"},
+            {"note": "rest", "type": "8"}
+          ],
+          "P2-v2": [
+            {"type": "8", "chord": [
+              {"id": "P2-n3", "note": "Ab1"},
+              {"note": "Ab2"}
+            ]},
+            {"id": "P2-n5", "note": "C3", "type": "8"},
+            {"id": "P2-n6", "note": "Db3", "type": "8"}
+          ]
+        },
+        "directions": {"text": [{"id": "P1-direction1", "staff": "P1-s1", "text": "Larghetto"}]}
+      },
+      {
+        "id": "xml-m2",
+        "length": "3/2",
+        "align": "right",
+        "numbered": true,
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n3", "note": "C5", "type": "4"},
+            {"id": "P1-n4", "note": "Bb4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "4", "chord": [
+              {"id": "P2-n7", "note": "Eb4"},
+              {"note": "C5"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n9", "note": "Db4"},
+              {"note": "Bb4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"id": "P2-n11", "note": "Eb3", "type": "8"},
+            {"id": "P2-n12", "note": "F3", "type": "8"},
+            {"id": "P2-n13", "note": "G3", "type": "8"}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n5", "note": "Ab4", "type": "4"},
+            {"id": "P1-n6", "note": "Eb4", "type": "8"},
+            {"id": "P1-n7", "note": "Fb4", "type": "4"},
+            {"id": "P1-n8", "note": "Eb4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "4", "chord": [
+              {"id": "P2-n14", "note": "C4"},
+              {"note": "Ab4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n16", "note": "Ab3"},
+              {"note": "Eb4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n18", "note": "Db4"},
+              {"note": "Fb4"}
+            ]},
+            {"id": "P2-n20", "note": "Bb3", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n21", "note": "C4"},
+              {"note": "Eb4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"id": "P2-n23", "note": "Ab3", "type": "8"},
+            {"id": "P2-n24", "note": "Bb3", "type": "8"},
+            {"id": "P2-n25", "note": "C4", "type": "8"},
+            {"id": "P2-n26", "note": "G3", "type": "4"},
+            {"id": "P2-n27", "note": "Ab3", "type": "8"}
+          ],
+          "P2-v3": [
+            {"id": "P2-n28", "note": "Ab2", "type": "2", "dots": 1}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n9", "note": "E4", "type": "4"},
+            {"id": "P1-n10", "note": "F4", "type": "8"},
+            {"id": "P1-n11", "note": "G4", "type": "4"},
+            {"id": "P1-n12", "note": "Ab4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "8", "chord": [
+              {"id": "P2-n29", "note": "Db4"},
+              {"note": "E4"}
+            ]},
+            {"id": "P2-n31", "note": "Bb3", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n32", "note": "C4"},
+              {"note": "F4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n34", "note": "Db4"},
+              {"note": "G4"}
+            ]},
+            {"id": "P2-n36", "note": "Bb3", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n37", "note": "Ab3"},
+              {"note": "C4"},
+              {"note": "Ab4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"id": "P2-n40", "note": "G3", "type": "4"},
+            {"id": "P2-n41", "note": "Ab3", "type": "8"},
+            {"id": "P2-n42", "note": "E3", "type": "4"},
+            {"id": "P2-n43", "note": "F3", "type": "8"}
+          ],
+          "P2-v3": [
+            {"id": "P2-n44", "note": "Ab2", "type": "2", "dots": 1}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n13", "note": "Eb5", "type": "8"},
+            {"id": "P1-n14", "note": "Db5", "type": "8"},
+            {"id": "P1-n15", "note": "C5", "type": "8"},
+            {"id": "P1-n16", "note": "Db5", "type": "8"},
+            {"id": "P1-n17", "note": "Bb4", "type": "8"},
+            {"id": "P1-n18", "note": "Ab4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "8", "chord": [
+              {"id": "P2-n45", "note": "C4"},
+              {"note": "Gb4"},
+              {"note": "A4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n48", "note": "Db4"},
+              {"note": "F4"},
+              {"note": "Bb4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n51", "note": "A3"},
+              {"note": "Eb4"},
+              {"note": "Gb4"}
+            ]},
+            {"type": "4", "chord": [
+              {"id": "P2-n54", "note": "Bb3"},
+              {"note": "Db4"},
+              {"note": "F4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n57", "note": "Bb3"},
+              {"note": "Db4"},
+              {"note": "Fb4"},
+              {"note": "A4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n61", "note": "Bb1"},
+              {"note": "Bb2"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n19", "note": "G4", "type": "4"},
+            {"note": "rest", "type": "8"},
+            {"id": "P1-n21", "note": "Gb4", "type": "4"},
+            {"id": "P1-n22", "note": "F4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "8", "chord": [
+              {"id": "P2-n63", "note": "Eb4"},
+              {"note": "G4"}
+            ]},
+            {"id": "P2-n65", "note": "Bb3", "type": "8"},
+            {"id": "P2-n66", "note": "Eb4", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n67", "note": "Bb3"},
+              {"note": "Gb4"}
+            ]},
+            {"id": "P2-n69", "note": "Eb4", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n70", "note": "Ab3"},
+              {"note": "F4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"id": "P2-n72", "note": "Eb2", "type": "4", "dots": 1},
+            {"id": "P2-n73", "note": "Eb3", "type": "4", "dots": 1}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n23", "note": "Ab4", "type": "4"},
+            {"id": "P1-n24", "note": "Gb4", "type": "8"},
+            {"id": "P1-n25", "note": "A4", "type": "4"},
+            {"id": "P1-n26", "note": "Bb4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "8", "chord": [
+              {"id": "P2-n74", "note": "Cb4"},
+              {"note": "Ab4"}
+            ]},
+            {"id": "P2-n76", "note": "Eb4", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n77", "note": "Bb3"},
+              {"note": "Gb4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n79", "note": "Db4"},
+              {"note": "A4"}
+            ]},
+            {"id": "P2-n81", "note": "G4", "type": "8"},
+            {"id": "P2-n82", "note": "Bb4", "type": "8"}
+          ],
+          "P2-v2": [
+            {"id": "P2-n83", "note": "Eb2", "type": "4", "dots": 1},
+            {"id": "P2-n84", "note": "Eb3", "type": "4"},
+            {"id": "P2-n85", "note": "G3", "type": "8"}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n27", "note": "Db5", "type": "4"},
+            {"id": "P1-n28", "note": "Cb5", "type": "8"},
+            {"id": "P1-n29", "note": "Fb5", "type": "4"},
+            {"id": "P1-n30", "note": "Fb5", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "8", "chord": [
+              {"id": "P2-n86", "note": "Fb4"},
+              {"note": "Db5"}
+            ]},
+            {"id": "P2-n88", "note": "G4", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n89", "note": "Eb4"},
+              {"note": "Ab4"},
+              {"note": "Cb5"}
+            ]},
+            {"id": "P2-n92", "note": "Fb5", "type": "8"},
+            {"id": "P2-n93", "note": "Fb4", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n94", "note": "Ab4"},
+              {"note": "Cb5"},
+              {"note": "Fb5"}
+            ]}
+          ],
+          "P2-v2": [
+            {"id": "P2-n97", "note": "Bb3", "type": "4"},
+            {"id": "P2-n98", "note": "Ab3", "type": "8"},
+            {"id": "P2-n99", "note": "Cb4", "type": "4", "dots": 1}
+          ],
+          "P2-v3": [
+            {"id": "P2-n100", "note": "Ab2", "type": "4", "dots": 1},
+            {"id": "P2-n101", "note": "Ab3", "type": "4", "dots": 1}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n31", "note": "Fb5", "type": "8"},
+            {"id": "P1-n32", "note": "Eb5", "type": "8"},
+            {"id": "P1-n33", "note": "Db5", "type": "8"},
+            {"id": "P1-n34", "note": "C5", "type": "8"},
+            {"id": "P1-n35", "note": "Db5", "type": "8"},
+            {"id": "P1-n36", "note": "Bbb4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"id": "P2-n102", "note": "Fb5", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n103", "note": "Fb4"},
+              {"note": "Bbb4"},
+              {"note": "Eb5"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n106", "note": "Fb4"},
+              {"note": "Bbb4"},
+              {"note": "Db5"}
+            ]},
+            {"id": "P2-n109", "note": "C5", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n110", "note": "Eb4"},
+              {"note": "Bbb4"},
+              {"note": "Db5"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n113", "note": "Eb4"},
+              {"note": "Gb4"},
+              {"note": "Bbb4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n116", "note": "Gb3"},
+              {"note": "Cb4"}
+            ]},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n118", "note": "Cb2"},
+              {"note": "Cb3"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n37", "note": "Ab4", "type": "4", "dots": 1},
+            {"note": "rest", "type": "8"},
+            {"id": "P1-n39", "note": "Ab4", "type": "8"},
+            {"id": "P1-n40", "note": "Ab4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"note": "rest", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n121", "note": "Ab3"},
+              {"note": "Eb4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n123", "note": "Eb4"},
+              {"note": "Gb4"}
+            ]},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n125", "note": "Gb4"},
+              {"note": "Ab4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n127", "note": "C2"},
+              {"id": "P2-n128", "note": "C3"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n41", "note": "Fb5", "type": "4"},
+            {"id": "P1-n42", "note": "Db5", "type": "8"},
+            {"id": "P1-n43", "note": "Cb5", "type": "4"},
+            {"id": "P1-n44", "note": "Bbb4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"note": "rest", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n130", "note": "Ab3"},
+              {"note": "Db4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n132", "note": "Db4"},
+              {"note": "Fb4"}
+            ]},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n134", "note": "Fb4"},
+              {"note": "Ab4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n136", "note": "Db2"},
+              {"note": "Db3"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n45", "note": "Bbb4", "type": "4"},
+            {"id": "P1-n46", "note": "Ab4", "type": "8"},
+            {"note": "rest", "type": "8"},
+            {"id": "P1-n48", "note": "Ab4", "type": "8"},
+            {"id": "P1-n49", "note": "Ab4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"note": "rest", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n139", "note": "Ab3"},
+              {"note": "Cb4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n141", "note": "Cb4"},
+              {"note": "Eb4"}
+            ]},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n143", "note": "Eb4"},
+              {"note": "Ab4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n145", "note": "Eb2"},
+              {"note": "Eb3"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n50", "note": "Eb5", "type": "4"},
+            {"id": "P1-n51", "note": "Bb4", "type": "8"},
+            {"id": "P1-n52", "note": "Cb5", "type": "4"},
+            {"id": "P1-n53", "note": "G4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"note": "rest", "type": "8"},
+            {"type": "8", "chord": [
+              {"id": "P2-n148", "note": "G3"},
+              {"note": "Bb3"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n150", "note": "Bb3"},
+              {"note": "Db4"}
+            ]},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n152", "note": "Db4"},
+              {"note": "G4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n154", "note": "Eb2"},
+              {"note": "Eb3"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n54", "note": "Ab4", "type": "2", "dots": 1}
+          ],
+          "P2-v1": [
+            {"id": "P2-n156", "note": "Ab4", "type": "4", "dots": 1},
+            {"id": "P2-n157", "note": "Gb4", "type": "4"},
+            {"id": "P2-n158", "note": "Fb4", "type": "8"}
+          ],
+          "P2-v2": [
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n160", "note": "Fb2"},
+              {"note": "Fb3"}
+            ]},
+            {"type": "4", "chord": [
+              {"id": "P2-n162", "note": "Eb2"},
+              {"note": "Eb3"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n164", "note": "Db2"},
+              {"note": "Db3"}
+            ]}
+          ],
+          "P2-v4": [
+            {"id": "P2-n159", "note": "Ab3", "type": "2", "dots": 1}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"note": "rest", "type": "4"},
+            {"note": "rest", "type": "8"},
+            {"id": "P1-n57", "note": "Ab4", "type": "4"},
+            {"id": "P1-n58", "note": "Ab4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "4", "chord": [
+              {"id": "P2-n166", "note": "Ab3"},
+              {"note": "Eb4"}
+            ]},
+            {"id": "P2-n168", "note": "D4", "type": "8"},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n169", "note": "Ab3"},
+              {"note": "Db4"},
+              {"note": "Ab4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "4", "chord": [
+              {"id": "P2-n172", "note": "Cb2"},
+              {"note": "Cb3"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n174", "note": "Bb1"},
+              {"note": "Bb2"}
+            ]},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n176", "note": "Fb2"},
+              {"note": "Fb3"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n59", "note": "Eb5", "type": "8"},
+            {"id": "P1-n60", "note": "Cb5", "type": "8"},
+            {"id": "P1-n61", "note": "Ab4", "type": "8"},
+            {"id": "P1-n62", "note": "Gb4", "type": "4"},
+            {"id": "P1-n63", "note": "Fb4", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n178", "note": "Cb4"},
+              {"note": "Eb4"},
+              {"note": "Ab4"}
+            ]},
+            {"type": "4", "chord": [
+              {"id": "P2-n181", "note": "Ab3"},
+              {"note": "Eb4"},
+              {"note": "Gb4"}
+            ]},
+            {"type": "8", "chord": [
+              {"id": "P2-n184", "note": "G3"},
+              {"note": "Db4"},
+              {"note": "Fb4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n187", "note": "Eb2"},
+              {"note": "Eb3"}
+            ]},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n189", "note": "Db2"},
+              {"note": "Db3"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"id": "P1-n64", "note": "Eb4", "type": "2", "dots": 1}
+          ],
+          "P2-v1": [
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n191", "note": "Ab3"},
+              {"note": "C4"},
+              {"note": "Eb4"}
+            ]},
+            {"type": "4", "marks": ["accent"], "chord": [
+              {"id": "P2-n194", "note": "Bbb3"},
+              {"note": "Db4"},
+              {"note": "Eb4"}
+            ]},
+            {"id": "P2-n197", "note": "G3", "type": "8"}
+          ],
+          "P2-v2": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n198", "note": "Ab1"},
+              {"note": "Ab2"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "P1-v1": [
+            {"note": "rest", "type": "measure"}
+          ],
+          "P2-v1": [
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n200", "note": "Ab3"},
+              {"note": "C4"},
+              {"note": "Eb4"}
+            ]},
+            {"type": "4", "marks": ["accent"], "chord": [
+              {"id": "P2-n203", "note": "Bbb3"},
+              {"note": "Db4"},
+              {"note": "Eb4"}
+            ]},
+            {"id": "P2-n206", "note": "G3", "type": "8"}
+          ],
+          "P2-v2": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n207", "note": "Ab1"},
+              {"note": "Ab2"}
+            ]}
+          ]
+        }
+      },
+      {
+        "id": "xml-m19",
+        "length": "3/2",
+        "voices": {
+          "P1-v1": [
+            {"note": "rest", "type": "4"},
+            {"note": "rest", "type": "8"}
+          ],
+          "P2-v1": [
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n209", "note": "Ab3"},
+              {"note": "C4"},
+              {"note": "Eb4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "8", "chord": [
+              {"id": "P2-n212", "note": "Ab1"},
+              {"note": "Ab2"}
+            ]},
+            {"id": "P2-n214", "note": "C3", "type": "8"},
+            {"id": "P2-n215", "note": "Db3", "type": "8"}
+          ]
+        }
+      },
+      {
+        "id": "xml-m20",
+        "voices": {
+          "P1-v1": [
+            {"note": "rest", "type": "measure"}
+          ],
+          "P2-v1": [
+            {"type": "4", "chord": [
+              {"id": "P2-n216", "note": "Ab3"},
+              {"note": "C4"},
+              {"note": "Eb4"}
+            ]},
+            {"note": "rest", "type": "8"},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n220", "note": "C4"},
+              {"id": "P2-n221", "note": "Eb4"},
+              {"id": "P2-n222", "note": "Ab4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "4", "chord": [
+              {"id": "P2-n223", "note": "Ab1"},
+              {"note": "Ab2"}
+            ]},
+            {"note": "rest", "type": "8"},
+            {"type": "4", "dots": 1, "chord": [
+              {"id": "P2-n226", "note": "Ab1"},
+              {"id": "P2-n227", "note": "Ab2"}
+            ]}
+          ]
+        }
+      },
+      {
+        "id": "xml-m21",
+        "voices": {
+          "P1-v1": [
+            {"note": "rest", "type": "measure"}
+          ],
+          "P2-v1": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n228", "note": "C4"},
+              {"id": "P2-n229", "note": "Eb4"},
+              {"id": "P2-n230", "note": "Ab4"}
+            ]}
+          ],
+          "P2-v2": [
+            {"type": "2", "dots": 1, "chord": [
+              {"id": "P2-n231", "note": "Ab1"},
+              {"id": "P2-n232", "note": "Ab2"}
+            ]}
+          ]
+        },
+        "barlines": [
+          {"style": "light_heavy"}
+        ]
+      }
+    ],
+    "spans": {
+      "slur": [
+        {"id": "P2-slur1", "from": "P2-n194", "to": "P2-n200"},
+        {"id": "P2-slur2", "from": "P2-n203", "to": "P2-n209"}
+      ],
+      "tie": [
+        {"from": "P2-n159", "to": "P2-n166"},
+        {"from": "P2-n220", "to": "P2-n228"},
+        {"from": "P2-n221", "to": "P2-n229"},
+        {"from": "P2-n222", "to": "P2-n230"},
+        {"from": "P2-n226", "to": "P2-n231"},
+        {"from": "P2-n227", "to": "P2-n232"}
+      ]
+    },
+    "routes": {
+      "repeat": [
+        {
+          "measures": ["xml-m2", "xml-m21"],
+          "endings": [
+            {"measures": ["xml-m19", "xml-m19"], "text": "1.", "times": [1]},
+            {"measures": ["xml-m20", "xml-m21"], "text": "2.", "times": [2]}
+          ]
+        }
+      ]
+    }
+  },
+  "appearance": {
+    "accidental": [
+      {"of": "P2-n93", "courtesy": true},
+      {"of": "P1-n34", "courtesy": true},
+      {"of": "P2-n109", "courtesy": true},
+      {"of": "P2-n127", "courtesy": true},
+      {"of": "P2-n128", "courtesy": true},
+      {"of": "P2-n184", "courtesy": true},
+      {"of": "P2-n206", "courtesy": true}
+    ],
+    "beam": [
+      {"of": "P2-n3", "depth": 0},
+      {"of": "P2-n5", "depth": 1},
+      {"of": "P2-n6", "depth": 1},
+      {"of": "P2-n11", "depth": 0},
+      {"of": "P2-n12", "depth": 1},
+      {"of": "P1-n4", "depth": 0},
+      {"of": "P2-n9", "depth": 0},
+      {"of": "P2-n13", "depth": 1},
+      {"of": "P2-n23", "depth": 0},
+      {"of": "P2-n24", "depth": 1},
+      {"of": "P1-n6", "depth": 0},
+      {"of": "P2-n16", "depth": 0},
+      {"of": "P2-n25", "depth": 1},
+      {"of": "P2-n18", "depth": 0},
+      {"of": "P2-n20", "depth": 1},
+      {"of": "P1-n8", "depth": 0},
+      {"of": "P2-n21", "depth": 1},
+      {"of": "P2-n27", "depth": 0},
+      {"of": "P2-n29", "depth": 0},
+      {"of": "P2-n31", "depth": 1},
+      {"of": "P1-n10", "depth": 0},
+      {"of": "P2-n32", "depth": 1},
+      {"of": "P2-n41", "depth": 0},
+      {"of": "P2-n34", "depth": 0},
+      {"of": "P2-n36", "depth": 1},
+      {"of": "P1-n12", "depth": 0},
+      {"of": "P2-n37", "depth": 1},
+      {"of": "P2-n43", "depth": 0},
+      {"of": "P1-n13", "depth": 0},
+      {"of": "P2-n45", "depth": 0},
+      {"of": "P1-n14", "depth": 1},
+      {"of": "P2-n48", "depth": 1},
+      {"of": "P1-n15", "depth": 0},
+      {"of": "P2-n51", "depth": 1},
+      {"of": "P1-n16", "depth": 0},
+      {"of": "P1-n17", "depth": 1},
+      {"of": "P1-n18", "depth": 0},
+      {"of": "P2-n57", "depth": 0},
+      {"of": "P2-n63", "depth": 0},
+      {"of": "P2-n65", "depth": 1},
+      {"of": "P2-n66", "depth": 1},
+      {"of": "P2-n67", "depth": 0},
+      {"of": "P2-n69", "depth": 1},
+      {"of": "P1-n22", "depth": 0},
+      {"of": "P2-n70", "depth": 1},
+      {"of": "P2-n74", "depth": 0},
+      {"of": "P2-n76", "depth": 1},
+      {"of": "P1-n24", "depth": 0},
+      {"of": "P2-n77", "depth": 1},
+      {"of": "P2-n79", "depth": 0},
+      {"of": "P2-n81", "depth": 1},
+      {"of": "P1-n26", "depth": 0},
+      {"of": "P2-n82", "depth": 1},
+      {"of": "P2-n85", "depth": 0},
+      {"of": "P2-n86", "depth": 0},
+      {"of": "P2-n88", "depth": 1},
+      {"of": "P1-n28", "depth": 0},
+      {"of": "P2-n89", "depth": 1},
+      {"of": "P2-n98", "depth": 0},
+      {"of": "P2-n92", "depth": 0},
+      {"of": "P2-n93", "depth": 1},
+      {"of": "P1-n30", "depth": 0},
+      {"of": "P2-n94", "depth": 1},
+      {"of": "P1-n31", "depth": 0},
+      {"of": "P2-n102", "depth": 0},
+      {"of": "P1-n32", "depth": 1},
+      {"of": "P2-n103", "depth": 1},
+      {"of": "P1-n33", "depth": 0},
+      {"of": "P2-n106", "depth": 1},
+      {"of": "P1-n34", "depth": 0},
+      {"of": "P2-n109", "depth": 0},
+      {"of": "P1-n35", "depth": 1},
+      {"of": "P2-n110", "depth": 1},
+      {"of": "P1-n36", "depth": 0},
+      {"of": "P2-n113", "depth": 1},
+      {"of": "P2-n121", "depth": 0},
+      {"of": "P2-n123", "depth": 1},
+      {"of": "P1-n39", "depth": 0},
+      {"of": "P1-n40", "depth": 0},
+      {"of": "P2-n130", "depth": 0},
+      {"of": "P1-n42", "depth": 0},
+      {"of": "P2-n132", "depth": 1},
+      {"of": "P1-n44", "depth": 0},
+      {"of": "P2-n139", "depth": 0},
+      {"of": "P1-n46", "depth": 0},
+      {"of": "P2-n141", "depth": 1},
+      {"of": "P1-n48", "depth": 0},
+      {"of": "P1-n49", "depth": 0},
+      {"of": "P2-n148", "depth": 0},
+      {"of": "P1-n51", "depth": 0},
+      {"of": "P2-n150", "depth": 1},
+      {"of": "P1-n53", "depth": 0},
+      {"of": "P2-n158", "depth": 0},
+      {"of": "P2-n164", "depth": 0},
+      {"of": "P2-n168", "depth": 0},
+      {"of": "P2-n174", "depth": 0},
+      {"of": "P1-n58", "depth": 0},
+      {"of": "P1-n59", "depth": 0},
+      {"of": "P1-n60", "depth": 1},
+      {"of": "P1-n61", "depth": 0},
+      {"of": "P1-n63", "depth": 0},
+      {"of": "P2-n184", "depth": 0},
+      {"of": "P2-n197", "depth": 0},
+      {"of": "P2-n206", "depth": 0},
+      {"of": "P2-n212", "depth": 0},
+      {"of": "P2-n214", "depth": 1},
+      {"of": "P2-n215", "depth": 1}
+    ],
+    "direction": [
+      {"of": "P1-direction1", "placement": "above", "font": {"weight": "bold", "size": "medium"}}
+    ],
+    "ending": [
+      {"of": "xml-m19", "line_end": "down"},
+      {"of": "xml-m20", "line_end": "down"}
+    ],
+    "lyric": [
+      {"of": "P1-n3", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n4", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n5", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n6", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n7", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n8", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n9", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n10", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n11", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n12", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n13", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n15", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n16", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n18", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n19", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n21", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n22", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n23", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n24", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n25", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n26", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n27", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n28", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n29", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n30", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n31", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n33", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n34", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n36", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n37", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n39", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n40", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n41", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n42", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n43", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n44", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n45", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n46", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n48", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n49", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n50", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n51", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n52", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n53", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n54", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n57", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n58", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n59", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n61", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n62", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n63", "line": 2, "font": {"style": "italic"}},
+      {"of": "P1-n64", "line": 2, "font": {"style": "italic"}}
+    ],
+    "span": [
+      {"of": "P2-slur1", "placement": "above"},
+      {"of": "P2-slur2", "placement": "above"}
+    ],
+    "stem": [
+      {"of": "P2-n3", "direction": "up"},
+      {"of": "P2-n5", "direction": "up"},
+      {"of": "P2-n6", "direction": "up"},
+      {"of": "P1-n3", "direction": "down"},
+      {"of": "P2-n7", "direction": "up"},
+      {"of": "P2-n11", "direction": "up"},
+      {"of": "P2-n12", "direction": "up"},
+      {"of": "P1-n4", "direction": "down"},
+      {"of": "P2-n9", "direction": "up"},
+      {"of": "P2-n13", "direction": "up"},
+      {"of": "P1-n5", "direction": "up"},
+      {"of": "P2-n14", "direction": "up"},
+      {"of": "P2-n23", "direction": "down"},
+      {"of": "P2-n28", "direction": "down"},
+      {"of": "P2-n24", "direction": "down"},
+      {"of": "P1-n6", "direction": "up"},
+      {"of": "P2-n16", "direction": "up"},
+      {"of": "P2-n25", "direction": "down"},
+      {"of": "P1-n7", "direction": "up"},
+      {"of": "P2-n18", "direction": "up"},
+      {"of": "P2-n26", "direction": "up"},
+      {"of": "P2-n20", "direction": "up"},
+      {"of": "P1-n8", "direction": "up"},
+      {"of": "P2-n21", "direction": "up"},
+      {"of": "P2-n27", "direction": "up"},
+      {"of": "P1-n9", "direction": "up"},
+      {"of": "P2-n29", "direction": "up"},
+      {"of": "P2-n40", "direction": "up"},
+      {"of": "P2-n44", "direction": "down"},
+      {"of": "P2-n31", "direction": "up"},
+      {"of": "P1-n10", "direction": "up"},
+      {"of": "P2-n32", "direction": "up"},
+      {"of": "P2-n41", "direction": "up"},
+      {"of": "P1-n11", "direction": "up"},
+      {"of": "P2-n34", "direction": "up"},
+      {"of": "P2-n42", "direction": "up"},
+      {"of": "P2-n36", "direction": "up"},
+      {"of": "P1-n12", "direction": "up"},
+      {"of": "P2-n37", "direction": "up"},
+      {"of": "P2-n43", "direction": "up"},
+      {"of": "P1-n13", "direction": "down"},
+      {"of": "P2-n45", "direction": "up"},
+      {"of": "P2-n61", "direction": "up"},
+      {"of": "P1-n14", "direction": "down"},
+      {"of": "P2-n48", "direction": "up"},
+      {"of": "P1-n15", "direction": "down"},
+      {"of": "P2-n51", "direction": "up"},
+      {"of": "P1-n16", "direction": "down"},
+      {"of": "P2-n54", "direction": "up"},
+      {"of": "P1-n17", "direction": "down"},
+      {"of": "P1-n18", "direction": "up"},
+      {"of": "P2-n57", "direction": "up"},
+      {"of": "P1-n19", "direction": "up"},
+      {"of": "P2-n63", "direction": "up"},
+      {"of": "P2-n72", "direction": "up"},
+      {"of": "P2-n65", "direction": "up"},
+      {"of": "P2-n66", "direction": "up"},
+      {"of": "P1-n21", "direction": "up"},
+      {"of": "P2-n67", "direction": "up"},
+      {"of": "P2-n73", "direction": "down"},
+      {"of": "P2-n69", "direction": "up"},
+      {"of": "P1-n22", "direction": "up"},
+      {"of": "P2-n70", "direction": "up"},
+      {"of": "P1-n23", "direction": "up"},
+      {"of": "P2-n74", "direction": "up"},
+      {"of": "P2-n83", "direction": "up"},
+      {"of": "P2-n76", "direction": "up"},
+      {"of": "P1-n24", "direction": "up"},
+      {"of": "P2-n77", "direction": "up"},
+      {"of": "P1-n25", "direction": "up"},
+      {"of": "P2-n79", "direction": "up"},
+      {"of": "P2-n84", "direction": "down"},
+      {"of": "P2-n81", "direction": "up"},
+      {"of": "P1-n26", "direction": "down"},
+      {"of": "P2-n82", "direction": "up"},
+      {"of": "P2-n85", "direction": "down"},
+      {"of": "P1-n27", "direction": "down"},
+      {"of": "P2-n86", "direction": "up"},
+      {"of": "P2-n97", "direction": "up"},
+      {"of": "P2-n100", "direction": "down"},
+      {"of": "P2-n88", "direction": "up"},
+      {"of": "P1-n28", "direction": "down"},
+      {"of": "P2-n89", "direction": "up"},
+      {"of": "P2-n98", "direction": "up"},
+      {"of": "P1-n29", "direction": "down"},
+      {"of": "P2-n92", "direction": "down"},
+      {"of": "P2-n99", "direction": "down"},
+      {"of": "P2-n101", "direction": "down"},
+      {"of": "P2-n93", "direction": "down"},
+      {"of": "P1-n30", "direction": "down"},
+      {"of": "P2-n94", "direction": "down"},
+      {"of": "P1-n31", "direction": "down"},
+      {"of": "P2-n102", "direction": "down"},
+      {"of": "P2-n116", "direction": "down"},
+      {"of": "P1-n32", "direction": "down"},
+      {"of": "P2-n103", "direction": "down"},
+      {"of": "P1-n33", "direction": "down"},
+      {"of": "P2-n106", "direction": "down"},
+      {"of": "P1-n34", "direction": "down"},
+      {"of": "P2-n109", "direction": "up"},
+      {"of": "P2-n118", "direction": "up"},
+      {"of": "P1-n35", "direction": "down"},
+      {"of": "P2-n110", "direction": "up"},
+      {"of": "P1-n36", "direction": "down"},
+      {"of": "P2-n113", "direction": "up"},
+      {"of": "P1-n37", "direction": "up"},
+      {"of": "P2-n127", "direction": "up"},
+      {"of": "P2-n121", "direction": "up"},
+      {"of": "P2-n123", "direction": "up"},
+      {"of": "P2-n125", "direction": "up"},
+      {"of": "P1-n39", "direction": "up"},
+      {"of": "P1-n40", "direction": "up"},
+      {"of": "P1-n41", "direction": "down"},
+      {"of": "P2-n136", "direction": "up"},
+      {"of": "P2-n130", "direction": "up"},
+      {"of": "P1-n42", "direction": "down"},
+      {"of": "P2-n132", "direction": "up"},
+      {"of": "P1-n43", "direction": "down"},
+      {"of": "P2-n134", "direction": "up"},
+      {"of": "P1-n44", "direction": "down"},
+      {"of": "P1-n45", "direction": "down"},
+      {"of": "P2-n145", "direction": "up"},
+      {"of": "P2-n139", "direction": "up"},
+      {"of": "P1-n46", "direction": "up"},
+      {"of": "P2-n141", "direction": "up"},
+      {"of": "P2-n143", "direction": "up"},
+      {"of": "P1-n48", "direction": "up"},
+      {"of": "P1-n49", "direction": "up"},
+      {"of": "P1-n50", "direction": "down"},
+      {"of": "P2-n154", "direction": "up"},
+      {"of": "P2-n148", "direction": "up"},
+      {"of": "P1-n51", "direction": "down"},
+      {"of": "P2-n150", "direction": "up"},
+      {"of": "P1-n52", "direction": "down"},
+      {"of": "P2-n152", "direction": "up"},
+      {"of": "P1-n53", "direction": "up"},
+      {"of": "P1-n54", "direction": "up"},
+      {"of": "P2-n156", "direction": "up"},
+      {"of": "P2-n159", "direction": "down"},
+      {"of": "P2-n160", "direction": "up"},
+      {"of": "P2-n157", "direction": "up"},
+      {"of": "P2-n162", "direction": "up"},
+      {"of": "P2-n158", "direction": "up"},
+      {"of": "P2-n164", "direction": "up"},
+      {"of": "P2-n166", "direction": "up"},
+      {"of": "P2-n172", "direction": "up"},
+      {"of": "P2-n168", "direction": "up"},
+      {"of": "P2-n174", "direction": "up"},
+      {"of": "P1-n57", "direction": "up"},
+      {"of": "P2-n169", "direction": "up"},
+      {"of": "P2-n176", "direction": "up"},
+      {"of": "P1-n58", "direction": "up"},
+      {"of": "P1-n59", "direction": "down"},
+      {"of": "P2-n178", "direction": "up"},
+      {"of": "P2-n187", "direction": "up"},
+      {"of": "P1-n60", "direction": "down"},
+      {"of": "P1-n61", "direction": "up"},
+      {"of": "P1-n62", "direction": "up"},
+      {"of": "P2-n181", "direction": "up"},
+      {"of": "P2-n189", "direction": "up"},
+      {"of": "P1-n63", "direction": "up"},
+      {"of": "P2-n184", "direction": "up"},
+      {"of": "P1-n64", "direction": "up"},
+      {"of": "P2-n191", "direction": "up"},
+      {"of": "P2-n198", "direction": "up"},
+      {"of": "P2-n194", "direction": "up"},
+      {"of": "P2-n197", "direction": "up"},
+      {"of": "P2-n200", "direction": "up"},
+      {"of": "P2-n207", "direction": "up"},
+      {"of": "P2-n203", "direction": "up"},
+      {"of": "P2-n206", "direction": "up"},
+      {"of": "P2-n209", "direction": "up"},
+      {"of": "P2-n212", "direction": "up"},
+      {"of": "P2-n214", "direction": "up"},
+      {"of": "P2-n215", "direction": "up"},
+      {"of": "P2-n216", "direction": "up"},
+      {"of": "P2-n223", "direction": "up"},
+      {"of": "P2-n220", "direction": "up"},
+      {"of": "P2-n226", "direction": "up"},
+      {"of": "P2-n228", "direction": "up"},
+      {"of": "P2-n231", "direction": "up"}
+    ]
+  },
+  "lyrics": {
+    "P1": [
+      {
+        "words": [
+          [{"note_id": "P1-n3", "text": "Weil"}],
+          [{"note_id": "P1-n4", "text": "auf"}],
+          [{"note_id": "P1-n5", "text": "mir"}],
+          [{"note_id": "P1-n6", "text": "du"}],
+          [{"note_id": "P1-n7", "text": "dunk"}, {"note_id": "P1-n8", "text": "les"}],
+          [{"note_id": "P1-n9", "text": "Au"}, {"note_id": "P1-n10", "text": "ge,"}],
+          [{"note_id": "P1-n11", "text": "ü"}, {"note_id": "P1-n12", "text": "be"}],
+          [{"note_id": "P1-n13", "text": "dei"}, {"note_id": "P1-n15", "text": "ne"}],
+          [{"note_id": "P1-n16", "text": "gan"}, {"note_id": "P1-n18", "text": "ze"}],
+          [{"note_id": "P1-n19", "text": "macht,"}],
+          [{"note_id": "P1-n21", "text": "ern"}, {"note_id": "P1-n22", "text": "ste"}],
+          [{"note_id": "P1-n23", "text": "mil"}, {"note_id": "P1-n24", "text": "de"}],
+          [{"note_id": "P1-n25", "text": "träu"}, {"note_id": "P1-n26", "text": "me"}, {"note_id": "P1-n27", "text": "rei"}, {"note_id": "P1-n28", "text": "che"}],
+          [{"note_id": "P1-n29", "text": "un"}, {"note_id": "P1-n30", "text": "er"}, {"note_id": "P1-n31", "text": "gründ"}, {"note_id": "P1-n33", "text": "lich"}],
+          [{"note_id": "P1-n34", "text": "sü"}, {"note_id": "P1-n36", "text": "sse"}],
+          [{"note_id": "P1-n37", "text": "Nacht,"}],
+          [{"note_id": "P1-n39", "text": "ern"}, {"note_id": "P1-n40", "text": "ste"}],
+          [{"note_id": "P1-n41", "text": "mil"}, {"note_id": "P1-n42", "text": "de"}],
+          [{"note_id": "P1-n43", "text": "träu"}, {"note_id": "P1-n44", "text": "me"}, {"note_id": "P1-n45", "text": "rei"}, {"note_id": "P1-n46", "text": "che,"}],
+          [{"note_id": "P1-n48", "text": "un"}, {"note_id": "P1-n49", "text": "er"}, {"note_id": "P1-n50", "text": "grün"}, {"note_id": "P1-n51", "text": "lich"}],
+          [{"note_id": "P1-n52", "text": "sü"}, {"note_id": "P1-n53", "text": "sse"}],
+          [{"note_id": "P1-n54", "text": "Nacht"}],
+          [{"note_id": "P1-n57", "text": "un"}, {"note_id": "P1-n58", "text": "re"}, {"note_id": "P1-n59", "text": "gründ"}, {"note_id": "P1-n61", "text": "lich"}],
+          [{"note_id": "P1-n62", "text": "sü"}, {"note_id": "P1-n63", "text": "sse"}],
+          [{"note_id": "P1-n64", "text": "Nacht."}]
+        ]
+      },
+      {
+        "words": [
+          [{"note_id": "P1-n3", "text": "Nimm"}],
+          [{"note_id": "P1-n4", "text": "mit"}],
+          [{"note_id": "P1-n5", "text": "dei"}, {"note_id": "P1-n6", "text": "nem"}],
+          [{"note_id": "P1-n7", "text": "Zau"}, {"note_id": "P1-n8", "text": "ber"}, {"note_id": "P1-n9", "text": "dun"}, {"note_id": "P1-n10", "text": "kel"}],
+          [{"note_id": "P1-n11", "text": "die"}, {"note_id": "P1-n12", "text": "se"}],
+          [{"note_id": "P1-n13", "text": "Welt"}],
+          [{"note_id": "P1-n15", "text": "von"}],
+          [{"note_id": "P1-n16", "text": "hin"}, {"note_id": "P1-n18", "text": "nen"}],
+          [{"note_id": "P1-n19", "text": "mir,"}],
+          [{"note_id": "P1-n21", "text": "dass"}],
+          [{"note_id": "P1-n22", "text": "du"}],
+          [{"note_id": "P1-n23", "text": "ü"}, {"note_id": "P1-n24", "text": "ber"}],
+          [{"note_id": "P1-n25", "text": "mei"}, {"note_id": "P1-n26", "text": "nem"}],
+          [{"note_id": "P1-n27", "text": "Le"}, {"note_id": "P1-n28", "text": "ben"}],
+          [{"note_id": "P1-n29", "text": "ein"}, {"note_id": "P1-n30", "text": "sam"}],
+          [{"note_id": "P1-n31", "text": "schwe"}, {"note_id": "P1-n33", "text": "best"}],
+          [{"note_id": "P1-n34", "text": "für"}],
+          [{"note_id": "P1-n36", "text": "und"}],
+          [{"note_id": "P1-n37", "text": "für,"}],
+          [{"note_id": "P1-n39", "text": "dass"}],
+          [{"note_id": "P1-n40", "text": "du"}],
+          [{"note_id": "P1-n41", "text": "ü"}, {"note_id": "P1-n42", "text": "ber"}],
+          [{"note_id": "P1-n43", "text": "mei"}, {"note_id": "P1-n44", "text": "nem"}],
+          [{"note_id": "P1-n45", "text": "Le"}, {"note_id": "P1-n46", "text": "ben,"}],
+          [{"note_id": "P1-n48", "text": "ein"}, {"note_id": "P1-n49", "text": "sam"}],
+          [{"note_id": "P1-n50", "text": "schwe"}, {"note_id": "P1-n51", "text": "best"}],
+          [{"note_id": "P1-n52", "text": "für"}],
+          [{"note_id": "P1-n53", "text": "und"}],
+          [{"note_id": "P1-n54", "text": "für"}],
+          [{"note_id": "P1-n57", "text": "ein"}, {"note_id": "P1-n58", "text": "sam"}],
+          [{"note_id": "P1-n59", "text": "schwe"}, {"note_id": "P1-n61", "text": "best"}],
+          [{"note_id": "P1-n62", "text": "für"}],
+          [{"note_id": "P1-n63", "text": "und"}],
+          [{"note_id": "P1-n64", "text": "für."}]
+        ]
+      }
+    ]
+  }
+}

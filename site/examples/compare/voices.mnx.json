@@ -1,0 +1,51 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "measures": [
+      {"time": {"count": 4, "unit": 4}},
+      {}
+    ]
+  },
+  "parts": [
+    {
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}}],
+          "sequences": [
+            {
+              "content": [
+                {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "E", "octave": 5}}]},
+                {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "D", "octave": 5}}]}
+              ]
+            },
+            {
+              "content": [
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "alter": 1, "octave": 4}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "octave": 4}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "F", "alter": 1, "octave": 4}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "F", "octave": 4}}]}
+              ]
+            }
+          ]
+        },
+        {
+          "sequences": [
+            {
+              "content": [
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "C", "octave": 5}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "B", "octave": 4}}]},
+                {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "A", "octave": 4}}]}
+              ]
+            },
+            {
+              "content": [
+                {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "E", "octave": 4}}]},
+                {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "C", "octave": 4}}]}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

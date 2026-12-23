@@ -1,0 +1,22 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v1", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "3/8",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v1": [
+            {"note": "E4", "type": "8"},
+            {"note": "A5", "type": "8"},
+            {"note": "G5", "type": "8"}
+          ]
+        }
+      }
+    ]
+  }
+}

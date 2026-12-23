@@ -1,0 +1,40 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "voice", "staves": [{"id": "s"}], "voices": [{"id": "v1", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v1": [
+            {"id": "n1", "note": "C5", "type": "4"},
+            {"id": "n2", "note": "D5", "type": "4"}
+          ]
+        }
+      },
+      {"voices": {"v1": [{"id": "n3", "note": "C5", "type": "2"}]}}
+    ]
+  },
+  "lyrics": {
+    "voice": [
+      {
+        "words": [
+          [{"note_id": "n1", "text": "I"}],
+          [{"note_id": "n2", "text": "go"}],
+          [{"note_id": "n3", "text": "up"}]
+        ]
+      },
+      {
+        "words": [
+          [{"note_id": "n1", "text": "We"}],
+          [{"note_id": "n2", "text": "go"}],
+          [{"note_id": "n3", "text": "in"}]
+        ]
+      }
+    ]
+  }
+}

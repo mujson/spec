@@ -1,0 +1,18 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v1", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "2/4",
+        "context": {"clef": [{"name": "bass", "staff": "s"}]},
+        "voices": {"v1": [{"note": "C2", "type": "4"}, {"note": "D2", "type": "4"}]}
+      }
+    ],
+    "spans": {"octave_line": [{"from": "m1", "to": "m1@end", "sign": "8vb", "staff": "s"}]}
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"id": "n1", "note": "G4", "type": "4"},
+            {"id": "n0", "note": "G4", "type": "4"}
+          ]
+        }
+      },
+      {"voices": {"v": [{"id": "n2", "note": "G4", "type": "4"}]}}
+    ],
+    "spans": {"tie": [{"from": "n0", "to": "n1"}, {"from": "n0", "to": "n2"}]},
+    "routes": {"repeat": [{"measures": ["m1", "m1"]}]}
+  },
+  "appearance": {"tie": [{"of": "n0", "to": "n2", "color": "#B00040"}]}
+}

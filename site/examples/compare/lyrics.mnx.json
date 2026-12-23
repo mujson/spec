@@ -1,0 +1,40 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "lyrics": {"lineOrder": ["1", "2"]},
+    "measures": [
+      {"time": {"count": 4, "unit": 4}},
+      {}
+    ]
+  },
+  "parts": [
+    {
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}}],
+          "sequences": [
+            {
+              "content": [
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "C", "octave": 4}}], "lyrics": {"lines": {"1": {"text": "Twin", "type": "start"}, "2": {"text": "When"}}}},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "C", "octave": 4}}], "lyrics": {"lines": {"1": {"text": "kle,", "type": "end"}, "2": {"text": "the"}}}},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "octave": 4}}], "lyrics": {"lines": {"1": {"text": "twin", "type": "start"}, "2": {"text": "blaz", "type": "start"}}}},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "octave": 4}}], "lyrics": {"lines": {"1": {"text": "kle,", "type": "end"}, "2": {"text": "ing", "type": "end"}}}}
+              ]
+            }
+          ]
+        },
+        {
+          "sequences": [
+            {
+              "content": [
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "A", "octave": 4}}], "lyrics": {"lines": {"1": {"text": "lit", "type": "start"}, "2": {"text": "sun"}}}},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "A", "octave": 4}}], "lyrics": {"lines": {"1": {"text": "tle", "type": "end"}, "2": {"text": "is"}}}},
+                {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "G", "octave": 4}}], "lyrics": {"lines": {"1": {"text": "star,"}, "2": {"text": "gone,"}}}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

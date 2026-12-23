@@ -1,0 +1,34 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {"id": "s"},
+          {"id": "t"}
+        ],
+        "voices": [
+          {"id": "v", "staff": "s"},
+          {"id": "w", "staff": "t"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}, {"name": "bass", "staff": "t"}]},
+        "voices": {
+          "v": [
+            {"note": "G4", "type": "4"},
+            {"note": "A4", "type": "4"}
+          ],
+          "w": [
+            {"note": "C3", "type": "2"}
+          ]
+        },
+        "directions": {"dynamic": [{"scope": "s", "value": "p"}]}
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "id": "piano",
+        "staves": [
+          {"id": "upper"},
+          {"id": "lower"}
+        ],
+        "voices": [
+          {"id": "right", "staff": "upper"},
+          {"id": "left", "staff": "lower"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "upper"},
+            {"name": "bass", "staff": "lower"}
+          ]
+        },
+        "voices": {
+          "right": [
+            {"note": "E5", "type": "4"},
+            {"note": "G5", "type": "4"},
+            {"note": "E5", "type": "4"},
+            {"note": "C5", "type": "4"}
+          ],
+          "left": [
+            {"note": "C3", "type": "2"},
+            {"note": "G3", "type": "2"}
+          ]
+        }
+      },
+      {
+        "id": "m2",
+        "voices": {"right": [{"note": "D5", "type": "1"}], "left": [{"note": "G2", "type": "1"}]}
+      }
+    ],
+    "spans": {
+      "hairpin": [
+        {"from": "m1", "to": "m2", "kind": "crescendo"}
+      ],
+      "pedal": [
+        {"from": "m1", "to": "m1@end", "kind": "damper", "part": "piano"}
+      ]
+    }
+  }
+}

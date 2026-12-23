@@ -1,0 +1,37 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]},
+      {"id": "q", "staves": [{"id": "t"}], "voices": [{"id": "w", "staff": "t"}]}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "s"},
+            {"name": "treble", "staff": "t"}
+          ],
+          "key": [
+            {"key": ["F#"]}
+          ],
+          "transpose": [
+            {"part": "p", "transpose": "-M2"}
+          ]
+        },
+        "voices": {
+          "v": [
+            {"note": "G4", "type": "4"},
+            {"note": "A4", "type": "4"}
+          ],
+          "w": [
+            {"note": "G4", "type": "4"},
+            {"note": "A4", "type": "4"}
+          ]
+        }
+      }
+    ]
+  }
+}

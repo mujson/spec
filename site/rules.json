@@ -1,0 +1,1191 @@
+{
+ "meter_in_force": {
+  "page": "content",
+  "group": "time",
+  "writes": [
+   "printed_time",
+   "measure_order"
+  ]
+ },
+ "measure_duration": {
+  "page": "content",
+  "group": "time",
+  "writes": [
+   "measure_length"
+  ],
+  "written": {
+   "code": "\"length\": \"1\""
+  }
+ },
+ "measure_count": {
+  "page": "content",
+  "group": "time",
+  "writes": [
+   "measure_kind",
+   "numbered"
+  ],
+  "written": {
+   "code": "\"numbered\": true"
+  }
+ },
+ "measure_number": {
+  "page": "content",
+  "group": "time",
+  "writes": [
+   "number_from",
+   "measure_order"
+  ]
+ },
+ "duration": {
+  "page": "content",
+  "group": "time",
+  "writes": [
+   "type_dots",
+   "space_length",
+   "tuplet_ratios",
+   "double_tremolo",
+   "rest_written_kind"
+  ]
+ },
+ "position": {
+  "page": "content",
+  "group": "time",
+  "writes": [
+   "voice_items"
+  ]
+ },
+ "note_staff": {
+  "page": "content",
+  "group": "staves",
+  "writes": [
+   "voice_home_staff",
+   "staff",
+   "ossia_declaration"
+  ],
+  "written": {
+   "code": "{\"staff\": \"lower\", \"note\": \"C4\", \"type\": \"8\"}"
+  }
+ },
+ "grace_staff": {
+  "page": "content",
+  "group": "staves",
+  "writes": [
+   "staff",
+   "display_staff",
+   "grace_attachment"
+  ],
+  "written": {
+   "code": "\"graces\": [{\"staff\": \"lower\", \"note\": \"B3\", \"type\": \"8\"}]"
+  }
+ },
+ "repeat_rounds": {
+  "page": "content",
+  "group": "routes",
+  "writes": [
+   "ending_numbers",
+   "repeat_rounds"
+  ],
+  "drawings": [
+   [
+    "rules/rep-endings"
+   ]
+  ]
+ },
+ "repeat_returns": {
+  "page": "content",
+  "group": "routes",
+  "writes": [
+   "repeat_boundaries",
+   "ending_boundaries",
+   "ending_numbers"
+  ]
+ },
+ "route_play_order": {
+  "page": "content",
+  "group": "routes",
+  "writes": [
+   "anchor_position",
+   "choice_points",
+   "measure_order",
+   "route_targets",
+   "jump_arrivals",
+   "jump_replica",
+   "ending_numbers",
+   "repeat_execution"
+  ]
+ },
+ "pass_set_of": {
+  "page": "content",
+  "group": "routes",
+  "writes": [
+   "routes",
+   "pass_of",
+   "note_of"
+  ],
+  "written": {
+   "code": "{\"value\": \"p\", \"times\": [2], \"of\": [\"m1\", \"m8\"]}"
+  }
+ },
+ "pass_set_times": {
+  "page": "content",
+  "group": "routes",
+  "writes": [
+   "anchor_position",
+   "pass_times"
+  ],
+  "drawings": [
+   [
+    "rules/pass-notes"
+   ]
+  ]
+ },
+ "lyric_round": {
+  "page": "content",
+  "group": "lyrics",
+  "writes": [
+   "lyric_lines",
+   "lyric_language",
+   "lyric_times"
+  ],
+  "drawings": [
+   [
+    "rules/verses"
+   ]
+  ],
+  "written": {
+   "code": "{\"times\": [1, 2], \"words\": […]}"
+  }
+ },
+ "lyric_extender_end": {
+  "page": "content",
+  "group": "lyrics",
+  "writes": [
+   "lyric_extender",
+   "lyric_lines",
+   "expanded_events"
+  ],
+  "drawings": [
+   [
+    "rules/extender"
+   ]
+  ]
+ },
+ "strophic_repeat": {
+  "page": "content",
+  "group": "lyrics",
+  "writes": [
+   "lyric_lines",
+   "routes",
+   "expanded_events",
+   "measure_order"
+  ],
+  "drawings": [
+   [
+    "rules/verses"
+   ]
+  ]
+ },
+ "ossia_range": {
+  "page": "content",
+  "group": "ossia",
+  "writes": [
+   "ossia_declaration",
+   "expanded_events",
+   "anchor_position",
+   "measure_order"
+  ],
+  "drawings": [
+   [
+    "rules/ossia"
+   ]
+  ]
+ },
+ "ossia_main_voices": {
+  "page": "content",
+  "group": "ossia",
+  "writes": [
+   "ossia_declaration",
+   "voice_declarations"
+  ],
+  "written": {
+   "code": "\"main_voices\": [\"v1\"]"
+  }
+ },
+ "beat_grouping": {
+  "page": "measures",
+  "group": "measures",
+  "writes": [
+   "grouping",
+   "measure_alignment"
+  ],
+  "reads": [
+   "meter_in_force",
+   "measure_duration"
+  ],
+  "drawings": [
+   [
+    "rules/group-68"
+   ],
+   [
+    "rules/group-58"
+   ],
+   [
+    "rules/group-sum"
+   ]
+  ],
+  "written": {
+   "code": "\"grouping\": [3, 2]",
+   "drawing": [
+    "rules/group-written"
+   ]
+  }
+ },
+ "time_form": {
+  "page": "measures",
+  "group": "measures",
+  "writes": [
+   "printed_time",
+   "time_form"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "rules/time-fraction"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"time_form\": [{\"of\": \"m1\", \"form\": \"common\"}]}",
+   "drawing": [
+    "rules/time-common"
+   ]
+  }
+ },
+ "multi_rest": {
+  "page": "measures",
+  "group": "measures",
+  "writes": [
+   "global_multi_rest",
+   "part_multi_rest"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "rules/rests"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"global\": {\"multi_rest\": \"condense\"}}",
+   "drawing": [
+    "rules/rests-condensed"
+   ]
+  }
+ },
+ "repeat_print_start": {
+  "page": "measures",
+  "group": "repeats",
+  "writes": [
+   "repeat_boundaries",
+   "measure_order",
+   "repeat_print_start"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "rules/rep-start"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"repeat\": [{\"of\": \"m1\", \"end\": \"m2\", \"print_start\": true}]}",
+   "drawing": [
+    "rules/rep-start-written"
+   ]
+  }
+ },
+ "ending_line_end": {
+  "page": "measures",
+  "group": "repeats",
+  "writes": [
+   "barlines",
+   "ending_boundaries",
+   "ending_line_end"
+  ],
+  "reads": [
+   "repeat_returns"
+  ],
+  "drawings": [
+   [
+    "rules/rep-endings"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"ending\": [{\"of\": \"m4\", \"line_end\": \"down\"}]}",
+   "drawing": [
+    "rules/rep-line-written"
+   ]
+  }
+ },
+ "page_text_area": {
+  "page": "measures",
+  "group": "page",
+  "writes": [
+   "page_text_role",
+   "page_text_area"
+  ],
+  "reads": [],
+  "written": {
+   "code": "\"appearance\": {\"page_text\": [{\"of\": \"t1\", \"area\": \"foot\"}]}"
+  }
+ },
+ "page_text_alignment": {
+  "page": "measures",
+  "group": "page",
+  "writes": [
+   "page_text_role",
+   "page_text_alignment"
+  ],
+  "reads": [],
+  "written": {
+   "code": "\"appearance\": {\"page_text\": [{\"of\": \"t1\", \"alignment\": \"left\"}]}"
+  }
+ },
+ "transposition_in_force": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "transpose_context",
+   "measure_order",
+   "anchor_position"
+  ],
+  "reads": []
+ },
+ "written_pitch": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "concert_pitch"
+  ],
+  "reads": [
+   "transposition_in_force"
+  ],
+  "drawings": [
+   [
+    "guide/transpose"
+   ]
+  ]
+ },
+ "written_key_in_force": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "concert_key",
+   "key_signature"
+  ],
+  "reads": [
+   "transposition_in_force"
+  ]
+ },
+ "signature_in_force": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "clef_key_context",
+   "context_position",
+   "measure_order",
+   "anchor_position"
+  ],
+  "reads": [
+   "written_key_in_force"
+  ],
+  "drawings": [
+   [
+    "rules/clef-change"
+   ]
+  ]
+ },
+ "ossia_staff_context": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "ossia_declaration",
+   "clef_key_context",
+   "anchor_position"
+  ],
+  "reads": [
+   "signature_in_force",
+   "meter_in_force",
+   "transposition_in_force"
+  ]
+ },
+ "display_pitch": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "octave_lines",
+   "anchor_position"
+  ],
+  "reads": [
+   "written_pitch",
+   "position",
+   "note_staff",
+   "grace_staff"
+  ],
+  "drawings": [
+   [
+    "guide/octave"
+   ]
+  ]
+ },
+ "unpitched_staff_position": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "unpitched_instrument",
+   "position_pitch"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "rules/drum"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"position\": [{\"of\": \"n2\", \"pitch\": \"E5\"}]}",
+   "drawing": [
+    "rules/drum-written"
+   ]
+  }
+ },
+ "staff_height": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "position_pitch"
+  ],
+  "reads": [
+   "display_pitch",
+   "signature_in_force",
+   "unpitched_staff_position",
+   "note_staff",
+   "grace_staff"
+  ],
+  "drawings": [
+   [
+    "rules/height"
+   ]
+  ]
+ },
+ "accidental_display": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "concert_pitch",
+   "grace_cut_order",
+   "barlines",
+   "cue",
+   "ties",
+   "accidental",
+   "accidental_readings",
+   "accidental_courtesy"
+  ],
+  "reads": [
+   "display_pitch",
+   "signature_in_force",
+   "ossia_staff_context",
+   "note_staff",
+   "grace_staff",
+   "position",
+   "route_play_order"
+  ],
+  "drawings": [
+   [
+    "rules/acc-bar"
+   ],
+   [
+    "rules/acc-next",
+    "n3"
+   ],
+   [
+    "rules/acc-octave",
+    "n2"
+   ],
+   [
+    "rules/acc-key"
+   ],
+   [
+    "rules/acc-tie",
+    "n4"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"accidental\": [{\"of\": \"n3\", \"courtesy\": true}]}",
+   "drawing": [
+    "rules/acc-written",
+    "n3"
+   ]
+  }
+ },
+ "notehead_filled": {
+  "page": "pitch",
+  "group": "pitch",
+  "writes": [
+   "type_dots",
+   "notehead_filled"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "rules/heads-all"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"notehead\": [{\"of\": \"n1\", \"filled\": true}]}",
+   "drawing": [
+    "rules/head-filled",
+    "n1"
+   ]
+  }
+ },
+ "voice_rank": {
+  "page": "stems",
+  "group": "voices",
+  "writes": [
+   "ossia_side",
+   "voice_declarations",
+   "expanded_events"
+  ],
+  "reads": [
+   "note_staff",
+   "ossia_range",
+   "overlap_voice_rank"
+  ],
+  "drawings": [
+   [
+    "rules/slur-voices"
+   ]
+  ]
+ },
+ "overlap_voice_rank": {
+  "page": "stems",
+  "group": "voices",
+  "writes": [
+   "ossia_side",
+   "anchor_position",
+   "voice_declarations",
+   "expanded_events"
+  ],
+  "reads": [
+   "note_staff",
+   "position",
+   "duration",
+   "written_pitch",
+   "ossia_range"
+  ]
+ },
+ "voice_side": {
+  "page": "stems",
+  "group": "voices",
+  "writes": [],
+  "reads": [
+   "overlap_voice_rank",
+   "stem_direction",
+   "shared_stem.direction"
+  ],
+  "drawings": [
+   [
+    "rules/mark-voices"
+   ]
+  ]
+ },
+ "shared_notehead": {
+  "page": "stems",
+  "group": "voices",
+  "writes": [
+   "voice_declarations",
+   "type_dots",
+   "notehead_shape",
+   "notehead_filled",
+   "notehead_size",
+   "event_size",
+   "cue"
+  ],
+  "reads": [
+   "note_staff",
+   "written_pitch",
+   "position",
+   "notehead_filled"
+  ],
+  "drawings": [
+   [
+    "rules/head-shared"
+   ],
+   [
+    "rules/head-apart"
+   ]
+  ]
+ },
+ "part_notation_policy": {
+  "page": "stems",
+  "group": "stems",
+  "writes": [
+   "global_notation_policies",
+   "part_notation_policies"
+  ],
+  "reads": [],
+  "written": {
+   "code": "\"appearance\": {\"global\": {\"stem_policy\": \"force_up\"}}",
+   "drawing": [
+    "rules/policy-up"
+   ]
+  }
+ },
+ "stem_direction": {
+  "page": "stems",
+  "group": "stems",
+  "writes": [
+   "grace_attachment",
+   "type_dots",
+   "chord_membership",
+   "stem"
+  ],
+  "reads": [
+   "beam_grouping",
+   "staff_height",
+   "voice_rank",
+   "cross_staff_membership",
+   "shared_stem.direction",
+   "part_notation_policy",
+   "note_staff",
+   "grace_staff"
+  ],
+  "drawings": [
+   [
+    "rules/stem-single",
+    "n3"
+   ],
+   [
+    "rules/stem-beam"
+   ],
+   [
+    "rules/stem-voices"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"stem\": [{\"of\": \"n3\", \"direction\": \"up\"}]}",
+   "drawing": [
+    "rules/stem-written",
+    "n3"
+   ]
+  }
+ },
+ "shared_stem.direction": {
+  "page": "stems",
+  "group": "stems",
+  "writes": [
+   "shared_stem",
+   "chord_membership"
+  ],
+  "reads": [
+   "staff_height",
+   "part_notation_policy"
+  ],
+  "drawings": [
+   [
+    "rules/shared-stem"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"shared_stem\": [{\"items\": [\"n1\", \"n11\"], \"direction\": \"down\"}]}"
+  },
+  "names": [
+   "stem_direction"
+  ]
+ },
+ "beam_grouping": {
+  "page": "stems",
+  "group": "stems",
+  "writes": [
+   "type_dots",
+   "rest_written_kind",
+   "chord_membership",
+   "beam",
+   "shared_stem",
+   "barlines",
+   "grace_attachment"
+  ],
+  "reads": [
+   "beat_grouping",
+   "duration",
+   "position",
+   "note_staff",
+   "staff_height",
+   "part_notation_policy",
+   "cross_staff_membership"
+  ],
+  "drawings": [
+   [
+    "rules/beam-44"
+   ],
+   [
+    "rules/beam-rest"
+   ],
+   [
+    "rules/beam-wide"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"beam\": [{\"of\": \"n3\", \"depth\": 1}]}",
+   "drawing": [
+    "rules/beam-written"
+   ]
+  }
+ },
+ "cross_staff_membership": {
+  "page": "stems",
+  "group": "stems",
+  "writes": [
+   "beam",
+   "type_dots",
+   "rest_written_kind",
+   "chord_membership"
+  ],
+  "reads": [
+   "note_staff",
+   "position"
+  ],
+  "drawings": [
+   [
+    "rules/cross-beam"
+   ]
+  ]
+ },
+ "beam_hooks": {
+  "page": "stems",
+  "group": "stems",
+  "writes": [
+   "type_dots",
+   "tuplet_ratios",
+   "beam",
+   "hook",
+   "grace_attachment"
+  ],
+  "reads": [
+   "beam_grouping",
+   "beat_grouping",
+   "duration",
+   "position",
+   "cross_staff_membership"
+  ],
+  "drawings": [
+   [
+    "rules/hook-end"
+   ],
+   [
+    "rules/hook-inner",
+    "n2"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"hook\": [{\"of\": \"n2\", \"level\": 2, \"side\": \"left\"}]}",
+   "drawing": [
+    "rules/hook-written",
+    "n2"
+   ]
+  }
+ },
+ "dot_placement": {
+  "page": "stems",
+  "group": "stems",
+  "writes": [
+   "dot_placement"
+  ],
+  "reads": [
+   "staff_height",
+   "voice_side",
+   "stem_direction",
+   "shared_stem.direction"
+  ],
+  "drawings": [
+   [
+    "rules/dots"
+   ],
+   [
+    "rules/dots-voices"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"dot\": [{\"of\": \"n1\", \"placement\": \"below\"}]}",
+   "drawing": [
+    "rules/dots-written"
+   ]
+  }
+ },
+ "tuplet_bracket": {
+  "page": "stems",
+  "group": "tuplets",
+  "writes": [
+   "tuplet_bracket"
+  ],
+  "reads": [
+   "beam_grouping"
+  ],
+  "drawings": [
+   [
+    "rules/tup-beam"
+   ],
+   [
+    "rules/tup-none"
+   ],
+   [
+    "rules/tup-rest"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"tuplet\": [{\"of\": \"n1\", \"depth\": 1, \"print_bracket\": true}]}",
+   "drawing": [
+    "rules/tup-written"
+   ]
+  }
+ },
+ "tuplet_placement": {
+  "page": "stems",
+  "group": "tuplets",
+  "writes": [
+   "tuplet_placement",
+   "tuplet_members"
+  ],
+  "reads": [
+   "stem_direction"
+  ],
+  "drawings": [
+   [
+    "rules/tup-up"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"tuplet\": [{\"of\": \"n1\", \"depth\": 1, \"placement\": \"above\"}]}",
+   "drawing": [
+    "rules/tup-side"
+   ]
+  }
+ },
+ "tuplet_bracket_shape": {
+  "page": "stems",
+  "group": "tuplets",
+  "writes": [
+   "global_tuplet_bracket_shape",
+   "part_tuplet_bracket_shape",
+   "tuplet_bracket_shape"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "rules/tup-straight"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"global\": {\"tuplet_bracket_shape\": \"curved\"}}",
+   "drawing": [
+    "rules/tup-curved"
+   ]
+  }
+ },
+ "slur_placement": {
+  "page": "placement",
+  "group": "curves",
+  "writes": [
+   "chord_membership",
+   "grace_attachment",
+   "anchor_position",
+   "slur_placement"
+  ],
+  "reads": [
+   "voice_side",
+   "stem_direction",
+   "staff_height",
+   "shared_stem.direction"
+  ],
+  "drawings": [
+   [
+    "rules/slur-up"
+   ],
+   [
+    "rules/slur-down"
+   ],
+   [
+    "rules/slur-mixed"
+   ],
+   [
+    "rules/slur-voices"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"span\": [{\"of\": \"s1\", \"placement\": \"above\"}]}",
+   "drawing": [
+    "rules/slur-written"
+   ]
+  }
+ },
+ "tie_placement": {
+  "page": "placement",
+  "group": "curves",
+  "writes": [
+   "chord_membership",
+   "tie_placement"
+  ],
+  "reads": [
+   "voice_side",
+   "stem_direction",
+   "staff_height",
+   "shared_stem.direction"
+  ],
+  "drawings": [
+   [
+    "rules/tie-single"
+   ],
+   [
+    "rules/tie-chord"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"tie\": [{\"of\": \"n1\", \"to\": \"n2\", \"placement\": \"above\"}]}",
+   "drawing": [
+    "rules/tie-written"
+   ]
+  }
+ },
+ "tie_start_visible": {
+  "page": "placement",
+  "group": "curves",
+  "writes": [
+   "anchor_position",
+   "ties",
+   "tie_start_visible",
+   "ossia_declaration"
+  ],
+  "reads": [
+   "route_play_order",
+   "note_staff",
+   "grace_staff",
+   "pass_set_times",
+   "ossia_main_voices"
+  ],
+  "written": {
+   "code": "\"appearance\": {\"tie\": [{\"of\": \"n1\", \"to\": \"n9\", \"print_start\": true}]}"
+  }
+ },
+ "arpeggio_unbroken": {
+  "page": "placement",
+  "group": "curves",
+  "writes": [
+   "arpeggio_endpoints"
+  ],
+  "reads": [
+   "note_staff",
+   "grace_staff"
+  ],
+  "drawings": [
+   [
+    "rules/arp-joined"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"span\": [{\"of\": \"a\", \"unbroken\": false}]}"
+  }
+ },
+ "mark_placement": {
+  "page": "placement",
+  "group": "signs",
+  "writes": [
+   "mark_scope",
+   "mark_placement",
+   "mark_kind"
+  ],
+  "reads": [
+   "voice_side",
+   "stem_direction",
+   "shared_stem.direction"
+  ],
+  "drawings": [
+   [
+    "rules/mark-single"
+   ],
+   [
+    "rules/mark-fermata"
+   ],
+   [
+    "rules/mark-voices"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"mark\": [{\"of\": \"n1\", \"mark\": \"staccato\", \"placement\": \"above\"}]}",
+   "drawing": [
+    "rules/mark-written"
+   ]
+  }
+ },
+ "stacking_order": {
+  "page": "placement",
+  "group": "signs",
+  "writes": [
+   "mark_kind",
+   "fingerings",
+   "fingering_placement",
+   "direction_kind",
+   "direction_rows",
+   "stacking_pins"
+  ],
+  "reads": [
+   "mark_placement",
+   "direction_placement",
+   "direction_display_staff"
+  ],
+  "drawings": [
+   [
+    "rules/stack"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"mark\": [{\"of\": \"n1\", \"mark\": \"accent\", \"order\": 1}]}",
+   "drawing": [
+    "rules/stack-written"
+   ]
+  }
+ },
+ "direction_placement": {
+  "page": "placement",
+  "group": "signs",
+  "writes": [
+   "direction_kind",
+   "span_kind",
+   "part_staff_count",
+   "part_lyrics",
+   "direction_placement"
+  ],
+  "reads": [
+   "direction_display_staff",
+   "note_staff",
+   "mark_placement"
+  ],
+  "drawings": [
+   [
+    "rules/side-instrument"
+   ],
+   [
+    "rules/side-voice"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"direction\": [{\"of\": \"d1\", \"placement\": \"above\"}]}",
+   "drawing": [
+    "rules/side-written"
+   ]
+  }
+ },
+ "direction_display_staff": {
+  "page": "placement",
+  "group": "signs",
+  "writes": [
+   "direction_scope",
+   "staff",
+   "display_staff",
+   "anchor_position"
+  ],
+  "reads": [
+   "note_staff"
+  ],
+  "drawings": [
+   [
+    "rules/staff-piano"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"display_staff\": [{\"of\": \"d1\", \"staff\": \"lower\"}]}",
+   "drawing": [
+    "rules/staff-written"
+   ]
+  }
+ },
+ "octave_line_placement": {
+  "page": "placement",
+  "group": "signs",
+  "writes": [
+   "octave_sign",
+   "octave_line_placement"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "guide/octave"
+   ],
+   [
+    "rules/octave-down"
+   ]
+  ]
+ },
+ "harmony_style": {
+  "page": "placement",
+  "group": "signs",
+  "writes": [
+   "global_harmony_style",
+   "part_harmony_style",
+   "object_harmony_style"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "rules/harmony"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"global\": {\"harmony_style\": {\"major_seventh\": \"triangle\"}}}",
+   "drawing": [
+    "rules/harmony-triangle"
+   ]
+  }
+ },
+ "pedal_style": {
+  "page": "placement",
+  "group": "pedals",
+  "writes": [
+   "global_pedal_style",
+   "part_pedal_style",
+   "pedal_style"
+  ],
+  "reads": [],
+  "drawings": [
+   [
+    "rules/ped-sign"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"global\": {\"pedal_style\": \"bracket\"}}",
+   "drawing": [
+    "rules/ped-bracket"
+   ]
+  }
+ },
+ "pedal_print_release": {
+  "page": "placement",
+  "group": "pedals",
+  "writes": [
+   "global_pedal_release_mark",
+   "part_pedal_release_mark",
+   "pedal_print_release",
+   "span_kind"
+  ],
+  "reads": [
+   "pedal_style"
+  ],
+  "drawings": [
+   [
+    "rules/ped-sign"
+   ]
+  ],
+  "written": {
+   "code": "\"appearance\": {\"global\": {\"pedal_print_release\": false}}",
+   "drawing": [
+    "rules/ped-no-release"
+   ]
+  }
+ }
+}

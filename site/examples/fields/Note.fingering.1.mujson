@@ -1,0 +1,23 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "6/8",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "s"}
+          ],
+          "key": [
+            {"key": ["Bb", "Eb", "Ab", "Db", "Gb", "Cb"]}
+          ]
+        },
+        "voices": {"v": [{"note": "Bb4", "type": "2", "dots": 1, "fingering": "5-4"}]}
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s1"}], "voices": [{"id": "v1", "staff": "s1"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s1"}]},
+        "voices": {
+          "v1": [
+            {"note": "G4", "type": "8"},
+            {"note": "A4", "type": "8"},
+            {"note": "B4", "type": "8"},
+            {"note": "G4", "type": "8"}
+          ]
+        }
+      },
+      {"id": "m2", "voices": {"v1": [{"note": "A4", "type": "4"}, {"note": "D5", "type": "4"}]}},
+      {"id": "m3", "voices": {"v1": [{"note": "A4", "type": "4"}, {"note": "G4", "type": "4"}]}}
+    ],
+    "routes": {
+      "repeat": [
+        {
+          "measures": ["m1", "m3"],
+          "endings": [
+            {"measures": ["m2", "m2"], "times": [1]},
+            {"measures": ["m3", "m3"], "times": [2]}
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "2/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "4"}, {"note": "C4", "type": "4"}]}
+      },
+      {
+        "context": {"clef": [{"name": "bass", "staff": "s"}]},
+        "voices": {"v": [{"note": "C4", "type": "4"}, {"note": "C4", "type": "4"}]}
+      }
+    ]
+  }
+}

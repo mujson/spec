@@ -1,0 +1,18 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {"v": [{"note": "rest", "type": "measure"}]}
+      },
+      {"voices": {"v": [{"note": "rest", "type": "measure"}]}}
+    ]
+  },
+  "appearance": {"global": {"multi_rest": "condense"}}
+}

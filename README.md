@@ -86,6 +86,7 @@ Version 1 comes when a second implementation has confirmed the presentation rule
 | [spec](spec/README.md) | The specification, in four parts. Most programs need only the first, [core.md](spec/core.md). |
 | [tests](tests/README.md) | Conformance tests for programs in any language, and `run.py`, which runs them. |
 | [schema](schema/README.md) | A JSON Schema, for completion in editors and as a list of all fields for programs. |
+| [site](site/README.md) | The website, [mujson.org](https://mujson.org), built from the files here. |
 | [formal](formal/README.md) | The rules on repeats and jumps in Lean, with proofs that every accepted score has one play order. |
 
 To write a reader, begin with [core.md](spec/core.md) and test it with the directories `content` and `refuse` of the tests.
@@ -102,7 +103,7 @@ Please open an [issue](https://github.com/mujson/spec/issues): for a question, a
 
 | Part | Licence |
 | --- | --- |
-| the specification, `spec/`, and the other texts | [Creative Commons Attribution 4.0](spec/LICENSE), by "The MuJSON authors" |
+| the specification, `spec/`, the texts of the website, `site/`, and the other texts | [Creative Commons Attribution 4.0](spec/LICENSE), by "The MuJSON authors" |
 | the glyph names, `spec/smufl-names.txt` | the terms at the beginning of the file |
-| the examples, `spec/examples/`; the tests, `tests/`; the schema, `schema/` | public domain ([CC0 1.0](tests/LICENSE)) |
-| programs: `formal/`, and the `*.py` files in `tests/`, `schema/` and `.github/` | [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option |
+| the examples, `spec/examples/` and `site/examples/`; the tests, `tests/`; the schema, `schema/` | public domain ([CC0 1.0](tests/LICENSE)) |
+| programs: `formal/`, and the programs in `site/`, `tests/`, `schema/` and `.github/` | [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option |

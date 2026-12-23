@@ -1,0 +1,56 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "measures": [
+      {"key": {"fifths": 1}, "time": {"count": 3, "unit": 4}},
+      {}
+    ]
+  },
+  "parts": [
+    {
+      "staves": 2,
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}, "staff": 1}, {"clef": {"sign": "F", "staffPosition": 2}, "staff": 2}],
+          "sequences": [
+            {
+              "staff": 1,
+              "content": [
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "D", "octave": 5}}]},
+                {"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "G", "octave": 4}}]},
+                {"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "A", "octave": 4}}]},
+                {"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "B", "octave": 4}}]},
+                {"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "C", "octave": 5}}]}
+              ]
+            },
+            {
+              "staff": 2,
+              "content": [
+                {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "G", "octave": 3}}, {"pitch": {"step": "B", "octave": 3}}, {"pitch": {"step": "D", "octave": 4}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "A", "octave": 3}}]}
+              ]
+            }
+          ]
+        },
+        {
+          "sequences": [
+            {
+              "staff": 1,
+              "content": [
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "D", "octave": 5}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "octave": 4}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "octave": 4}}]}
+              ]
+            },
+            {
+              "staff": 2,
+              "content": [
+                {"duration": {"base": "half", "dots": 1}, "notes": [{"pitch": {"step": "B", "octave": 3}}]}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

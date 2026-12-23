@@ -1,0 +1,30 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {"clef": [{"name": "bass", "staff": "s"}], "key": [{"key": ["F#"]}]},
+        "voices": {
+          "v": [
+            {"note": "G1", "type": "16"},
+            {"note": "G2", "type": "16"},
+            {"note": "G1", "type": "16"},
+            {"note": "G2", "type": "16"},
+            {"note": "G1", "type": "16"},
+            {"note": "G2", "type": "16"},
+            {"note": "G1", "type": "16"},
+            {"note": "G2", "type": "16"},
+            {"id": "b1", "note": "G1", "type": "2"},
+            {"id": "b2", "note": "G2", "type": "2"}
+          ]
+        }
+      }
+    ],
+    "spans": {"tremolo": [{"from": "b1", "to": "b2", "slashes": 1}]}
+  }
+}

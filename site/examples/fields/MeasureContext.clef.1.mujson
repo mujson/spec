@@ -1,0 +1,55 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {"id": "P2-s1"},
+          {"id": "P2-s2"}
+        ],
+        "voices": [
+          {"id": "P2-v1", "staff": "P2-s1"},
+          {"id": "P2-v2", "staff": "P2-s2"},
+          {"id": "P2-v3", "staff": "P2-s2"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "2/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "P2-s1"},
+            {"name": "bass", "staff": "P2-s2"},
+            {"name": "treble", "at": "0", "staff": "P2-s2"}
+          ],
+          "key": [
+            {"scope": "P2-s1", "key": ["F#"]},
+            {"scope": "P2-s2", "key": ["F#"]}
+          ]
+        },
+        "voices": {
+          "P2-v1": [
+            {"note": "rest", "type": "16"},
+            {"note": "C6", "type": "8"},
+            {"note": "E5", "type": "16"},
+            {"note": "rest", "type": "16"},
+            {"note": "B5", "type": "8"},
+            {"note": "E5", "type": "16"}
+          ],
+          "P2-v2": [
+            {"note": "A4", "type": "8"},
+            {"note": "C5", "type": "8"},
+            {"note": "G4", "type": "8"},
+            {"note": "B4", "type": "8"}
+          ],
+          "P2-v3": [
+            {"note": "A4", "type": "4"},
+            {"note": "G4", "type": "4"}
+          ]
+        }
+      }
+    ]
+  }
+}

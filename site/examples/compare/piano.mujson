@@ -1,0 +1,61 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {"id": "rh"},
+          {"id": "lh"}
+        ],
+        "voices": [
+          {"id": "v1", "staff": "rh"},
+          {"id": "v2", "staff": "lh"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "3/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "rh"},
+            {"name": "bass", "staff": "lh"}
+          ],
+          "key": [
+            {"key": ["F#"]}
+          ]
+        },
+        "voices": {
+          "v1": [
+            {"note": "D5", "type": "4"},
+            {"note": "G4", "type": "8"},
+            {"note": "A4", "type": "8"},
+            {"note": "B4", "type": "8"},
+            {"note": "C5", "type": "8"}
+          ],
+          "v2": [
+            {"type": "2", "chord": [
+              {"note": "G3"},
+              {"note": "B3"},
+              {"note": "D4"}
+            ]},
+            {"note": "A3", "type": "4"}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "v1": [
+            {"note": "D5", "type": "4"},
+            {"note": "G4", "type": "4"},
+            {"note": "G4", "type": "4"}
+          ],
+          "v2": [
+            {"note": "B3", "type": "2", "dots": 1}
+          ]
+        }
+      }
+    ]
+  }
+}

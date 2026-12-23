@@ -1,0 +1,26 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"staves": [{"id": "s"}], "voices": [{"id": "v1", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {"v1": [{"note": "G4", "type": "1"}]}
+      },
+      {
+        "voices": {
+          "v1": [
+            {"note": "G4", "type": "2"},
+            {"note": "G4", "type": "4"},
+            {"note": "G4", "type": "8"},
+            {"note": "G4", "type": "8"}
+          ]
+        }
+      }
+    ]
+  }
+}

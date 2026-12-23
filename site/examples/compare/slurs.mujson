@@ -1,0 +1,46 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "part1", "staves": [{"id": "s1"}], "voices": [{"id": "v1", "staff": "s1"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "3/4",
+        "context": {"clef": [{"name": "treble", "staff": "s1"}]},
+        "voices": {
+          "v1": [
+            {"id": "n1", "note": "E4", "type": "4"},
+            {"note": "G4", "type": "4"},
+            {"note": "A4", "type": "4"}
+          ]
+        },
+        "directions": {"dynamic": [{"scope": "part1", "value": "p"}]}
+      },
+      {
+        "id": "m2",
+        "voices": {
+          "v1": [
+            {"id": "n4", "note": "C5", "type": "2"},
+            {"id": "n5", "note": "B4", "type": "4"}
+          ]
+        },
+        "directions": {"dynamic": [{"scope": "part1", "value": "f"}]}
+      },
+      {"voices": {"v1": [{"id": "n6", "note": "B4", "type": "2", "dots": 1}]}}
+    ],
+    "spans": {
+      "hairpin": [
+        {"from": "m1@1", "to": "m2", "kind": "crescendo", "scope": "part1"}
+      ],
+      "slur": [
+        {"from": "n1", "to": "n4"}
+      ],
+      "tie": [
+        {"from": "n5", "to": "n6"}
+      ]
+    }
+  }
+}

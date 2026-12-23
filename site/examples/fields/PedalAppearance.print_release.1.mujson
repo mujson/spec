@@ -1,0 +1,41 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "3/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"type": "4", "chord": [
+              {"note": "Bb3"},
+              {"note": "F4"},
+              {"note": "Bb4"}
+            ]},
+            {"type": "4", "chord": [
+              {"note": "Gb3"},
+              {"note": "C4"},
+              {"note": "Gb4"}
+            ]},
+            {"type": "4", "chord": [
+              {"note": "A3"},
+              {"note": "F4"}
+            ]}
+          ]
+        }
+      }
+    ],
+    "spans": {
+      "pedal": [
+        {"from": "m1", "to": "m1@1", "kind": "damper", "part": "p"},
+        {"from": "m1@1", "to": "m1@2", "kind": "damper", "part": "p"},
+        {"id": "p3", "from": "m1@2", "to": "m1@end", "kind": "damper", "part": "p"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {"id": "r"},
+          {"id": "l"}
+        ],
+        "ossia": [
+          {"id": "easier", "kind": "choice", "text": "Ossia", "staves": [{"id": "or", "host": "r"}, {"id": "ol", "host": "l"}]}
+        ],
+        "voices": [
+          {"id": "rh", "staff": "r"},
+          {"id": "lh", "staff": "l"},
+          {"id": "easy-r", "staff": "or"},
+          {"id": "easy-l", "staff": "ol"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "2/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "r"},
+            {"name": "bass", "staff": "l"}
+          ],
+          "key": [
+            {"key": ["F#", "C#", "G#", "D#", "A#", "E#"]}
+          ]
+        },
+        "voices": {
+          "rh": [
+            {"type": "4", "chord": [
+              {"note": "C#5"},
+              {"note": "A#5"},
+              {"note": "C#6"}
+            ]},
+            {"type": "8", "chord": [
+              {"note": "C#5"},
+              {"note": "A#5"},
+              {"note": "C#6"}
+            ]},
+            {"type": "8", "chord": [
+              {"note": "B4"},
+              {"note": "G#5"},
+              {"note": "B5"}
+            ]}
+          ],
+          "lh": [
+            {"type": "4", "chord": [
+              {"note": "A#2"},
+              {"note": "C#4"}
+            ]},
+            {"type": "8", "chord": [
+              {"note": "A#2"},
+              {"note": "C#4"}
+            ]},
+            {"type": "8", "chord": [
+              {"note": "G#2"},
+              {"note": "B3"}
+            ]}
+          ],
+          "easy-r": [
+            {"type": "4", "chord": [
+              {"note": "C#5"},
+              {"note": "C#6"}
+            ]},
+            {"type": "8", "chord": [
+              {"note": "C#5"},
+              {"note": "C#6"}
+            ]},
+            {"type": "8", "chord": [
+              {"note": "B4"},
+              {"note": "B5"}
+            ]}
+          ],
+          "easy-l": [
+            {"type": "4", "chord": [
+              {"note": "A#3"},
+              {"note": "A#4"}
+            ]},
+            {"type": "8", "chord": [
+              {"note": "A#3"},
+              {"note": "A#4"}
+            ]},
+            {"type": "8", "chord": [
+              {"note": "G#3"},
+              {"note": "G#4"}
+            ]}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "rh": [
+            {"type": "4", "chord": [
+              {"note": "A#4"},
+              {"note": "F##5"},
+              {"note": "A#5"}
+            ]},
+            {"type": "4", "chord": [
+              {"note": "B4"},
+              {"note": "G#5"},
+              {"note": "B5"}
+            ]}
+          ],
+          "lh": [
+            {"type": "4", "chord": [
+              {"note": "F##2"},
+              {"note": "A#3"}
+            ]},
+            {"type": "4", "chord": [
+              {"note": "G#2"},
+              {"note": "B3"}
+            ]}
+          ],
+          "easy-r": [
+            {"type": "4", "chord": [
+              {"note": "A#4"},
+              {"note": "A#5"}
+            ]},
+            {"type": "4", "chord": [
+              {"note": "B4"},
+              {"note": "B5"}
+            ]}
+          ],
+          "easy-l": [
+            {"type": "4", "chord": [
+              {"note": "F##3"},
+              {"note": "F##4"}
+            ]},
+            {"type": "4", "chord": [
+              {"note": "G#3"},
+              {"note": "G#4"}
+            ]}
+          ]
+        }
+      }
+    ]
+  },
+  "appearance": {"ossia": [{"of": "easier", "barline_link": "solid"}]}
+}

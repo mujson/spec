@@ -1,0 +1,54 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "part1", "staves": [{"id": "s1"}], "voices": [{"id": "v1", "staff": "s1"}]}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s1"}]},
+        "voices": {
+          "v1": [
+            {"id": "n1", "note": "C4", "type": "4"},
+            {"id": "n2", "note": "C4", "type": "4"},
+            {"id": "n3", "note": "G4", "type": "4"},
+            {"id": "n4", "note": "G4", "type": "4"}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "v1": [
+            {"id": "n5", "note": "A4", "type": "4"},
+            {"id": "n6", "note": "A4", "type": "4"},
+            {"id": "n7", "note": "G4", "type": "2"}
+          ]
+        }
+      }
+    ]
+  },
+  "lyrics": {
+    "part1": [
+      {
+        "words": [
+          [{"note_id": "n1", "text": "Twin"}, {"note_id": "n2", "text": "kle,"}],
+          [{"note_id": "n3", "text": "twin"}, {"note_id": "n4", "text": "kle,"}],
+          [{"note_id": "n5", "text": "lit"}, {"note_id": "n6", "text": "tle"}],
+          [{"note_id": "n7", "text": "star,"}]
+        ]
+      },
+      {
+        "words": [
+          [{"note_id": "n1", "text": "When"}],
+          [{"note_id": "n2", "text": "the"}],
+          [{"note_id": "n3", "text": "blaz"}, {"note_id": "n4", "text": "ing"}],
+          [{"note_id": "n5", "text": "sun"}],
+          [{"note_id": "n6", "text": "is"}],
+          [{"note_id": "n7", "text": "gone,"}]
+        ]
+      }
+    ]
+  }
+}

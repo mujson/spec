@@ -1,0 +1,54 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "measures": [
+      {"time": {"count": 3, "unit": 4}},
+      {"id": "m2"},
+      {}
+    ]
+  },
+  "parts": [
+    {
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}}],
+          "dynamics": [
+            {"type": "immediate", "position": {"fraction": [0, 1]}, "value": "p"},
+            {"type": "gradual", "wedgeType": "increasing", "position": {"fraction": [1, 4]}, "end": {"measure": "m2", "position": {"fraction": [0, 1]}}}
+          ],
+          "sequences": [
+            {
+              "content": [
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "E", "octave": 4}}], "slurs": [{"target": "n4"}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "octave": 4}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "A", "octave": 4}}]}
+              ]
+            }
+          ]
+        },
+        {
+          "dynamics": [
+            {"type": "immediate", "position": {"fraction": [0, 1]}, "value": "f"}
+          ],
+          "sequences": [
+            {
+              "content": [
+                {"id": "n4", "duration": {"base": "half"}, "notes": [{"pitch": {"step": "C", "octave": 5}}]},
+                {"duration": {"base": "quarter"}, "notes": [{"id": "h5", "pitch": {"step": "B", "octave": 4}, "ties": [{"target": "h6"}]}]}
+              ]
+            }
+          ]
+        },
+        {
+          "sequences": [
+            {
+              "content": [
+                {"duration": {"base": "half", "dots": 1}, "notes": [{"id": "h6", "pitch": {"step": "B", "octave": 4}}]}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

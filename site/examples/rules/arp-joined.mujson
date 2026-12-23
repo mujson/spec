@@ -1,0 +1,45 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {
+        "staves": [
+          {"id": "upper"},
+          {"id": "lower"}
+        ],
+        "voices": [
+          {"id": "right", "staff": "upper"},
+          {"id": "left", "staff": "lower"}
+        ]
+      }
+    ],
+    "measures": [
+      {
+        "time": "2/4",
+        "context": {
+          "clef": [
+            {"name": "treble", "staff": "upper"},
+            {"name": "bass", "staff": "lower"}
+          ]
+        },
+        "voices": {
+          "right": [
+            {"type": "2", "chord": [
+              {"note": "E4"},
+              {"note": "G4"},
+              {"id": "r3", "note": "C5"}
+            ]}
+          ],
+          "left": [
+            {"type": "2", "chord": [
+              {"id": "l1", "note": "C3"},
+              {"note": "G3"}
+            ]}
+          ]
+        }
+      }
+    ],
+    "spans": {"arpeggio": [{"bottom": "l1", "top": "r3"}]}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "p", "staves": [{"id": "s"}], "voices": [{"id": "v", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "id": "m1",
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v": [
+            {"note": "G4", "type": "4"},
+            {"note": "A4", "type": "4"},
+            {"note": "B4", "type": "4"},
+            {"note": "C5", "type": "4"}
+          ]
+        }
+      },
+      {"id": "m2", "voices": {"v": [{"note": "D5", "type": "2"}, {"note": "E5", "type": "2"}]}}
+    ],
+    "spans": {"line": [{"id": "x", "from": "m1", "to": "m2@2", "scope": "p", "text": "*cresc.*"}]}
+  },
+  "appearance": {"span": [{"of": "x", "line_type": "dashed"}]}
+}

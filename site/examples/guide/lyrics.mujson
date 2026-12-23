@@ -1,0 +1,44 @@
+{
+  "format_version": 0,
+  "derivation_rules": "standard/1",
+  "music": {
+    "parts": [
+      {"id": "voice", "staves": [{"id": "s"}], "voices": [{"id": "v1", "staff": "s"}]}
+    ],
+    "measures": [
+      {
+        "time": "4/4",
+        "context": {"clef": [{"name": "treble", "staff": "s"}]},
+        "voices": {
+          "v1": [
+            {"id": "n1", "note": "C4", "type": "4"},
+            {"id": "n2", "note": "C4", "type": "4"},
+            {"id": "n3", "note": "G4", "type": "4"},
+            {"id": "n4", "note": "G4", "type": "4"}
+          ]
+        }
+      },
+      {
+        "voices": {
+          "v1": [
+            {"id": "n5", "note": "A4", "type": "4"},
+            {"id": "n6", "note": "A4", "type": "4"},
+            {"id": "n7", "note": "G4", "type": "2"}
+          ]
+        }
+      }
+    ]
+  },
+  "lyrics": {
+    "voice": [
+      {
+        "words": [
+          [{"note_id": "n1", "text": "Twin"}, {"note_id": "n2", "text": "kle,"}],
+          [{"note_id": "n3", "text": "twin"}, {"note_id": "n4", "text": "kle,"}],
+          [{"note_id": "n5", "text": "lit"}, {"note_id": "n6", "text": "tle"}],
+          [{"note_id": "n7", "text": "star,"}]
+        ]
+      }
+    ]
+  }
+}

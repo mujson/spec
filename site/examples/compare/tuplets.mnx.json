@@ -1,0 +1,54 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "measures": [
+      {"time": {"count": 2, "unit": 4}},
+      {}
+    ]
+  },
+  "parts": [
+    {
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}}],
+          "sequences": [
+            {
+              "content": [
+                {
+                  "type": "tuplet",
+                  "inner": {"duration": {"base": "eighth"}, "multiple": 3},
+                  "outer": {"duration": {"base": "eighth"}, "multiple": 2},
+                  "content": [
+                    {"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "G", "octave": 4}}]},
+                    {"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "A", "octave": 4}}]},
+                    {"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "B", "octave": 4}}]}
+                  ]
+                },
+                {"type": "grace", "slash": true, "content": [{"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "D", "octave": 5}}]}]},
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "C", "octave": 5}}]}
+              ]
+            }
+          ]
+        },
+        {
+          "sequences": [
+            {
+              "content": [
+                {
+                  "type": "tuplet",
+                  "inner": {"duration": {"base": "eighth"}, "multiple": 3},
+                  "outer": {"duration": {"base": "eighth"}, "multiple": 2},
+                  "content": [
+                    {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "D", "octave": 5}}]},
+                    {"duration": {"base": "eighth"}, "notes": [{"pitch": {"step": "B", "octave": 4}}]}
+                  ]
+                },
+                {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "octave": 4}}]}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

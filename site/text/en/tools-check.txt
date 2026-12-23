@@ -1,0 +1,5 @@
+checker, refuses: 513 of 513 pass
+checker, place of the breach: 513 of 513 pass
+checker, accepts: 975 of 975 pass
+checker, canonical or not: 312 of 312 pass
+checker, findings: 18 of 18 pass
