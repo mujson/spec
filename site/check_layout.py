@@ -125,7 +125,7 @@ def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Server, directory=args.dist))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     address = f"http://127.0.0.1:{server.server_port}/"
-    with tempfile.TemporaryDirectory() as profile:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         base = [args.chrome, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}"]
         if args.shots:
             args.shots.mkdir(parents=True, exist_ok=True)
