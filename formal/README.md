@@ -26,8 +26,8 @@ lake build            # definitions, proofs, the axiom check and the program
 
 ## What is proved
 
-For every score that keeps the static rules and every reading, without a bound on the number
-of measures, rounds or steps:
+For every score that keeps the static rules and every reading, once a number of rounds is given for
+each open repeat (also for one read `live`), without a bound on the number of measures, rounds or steps:
 
 | Theorem | Statement |
 | --- | --- |
@@ -38,7 +38,7 @@ of measures, rounds or steps:
 | `no_infinite_traversal`, `run_iff` | Every traversal ends. The definition `traverse` recurs on a rank that every step makes smaller (`step_rank`); there is no fuel and no limit. |
 | `run_iff`, `visits_unique` | The steps, stated as a relation, give exactly one trace and one visit sequence. |
 | `visits_good` | Visits have a positive length, lie inside their measure and record the passes of exactly the repeats that contain it. |
-| `play_order` | The play-order guarantee (choices, Section 5) for routes: an accepted score has exactly one visit sequence for every combination of route choices, with a number of rounds for each open repeat. |
+| `play_order` | The play-order guarantee (choices, Section 5) for routes: an accepted score has exactly one visit sequence for every combination of route choices. |
 | `open_repeat`, `roundTrace_visits` | Every reading enters an open repeat exactly once. The number of rounds changes no step and no visit before or after it. A round depends only on its number and on whether it is the last. |
 | `pairs_covered`, `pairs_need_three_more` | The bound (choices, Section 4): up to *M* + 3 rounds show every pair of consecutive rounds; *M* + 2 do not, for any *M*. |
 | `rounds_covered`, `rounds_need_two_more` | For checks of single rounds the bound is *M* + 2. |

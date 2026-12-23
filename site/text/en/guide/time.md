@@ -76,7 +76,7 @@ All these positions are positions on the page. With repeats, a measure is passed
 ## What to check when reading
 
 - A voice is not longer than its measure. It may be shorter; the rest is then empty.
-- A tuplet is complete: the values written in it add up to the first number of `3:2` times one note value, which may be dotted.
+- A tuplet is complete: the lengths in it, without its own ratio and those of the tuplets around it, add up to the first number of `3:2` times one note value, which may be dotted. Dots, the ratios of inner tuplets and the halving in two-note tremolos count.
 - A tuplet does not cross a barline.
 - A whole-measure rest is the only item of its voice in the measure.
 

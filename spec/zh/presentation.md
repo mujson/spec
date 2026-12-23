@@ -150,7 +150,7 @@
 | `stem` | 固定线型的线 | `of`、`direction` | — | `of` 指明一个谱表部分的承载音（[第 3.2 节](#32-谱表部分和承载音)）；允许倚音。`direction`：`up`、`down` 或 `none`；相对（`stem_direction`）。必须拒绝在休止或没有符干的时值（全音符和更长的）上写 `up` 或 `down`；倚音不得写 `none`。`shared_stem` 里的项不得有 `stem` 行。一个音头上的两根符干写成两个声部。 |
 | `shared_stem` | 固定线型的线 | `items`、`direction` | — | `items` 恰好指明共用一根符干的两项，各用它的代表音。`direction`：`up` 或 `down`；相对（`shared_stem.direction`）。[第 3.6 节](#36-共用符干)。 |
 | `part_group` | — | `parts`、`symbol`、`join_barlines` | `join_barlines`：`false` | 几个 Part 的谱表组成的组。[第 3.5 节](#35-part-组)。 |
-| `beam` | 符号（符杠块） | `of`、`depth` | — | `of` 指明能连符杠的一项的一个谱表部分的承载音（[第 3.2 节](#32-谱表部分和承载音)）。`depth`：相对（`beam_grouping`），0 到 8 的非负整数：把这个部分与前一个合格的项连起来的层数（0 是断开）。它不得超过所连的两个部分中任何一个的容量，在倚音列表里也一样：容量是书写的符尾数，对休止（不是整小节休止）是[第 8.4 节](#84-符杠)的容量。在没有符尾的倚音上，也接受 0。默认的分组依照书写时值、拍组、音域和跨谱表的情况；默认的组从不越过小节，但有效的明确连接可以越过。倚音列表的第一项没有前一项：那里的 `depth: 0` 是固定默认值，必须拒绝大于 0 的值。 |
+| `beam` | 符号（符杠块） | `of`、`depth` | — | `of` 指明能连符杠的一项的一个谱表部分的承载音（[第 3.2 节](#32-谱表部分和承载音)）。`depth`：相对（`beam_grouping`），0 到 8 的非负整数：把这个部分与前一个合格的项连起来的层数（0 是断开）。它不得超过所连的两个部分中任何一个的容量：容量是书写的符尾数，对休止（不是整小节休止）是[第 8.4 节](#84-符杠)的容量。倚音写的 `depth` 大于 0 时，与同一列表里紧邻的前一项相连；在没有符尾的倚音上，也接受 0。默认的分组依照书写时值、拍组、音域和跨谱表的情况；默认的组从不越过小节，但有效的明确连接可以越过。倚音列表的第一项没有前一项：那里的 `depth: 0` 是固定默认值，必须拒绝大于 0 的值。 |
 | `hook` | 符号（符杠块） | `of`、`level`、`side` | — | `of` 指明一个谱表部分的承载音（[第 3.2 节](#32-谱表部分和承载音)）。`level` 必写：2 到 8 的整数，不论是否写 `side`，至多是该项书写的符尾数。`side`：`left` 或 `right`；相对（`beam_hooks`）。写了侧时，这一层必须是连有符杠的部分的一个孤立的层（高于它两侧的连接），并且这个部分在那一侧必须有符杠上的邻项。休止上的短符杠不提高这个休止的容量（[第 8.4 节](#84-符杠)）。 |
 | `accidental` | 符号 | `of`、`courtesy`、`bracketed`、`position`、`with_natural`、`smufl` | `courtesy`：`false`、`position`：`before`、`with_natural`：`false` | `of` 指明有音高的音头。`courtesy` 加印提示的升降号；需要的升降号总是印出。`position`：`before` 或 `above`。`with_natural` 只用于升号或降号。`smufl` 只选用同义字形。 |
 | `notehead` | 符号 | `of`、`smufl`、`shape`、`filled`、`bracketed` | `shape`：`normal` | `of` 指明一个音或和弦的音头，也可是提示音头。书写音高由实际音高和移调得出。`shape`：[第 3.3 节](#33-符头的形状)。`filled`：相对（`notehead_filled`）。 |
@@ -182,7 +182,7 @@
 | `harmony_style` | — | `of`、`major_seventh`、`minor`、`diminished`、`half_diminished`、`augmented`、`note_names` | — | `of` 指明一个和弦记号。[第 4.4 节](#44-和弦记号)。 |
 | `bass_figure` | 文字 | `of`、`figure`、`bracketed`、`language`、`placement` | — | `of` 指明一个数字低音；`figure` 必写，是现有的条目编号，从 1 起。数字默认的侧与它的数字低音相同（`direction_placement`）。 |
 | `repeat` | 固定线型的线 | `of`、`end`、`print_start`、`repeat_wings` | `repeat_wings`：`none` | `of` 指明反复的第一个小节，`end` 指明最后一个小节。`print_start`：布尔值，相对（`repeat_print_start`）。`repeat_wings`：`none`、`straight`、`curved`、`double_straight` 或 `double_curved`。 |
-| `ending` | 文字，固定线型的线 | `of`、`print_bracket`、`print_label`、`alignment`、`language`、`placement`、`line_end` | `print_bracket`：`true`、`print_label`：`true`、`placement`：`above` | `of` 指明结尾的第一个小节。两个是否印出的布尔值不得都是 `false`。`line_end`：相对（`ending_line_end`）。标号本身在 `routes.repeat.endings` 里。 |
+| `ending` | 文字，固定线型的线 | `of`、`print_bracket`、`print_label`、`alignment`、`language`、`placement`、`line_end` | `print_bracket`：`true`、`print_label`：`true`、`placement`：`above` | `of` 指明结尾的第一个小节。有几个反复的结尾在那里开始时，这一行用于其中每一个。两个是否印出的布尔值不得都是 `false`。`line_end`：相对（`ending_line_end`）。标号本身在 `routes.repeat.endings` 里。 |
 | `route_sign` | 文字（包括音乐字体的记号） | `of`、`alignment`、`smufl`、`language`、`placement` | `placement`：`above` | `of` 指明一个印出文字或记号的跳转目标或跳转。印在哪行谱表由 `direction_display_staff` 给出。 |
 | `ossia` | 固定线型的线，文字 | `of`、`side`、`print_clef`、`print_key`、`barline_link` | `side`：`above`、`print_clef`：`true`、`print_key`：`true`、`barline_link`：`none`、`size`：`cue` | `of` 指明一个小谱。[第 6.5 节](#65-小谱)。 |
 | `global` | — | [第 4.1 节](#41-对整份谱的选择)的字段 | — | 对整份谱的选择，是一个对象。 |
@@ -381,7 +381,7 @@
 - 小谱的谱表，在自己的第一个谱号之前沿用主谱表的谱号；它可以在自己的范围之内写自己的谱号（规则 `ossia_staff_context`）。谱线在小谱的范围里是连续的，它的拍子与主谱的谱表对齐。
 - 符杠可以在同一小谱的谱表之间跨越，不得越过小谱的边界。
 
-**印在同一行谱表上。** `side: "same_staff"` 只用于 `choice`；它的各个声部印在自己的主谱表上。小谱的声部放在主谱表声部的上方还是下方，按它范围里最高的书写音定（规则 `overlap_voice_rank`）。在主谱的声部上方时，它是上面的声部，符干朝上，`text` 在谱表上方；在下方时，是下面的声部，符干朝下，`text` 在谱表下方。`appearance.shared_stem` 可以把同一位置的一个小谱项和一个主谱项连在一根符干上。`same_staff` 小谱不得有自己的谱号，`print_clef`、`print_key` 和 `barline_link` 只允许它们的固定默认值。
+**印在同一行谱表上。** `side: "same_staff"` 只用于 `choice`；它的各个声部印在自己的主谱表上。小谱的声部在主谱表各声部中的位置，按它范围里最高的书写音定，倚音不计（规则 `voice_rank`）；它的符干按 `stem_direction`。`text` 附在小谱中印在主谱表上的最上面一行谱表上：在小谱开始的那个小节里，如果印在那行主谱表上的小谱声部中有一个的 `voice_rank` 是那里的第一位，它在那行主谱表上方，否则在下方。`appearance.shared_stem` 可以把同一位置的一个小谱项和一个主谱项连在一根符干上。`same_staff` 小谱不得有自己的谱号，`print_clef`、`print_key` 和 `barline_link` 只允许它们的固定默认值。
 
 小谱选择中，某种读法里不演奏的那一边，仍照样印出。
 
@@ -477,8 +477,8 @@
 | `ending_line_end` | 结尾括线末尾的端钩（`appearance.ending.line_end`） | 它末尾处的小节线和反复返回 | 在反复返回处，或在样式是 `light_light`、`light_heavy`、`heavy_light` 或 `heavy_heavy` 的小节线处，用 `down`。否则用 `none`。 |
 | `shared_notehead` | 同一谱表上同时的占时值的音头是否共用一个印出的符头（只推导） | 它们的声部、生效的谱表、书写的起始位置和音高、书写的音值和附点数，以及符头的形状、是否实心和印出的大小 | 不同声部的占时值的有音高的音头，在下列各项都相等时共用一个符头：小节和书写的起始位置；音头书写的谱表（写在哪行谱表，而不是小谱印在哪行谱表）；书写音高（八度线之前）；时值的类别（全音符、二全音符、long 和 maxima 各成一类，所有更短的时值合成一类）；符头的形状和是否实心（该行的值，否则是 `normal` 和规则 `notehead_filled`）；印出的大小（符头行的 `size`，否则 `event` 行的，否则不发声的提示音头是 `cue`，其他是 `full`）；以及生效的字形（符头行的 `smufl`，否则[第 2.4 节](#24-字形的变体)的默认字形，或没有）。按遍次选中的声部里也同样成立。保留每个音头的符干、符杠、符尾和锚点。附点数不为零的，每种不同的附点数在共用的符头处印一组附点。 |
 | `cross_staff_membership` | 一个谱表部分属于哪个跨谱表的组（只推导） | 声部的各谱表部分写出的符杠层数、它们的起始位置和谱表 | 见下。 |
-| `voice_rank` | 一个声部在一个小节里、一行谱表上的位次（只推导） | 本小节在这行谱表上有音或休止的各声部的声明次序 | 把这行谱表上有内容的声部按声明次序排位。休止也算书写的内容。印在主谱表上的小谱的声部，按小谱的范围上的 `overlap_voice_rank` 排：它在范围里有音，并且位次高于每个在范围里有音的、有内容的主谱表声部时，排在有内容的主谱表声部全部之前；否则排在其中第一个位次低于它的声部之前；没有这样的声部时，排在它们全部之后。落在同一处空隙里的几个小谱声部，保持声明次序。 |
-| `overlap_voice_rank` | 为一行谱表上的记号、附点或曲线所定的声部的位次（只推导） | 这段时间里同一谱表上不是休止的音头（提示音也在内）、它们的音高和声部的声明次序 | 把这段时间里在所印谱表上有这种音头的声部，先按最高的书写音高、再按声部的声明次序排位。这段时间是：记号或附点所在项的时值；印在主谱表上的小谱的范围；或者对曲线，从它的第一个起始位置到它的结束位置，并且至少包含它的第一个音的全部时值。 |
+| `voice_rank` | 一个声部在一个小节里、一行谱表上的位次（只推导） | 本小节在这行谱表上有音或休止的各声部的声明次序 | 把这行谱表上有内容的声部按声明次序排位。休止也算书写的内容。印在主谱表上的小谱的声部，按小谱的范围上的 `overlap_voice_rank` 排，倚音不计：它在范围里有音，并且位次高于每个在范围里有音的、有内容的主谱表声部时，排在有内容的主谱表声部全部之前；否则排在其中第一个位次低于它的声部之前；没有这样的声部时，排在它们全部之后。落在同一处空隙里的几个小谱声部，保持声明次序。 |
+| `overlap_voice_rank` | 为一行谱表上的记号、附点或曲线所定的声部的位次（只推导） | 这段时间里同一谱表上不是休止的音头（提示音也在内）、它们的音高和声部的声明次序 | 把这段时间里在所印谱表上有这种音头的声部，先按最高的书写音高、再按声部的声明次序排位。这段时间是：记号或附点所在项的时值；印在主谱表上的小谱的范围；或者对曲线，从它的第一个起始位置到它的结束位置，并且至少包含它的第一个音的全部时值。对小谱的范围，只计主项的音头。 |
 | `direction_display_staff` | 指示、跳转记号或有两端的记录印在哪行谱表（`appearance.display_staff.staff`） | 指示或有两端的记录写出的作用范围或第一个锚点、声部所在的谱表，或 Part 的谱表次序 | 速度、排练号和跳转记号用整份谱的第一行普通谱表。踏板用它的 Part 里最后声明的普通谱表。其他有两端的记录和指示，有锚点所在的谱表时用它。否则用声部所在的谱表、作用范围所指的谱表本身，或作用范围所指的 Part 或整份谱的第一行普通谱表。 |
 | `octave_line_placement` | 八度线的侧（`appearance.span.placement`） | 这条线把音高移动的方向 | 把音高移高的线放在上面，移低的放在下面。 |
 | `arpeggio_unbroken` | 琶音是否画成连续的一条（`appearance.span.unbroken`） | 它写出的最低和最高音头所在的谱表 | 这两个音头在不同的谱表上时是 `true`，否则是 `false`。 |

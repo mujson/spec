@@ -25,7 +25,7 @@ lake build            # definitions, proofs, the axiom check and the program
 
 ## 证明了什么
 
-对每份遵守静态规则的乐谱和每种读法，小节、遍数或步数都不设上限：
+对每份遵守静态规则的乐谱和每种读法，在每个次数不定的反复（以 `live` 读的也一样）的遍数给定之后，小节、遍数或步数都不设上限：
 
 | 定理 | 陈述 |
 | --- | --- |
@@ -36,7 +36,7 @@ lake build            # definitions, proofs, the axiom check and the program
 | `no_infinite_traversal`、`run_iff` | 每次遍历都会结束。定义 `traverse` 按每一步都使之变小的秩递归（`step_rank`）；没有燃料，也没有上限。 |
 | `run_iff`、`visits_unique` | 写成关系的各步骤，恰好给出一条轨迹和一串经过。 |
 | `visits_good` | 各次经过长度大于零，在自己的小节之内，并恰好记录包含该小节的各个反复的遍次。 |
-| `play_order` | 反复和跳转的演奏次序的保证（可选读法第 5 节）：被接受的乐谱，对路线选择的每个组合，在每个次数不定的反复的遍数给定时，都恰好有一串经过。 |
+| `play_order` | 反复和跳转的演奏次序的保证（可选读法第 5 节）：被接受的乐谱，对路线选择的每个组合都恰好有一串经过。 |
 | `open_repeat`、`roundTrace_visits` | 每种读法恰好进入次数不定的反复一次。遍数不改变它之前或之后的任何一步和任何一次经过。一遍只取决于它的编号和它是不是最后一遍。 |
 | `pairs_covered`、`pairs_need_three_more` | 界限（可选读法第 4 节）：至多 *M* + 3 遍就显示每一对相邻的两遍；对任何 *M*，*M* + 2 遍都不够。 |
 | `rounds_covered`、`rounds_need_two_more` | 对单独一遍的检查，界限是 *M* + 2。 |

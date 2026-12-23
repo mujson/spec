@@ -79,6 +79,25 @@ $ mujson-check format crates/mujson-core/examples/data/noncanonical.mujson
 }
 ```
 
+## 略去规则会给出的值
+
+MusicXML 文件往往写出每根符干和每条符杠，导入器保留来源写出的内容。这些值大多与[规则](site:rules)给出的相同。加上 `--drop-derived`，两个命令都会略去它们：
+
+```console
+$ mujson-import crates/mujson-import/examples/data/scale.musicxml --drop-derived -o short.mujson
+info DEFAULTED_VOICE 7:3 Missing voice labels use voice 1.
+info DEFAULTED_STAFF 7:3 Missing staff labels or staff count use staff 1.
+2 derived values left out
+$ mujson-check format scale.mujson --drop-derived -o shorter.mujson
+2 derived values left out
+```
+
+乐谱的意思和样子都与原来相同，与规则不同的值仍然保留。写出的遍次 `times` 和它旁边的 `of` 也都保留，因为它们决定演奏什么。文件变短，常常短三分之一，也更容易阅读和修改。
+
+代价是：略去的值以后重新由规则决定。改动一个音时，它的符干可能转向，符杠可能断开；写出的值则不会变。如果希望这些值始终与来源印出的一样，不管以后怎样改动，就保留它们。文件写着 `"derivation_rules": "unspecified"` 时，这个选项不起作用，因为那里没有确定的规则。
+
+## 帮助
+
 两个命令都有 `--help`。它们的 README 列出所有选项和退出状态：[mujson-check](https://github.com/mujson/mujson-rs/tree/main/crates/mujson-check)、[mujson-import](https://github.com/mujson/mujson-rs/tree/main/crates/mujson-import)。
 
 ## 在编辑器里

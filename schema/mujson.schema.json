@@ -3112,7 +3112,10 @@
       "required": ["of"],
       "additionalProperties": false,
       "properties": {
-        "of": {"description": "The first measure of the ending.", "$ref": "#/$defs/Name"},
+        "of": {
+          "description": "The first measure of the ending. The row is for every ending that begins there.",
+          "$ref": "#/$defs/Name"
+        },
         "print_bracket": {
           "description": "Whether the bracket is printed.",
           "type": "boolean",

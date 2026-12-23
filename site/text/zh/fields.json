@@ -377,7 +377,7 @@
 "The head or rest.": "改的是哪个音或休止。",
 "The side to which the dots move; omitted, by rule `dot_placement`.": "附点移到哪一侧；不写由规则 `dot_placement` 得出。",
 "The printed bracket and label of an ending.": "一个结尾的括线和标号。",
-"The first measure of the ending.": "这个结尾的第一个小节。",
+"The first measure of the ending. The row is for every ending that begins there.": "这个结尾的第一个小节。这一行用于在那里开始的每个结尾。",
 "Whether the bracket is printed.": "是否印括线。",
 "Whether the label is printed.": "是否印标号。",
 "The side of the staff.": "在谱表的哪一侧。",

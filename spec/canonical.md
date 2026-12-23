@@ -37,7 +37,7 @@ A conforming writer:
 2. MUST write the same bytes for files that differ only in what this document settles. Reading a canonical file and writing it again MUST reproduce the file byte for byte, and read, write, read, write MUST yield identical bytes for any accepted input.
 3. MUST keep every value the author wrote, except where item 4, [Section 2](#2-the-form-of-single-values) or the rule on appearance rows below leaves it out or rewrites it: names that nothing refers to ([core, Section 3.3](core.md#33-names-and-references)), relative defaults equal to their derived value, a time signature, clef, key signature (also an empty one at the start of the score) or label equal to the one in force, an explicit `scope` or `of`, key rows at the level where they are written (it neither merges nor splits them), both forms of an omission, and explicit glyphs.
 4. MUST leave out an explicit fixed default, a necessary value equal to its determined value, and an empty optional collection.
-5. MUST NOT write values derived by a rule into fields the author did not set, unless the author asks for the value to be fixed.
+5. MUST NOT write values derived by a rule into fields the author did not set, unless the author asks for the value to be fixed. In the same way a program MAY, when the author asks for it, leave out relative defaults equal to their derived value, if the value of every field, the result of every rule and what every reading plays stay the same.
 6. MUST write the declared `derivation_rules` of a file it read back unchanged; a new file is written with `"standard/1"`.
 
 An appearance row that keeps only its address after fixed defaults are left out is dropped ([presentation, Section 1.2](presentation.md#12-rows-and-addresses)).

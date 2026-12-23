@@ -160,7 +160,7 @@ Content that no checked reading reaches is kept and printed. It is a finding *un
 
 A pass or arrival number that is written in the file is reached by a checked reading if any reading reaches it. Passes of an open repeat beyond every written number are not listed.
 
-To find this content, the combinations of route choices suffice. A content choice changes no visit, and for each object one fixed content choice is enough: `ossia` of its own ossia choice for a syllable on an ossia note, the defaults for every other object above. If a route reaches the object, or sings the syllable, on a pass with any choice, it does so with this one. So one walk of each route, on which every object is taken with that choice, gives the same result as all checked readings.
+To find this content, the combinations of route choices suffice. A content choice changes no visit, and for each object one fixed content choice is enough: `ossia` for a syllable on a note of an ossia of kind `choice`, the defaults for every other object above. If a route reaches the object, or sings the syllable, on a pass with any choice, it does so with this one. So one walk of each route, on which every object is taken with that choice, gives the same result as all checked readings.
 
 ---
 
@@ -188,7 +188,7 @@ The round counts of an open repeat from 1 to *M* + 3 stand for every count, and 
 
 ## 5. The play-order guarantee
 
-For every accepted file, the route records define exactly one sequence of visits for each reading, that is for every combination of choices, and every such reading satisfies the checks of this specification. An open repeat read `live` has no fixed number of rounds and so no fixed sequence; whatever number the player ends with is covered in the same way.
+The number of rounds of an open repeat read `live` is fixed only when the player ends it. Once these numbers are given, whatever they are, the route records of every accepted file define exactly one sequence of visits for each reading, that is for every combination of choices, and every such reading satisfies the checks of this specification.
 
-- **One finite sequence for each reading** follows from the rules of [core, Section 11](core.md#11-routes) and [Section 2](#2-where-choice-points-may-stand) alone, for any number of measures, jumps and rounds. Each step of the traversal is a function of its state, the route records and the choices. The written order of jumps matters only between jumps that are not optional, because the clash rule refuses every arrival at which the place of an optional cut in that order could make a difference. A machine-checked proof accompanies this specification.
+- **One finite sequence for each reading**, with these numbers given, follows from the rules of [core, Section 11](core.md#11-routes) and [Section 2](#2-where-choice-points-may-stand) alone, for any number of measures, jumps and rounds. Each step of the traversal is a function of its state, the route records and the choices. The written order of jumps matters only between jumps that are not optional, because the clash rule refuses every arrival at which the place of an optional cut in that order could make a difference. A machine-checked proof accompanies this specification.
 - **Every reading satisfies the checks** because the reader makes them on every checked reading, and, for the round counts of an open repeat that it does not try, because of the requirement of [Section 4](#4-why-the-checked-readings-are-enough).

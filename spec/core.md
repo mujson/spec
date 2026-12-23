@@ -417,7 +417,7 @@ Single values have these limits. They are rules of the format; a value beyond th
 | string in `metadata` | 4 MiB of UTF-8 |
 | time signature | 16 numerators; 1,024 units of its finest denominator |
 | tuplet | ratio numbers from 1 to 64; 64 items per level; 4 levels |
-| dots of a written value | 8; 2 for a metronome beat |
+| number of dots | 8; 2 for a metronome beat |
 | figured bass | 1 to 64 figures |
 
 ---
@@ -782,7 +782,7 @@ A tuplet is <!-- shape: Tuplet -->`{tuplet, items}`: the ratio `"actual:normal"`
 
 - The size limits are in [Section 3.12](#312-size-limits). Tuplets may be nested. A tuplet lies within one measure.
 - The ratio is kept as written: `6:4` is not `3:2`.
-- The items MUST fill the tuplet: their durations before the scaling of this tuplet, dots included, add up to `actual` × one written value with 0 to 8 dots. In this sum a nested tuplet counts with the duration it occupies (its own sum × its `normal/actual`), and a space with its written length.
+- The items MUST fill the tuplet: their durations, without the ratios of this tuplet and of the tuplets around it, add up to `actual` × one written value with 0 to 8 dots. So dots and the halving in a measured tremolo count, a nested tuplet counts with its own sum × its `normal/actual`, and a space with its written length.
 - A tuplet of spaces only MUST be refused, at any depth.
 
 **Cross-staff tuplets.** A tuplet whose notes and rests, at any depth, stand on more than one staff MUST use exactly two adjacent ordinary staves of its part. It may hold notes, chords, rests and spaces, but no unpitched note, and each chord MUST be on one staff.
@@ -1193,7 +1193,7 @@ A complete visit is the next visit of the reading, and `visit` becomes none.
 
 A jump, a repeat return and an ending skip are the **route transitions**. A **stretch** of a reading is a run of consecutive visits with no route transition between them.
 
-**One play order.** At every cut exactly one step applies, and every traversal ends: each jump fires only on the finitely many arrivals in its `times`, and between two jumps each repeat returns a finite number of times. So every accepted file has exactly one play order for each reading, once the player has decided the rounds of a repeat read `live` ([choices, Section 5](choices.md#5-the-play-order-guarantee)); a machine-checked proof accompanies this specification.
+**One play order.** Once the number of rounds of every repeat read `live` is given ([choices, Section 5](choices.md#5-the-play-order-guarantee)), at every cut exactly one step applies, and every traversal ends: each jump fires only on the finitely many arrivals in its `times`, and between two jumps each repeat returns a finite number of times. So every accepted file has exactly one play order for each reading; a machine-checked proof accompanies this specification.
 
 ### 11.5 Visits and what they play
 
@@ -1307,7 +1307,7 @@ A syllable is **sung** on a visit when the pass of the visit, in the repeat coun
 
 **One singer sings one syllable at a time.** All syllables of one line belong to one singer, in whatever voice they are written. Two lines of one language group belong to one singer where they are sung in the same voice, and to two singers in different voices. So a later syllable **ends** an earlier one of the same language group when both are of the same line, or when their notes are in the same voice.
 
-**How long it lasts.** A sung syllable lasts from its attack until the end of its item, of the notes tied to its head and of its extender, or until the attack of the next sung syllable that ends it, whichever is earlier.
+**How long it lasts.** A sung syllable lasts from its attack until the end of its item, of the notes tied to its head (their instances, [Section 10.2](#102-ties)) and of its extender, or until the attack of the next sung syllable that ends it, whichever is earlier.
 
 **Extenders.** An extender runs through the items that follow in the syllable's voice. Its written end (rule `lyric_extender_end`) is found on the page: start at the item of the syllable, and go on while each item begins exactly where the one before ends. Stop before
 

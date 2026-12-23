@@ -75,11 +75,11 @@
           ],
           "P2-v2": [
             {"type": "8", "chord": [
-              {"id": "P2-n3", "note": "Ab1"},
+              {"note": "Ab1"},
               {"note": "Ab2"}
             ]},
             {"id": "P2-n5", "note": "C3", "type": "8"},
-            {"id": "P2-n6", "note": "Db3", "type": "8"}
+            {"note": "Db3", "type": "8"}
           ]
         },
         "directions": {"text": [{"id": "P1-direction1", "staff": "P1-s1", "text": "Larghetto"}]}
@@ -96,11 +96,11 @@
           ],
           "P2-v1": [
             {"type": "4", "chord": [
-              {"id": "P2-n7", "note": "Eb4"},
+              {"note": "Eb4"},
               {"note": "C5"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n9", "note": "Db4"},
+              {"note": "Db4"},
               {"note": "Bb4"}
             ]}
           ],
@@ -121,20 +121,20 @@
           ],
           "P2-v1": [
             {"type": "4", "chord": [
-              {"id": "P2-n14", "note": "C4"},
+              {"note": "C4"},
               {"note": "Ab4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n16", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "Eb4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n18", "note": "Db4"},
+              {"note": "Db4"},
               {"note": "Fb4"}
             ]},
-            {"id": "P2-n20", "note": "Bb3", "type": "8"},
+            {"note": "Bb3", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n21", "note": "C4"},
+              {"note": "C4"},
               {"note": "Eb4"}
             ]}
           ],
@@ -142,11 +142,11 @@
             {"id": "P2-n23", "note": "Ab3", "type": "8"},
             {"id": "P2-n24", "note": "Bb3", "type": "8"},
             {"id": "P2-n25", "note": "C4", "type": "8"},
-            {"id": "P2-n26", "note": "G3", "type": "4"},
-            {"id": "P2-n27", "note": "Ab3", "type": "8"}
+            {"note": "G3", "type": "4"},
+            {"note": "Ab3", "type": "8"}
           ],
           "P2-v3": [
-            {"id": "P2-n28", "note": "Ab2", "type": "2", "dots": 1}
+            {"note": "Ab2", "type": "2", "dots": 1}
           ]
         }
       },
@@ -160,33 +160,33 @@
           ],
           "P2-v1": [
             {"type": "8", "chord": [
-              {"id": "P2-n29", "note": "Db4"},
+              {"note": "Db4"},
               {"note": "E4"}
             ]},
-            {"id": "P2-n31", "note": "Bb3", "type": "8"},
+            {"note": "Bb3", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n32", "note": "C4"},
+              {"note": "C4"},
               {"note": "F4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n34", "note": "Db4"},
+              {"note": "Db4"},
               {"note": "G4"}
             ]},
-            {"id": "P2-n36", "note": "Bb3", "type": "8"},
+            {"note": "Bb3", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n37", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "C4"},
               {"note": "Ab4"}
             ]}
           ],
           "P2-v2": [
-            {"id": "P2-n40", "note": "G3", "type": "4"},
-            {"id": "P2-n41", "note": "Ab3", "type": "8"},
-            {"id": "P2-n42", "note": "E3", "type": "4"},
-            {"id": "P2-n43", "note": "F3", "type": "8"}
+            {"note": "G3", "type": "4"},
+            {"note": "Ab3", "type": "8"},
+            {"note": "E3", "type": "4"},
+            {"note": "F3", "type": "8"}
           ],
           "P2-v3": [
-            {"id": "P2-n44", "note": "Ab2", "type": "2", "dots": 1}
+            {"note": "Ab2", "type": "2", "dots": 1}
           ]
         }
       },
@@ -194,35 +194,35 @@
         "voices": {
           "P1-v1": [
             {"id": "P1-n13", "note": "Eb5", "type": "8"},
-            {"id": "P1-n14", "note": "Db5", "type": "8"},
+            {"note": "Db5", "type": "8"},
             {"id": "P1-n15", "note": "C5", "type": "8"},
             {"id": "P1-n16", "note": "Db5", "type": "8"},
-            {"id": "P1-n17", "note": "Bb4", "type": "8"},
+            {"note": "Bb4", "type": "8"},
             {"id": "P1-n18", "note": "Ab4", "type": "8"}
           ],
           "P2-v1": [
             {"type": "8", "chord": [
-              {"id": "P2-n45", "note": "C4"},
+              {"note": "C4"},
               {"note": "Gb4"},
               {"note": "A4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n48", "note": "Db4"},
+              {"note": "Db4"},
               {"note": "F4"},
               {"note": "Bb4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n51", "note": "A3"},
+              {"note": "A3"},
               {"note": "Eb4"},
               {"note": "Gb4"}
             ]},
             {"type": "4", "chord": [
-              {"id": "P2-n54", "note": "Bb3"},
+              {"note": "Bb3"},
               {"note": "Db4"},
               {"note": "F4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n57", "note": "Bb3"},
+              {"note": "Bb3"},
               {"note": "Db4"},
               {"note": "Fb4"},
               {"note": "A4"}
@@ -230,7 +230,7 @@
           ],
           "P2-v2": [
             {"type": "2", "dots": 1, "chord": [
-              {"id": "P2-n61", "note": "Bb1"},
+              {"note": "Bb1"},
               {"note": "Bb2"}
             ]}
           ]
@@ -246,24 +246,24 @@
           ],
           "P2-v1": [
             {"type": "8", "chord": [
-              {"id": "P2-n63", "note": "Eb4"},
+              {"note": "Eb4"},
               {"note": "G4"}
             ]},
-            {"id": "P2-n65", "note": "Bb3", "type": "8"},
-            {"id": "P2-n66", "note": "Eb4", "type": "8"},
+            {"note": "Bb3", "type": "8"},
+            {"note": "Eb4", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n67", "note": "Bb3"},
+              {"note": "Bb3"},
               {"note": "Gb4"}
             ]},
-            {"id": "P2-n69", "note": "Eb4", "type": "8"},
+            {"note": "Eb4", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n70", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "F4"}
             ]}
           ],
           "P2-v2": [
-            {"id": "P2-n72", "note": "Eb2", "type": "4", "dots": 1},
-            {"id": "P2-n73", "note": "Eb3", "type": "4", "dots": 1}
+            {"note": "Eb2", "type": "4", "dots": 1},
+            {"note": "Eb3", "type": "4", "dots": 1}
           ]
         }
       },
@@ -277,25 +277,25 @@
           ],
           "P2-v1": [
             {"type": "8", "chord": [
-              {"id": "P2-n74", "note": "Cb4"},
+              {"note": "Cb4"},
               {"note": "Ab4"}
             ]},
-            {"id": "P2-n76", "note": "Eb4", "type": "8"},
+            {"note": "Eb4", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n77", "note": "Bb3"},
+              {"note": "Bb3"},
               {"note": "Gb4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n79", "note": "Db4"},
+              {"note": "Db4"},
               {"note": "A4"}
             ]},
-            {"id": "P2-n81", "note": "G4", "type": "8"},
-            {"id": "P2-n82", "note": "Bb4", "type": "8"}
+            {"note": "G4", "type": "8"},
+            {"note": "Bb4", "type": "8"}
           ],
           "P2-v2": [
-            {"id": "P2-n83", "note": "Eb2", "type": "4", "dots": 1},
-            {"id": "P2-n84", "note": "Eb3", "type": "4"},
-            {"id": "P2-n85", "note": "G3", "type": "8"}
+            {"note": "Eb2", "type": "4", "dots": 1},
+            {"note": "Eb3", "type": "4"},
+            {"note": "G3", "type": "8"}
           ]
         }
       },
@@ -309,31 +309,31 @@
           ],
           "P2-v1": [
             {"type": "8", "chord": [
-              {"id": "P2-n86", "note": "Fb4"},
+              {"note": "Fb4"},
               {"note": "Db5"}
             ]},
-            {"id": "P2-n88", "note": "G4", "type": "8"},
+            {"note": "G4", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n89", "note": "Eb4"},
+              {"note": "Eb4"},
               {"note": "Ab4"},
               {"note": "Cb5"}
             ]},
-            {"id": "P2-n92", "note": "Fb5", "type": "8"},
+            {"note": "Fb5", "type": "8"},
             {"id": "P2-n93", "note": "Fb4", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n94", "note": "Ab4"},
+              {"note": "Ab4"},
               {"note": "Cb5"},
               {"note": "Fb5"}
             ]}
           ],
           "P2-v2": [
-            {"id": "P2-n97", "note": "Bb3", "type": "4"},
-            {"id": "P2-n98", "note": "Ab3", "type": "8"},
+            {"note": "Bb3", "type": "4"},
+            {"note": "Ab3", "type": "8"},
             {"id": "P2-n99", "note": "Cb4", "type": "4", "dots": 1}
           ],
           "P2-v3": [
-            {"id": "P2-n100", "note": "Ab2", "type": "4", "dots": 1},
-            {"id": "P2-n101", "note": "Ab3", "type": "4", "dots": 1}
+            {"note": "Ab2", "type": "4", "dots": 1},
+            {"note": "Ab3", "type": "4", "dots": 1}
           ]
         }
       },
@@ -341,43 +341,43 @@
         "voices": {
           "P1-v1": [
             {"id": "P1-n31", "note": "Fb5", "type": "8"},
-            {"id": "P1-n32", "note": "Eb5", "type": "8"},
+            {"note": "Eb5", "type": "8"},
             {"id": "P1-n33", "note": "Db5", "type": "8"},
             {"id": "P1-n34", "note": "C5", "type": "8"},
-            {"id": "P1-n35", "note": "Db5", "type": "8"},
+            {"note": "Db5", "type": "8"},
             {"id": "P1-n36", "note": "Bbb4", "type": "8"}
           ],
           "P2-v1": [
-            {"id": "P2-n102", "note": "Fb5", "type": "8"},
+            {"note": "Fb5", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n103", "note": "Fb4"},
+              {"note": "Fb4"},
               {"note": "Bbb4"},
               {"note": "Eb5"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n106", "note": "Fb4"},
+              {"note": "Fb4"},
               {"note": "Bbb4"},
               {"note": "Db5"}
             ]},
             {"id": "P2-n109", "note": "C5", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n110", "note": "Eb4"},
+              {"note": "Eb4"},
               {"note": "Bbb4"},
               {"note": "Db5"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n113", "note": "Eb4"},
+              {"note": "Eb4"},
               {"note": "Gb4"},
               {"note": "Bbb4"}
             ]}
           ],
           "P2-v2": [
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n116", "note": "Gb3"},
+              {"note": "Gb3"},
               {"note": "Cb4"}
             ]},
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n118", "note": "Cb2"},
+              {"note": "Cb2"},
               {"note": "Cb3"}
             ]}
           ]
@@ -394,15 +394,15 @@
           "P2-v1": [
             {"note": "rest", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n121", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "Eb4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n123", "note": "Eb4"},
+              {"note": "Eb4"},
               {"note": "Gb4"}
             ]},
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n125", "note": "Gb4"},
+              {"note": "Gb4"},
               {"note": "Ab4"}
             ]}
           ],
@@ -425,21 +425,21 @@
           "P2-v1": [
             {"note": "rest", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n130", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "Db4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n132", "note": "Db4"},
+              {"note": "Db4"},
               {"note": "Fb4"}
             ]},
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n134", "note": "Fb4"},
+              {"note": "Fb4"},
               {"note": "Ab4"}
             ]}
           ],
           "P2-v2": [
             {"type": "2", "dots": 1, "chord": [
-              {"id": "P2-n136", "note": "Db2"},
+              {"note": "Db2"},
               {"note": "Db3"}
             ]}
           ]
@@ -457,21 +457,21 @@
           "P2-v1": [
             {"note": "rest", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n139", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "Cb4"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n141", "note": "Cb4"},
+              {"note": "Cb4"},
               {"note": "Eb4"}
             ]},
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n143", "note": "Eb4"},
+              {"note": "Eb4"},
               {"note": "Ab4"}
             ]}
           ],
           "P2-v2": [
             {"type": "2", "dots": 1, "chord": [
-              {"id": "P2-n145", "note": "Eb2"},
+              {"note": "Eb2"},
               {"note": "Eb3"}
             ]}
           ]
@@ -488,21 +488,21 @@
           "P2-v1": [
             {"note": "rest", "type": "8"},
             {"type": "8", "chord": [
-              {"id": "P2-n148", "note": "G3"},
+              {"note": "G3"},
               {"note": "Bb3"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n150", "note": "Bb3"},
+              {"note": "Bb3"},
               {"note": "Db4"}
             ]},
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n152", "note": "Db4"},
+              {"note": "Db4"},
               {"note": "G4"}
             ]}
           ],
           "P2-v2": [
             {"type": "2", "dots": 1, "chord": [
-              {"id": "P2-n154", "note": "Eb2"},
+              {"note": "Eb2"},
               {"note": "Eb3"}
             ]}
           ]
@@ -514,21 +514,21 @@
             {"id": "P1-n54", "note": "Ab4", "type": "2", "dots": 1}
           ],
           "P2-v1": [
-            {"id": "P2-n156", "note": "Ab4", "type": "4", "dots": 1},
-            {"id": "P2-n157", "note": "Gb4", "type": "4"},
-            {"id": "P2-n158", "note": "Fb4", "type": "8"}
+            {"note": "Ab4", "type": "4", "dots": 1},
+            {"note": "Gb4", "type": "4"},
+            {"note": "Fb4", "type": "8"}
           ],
           "P2-v2": [
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n160", "note": "Fb2"},
+              {"note": "Fb2"},
               {"note": "Fb3"}
             ]},
             {"type": "4", "chord": [
-              {"id": "P2-n162", "note": "Eb2"},
+              {"note": "Eb2"},
               {"note": "Eb3"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n164", "note": "Db2"},
+              {"note": "Db2"},
               {"note": "Db3"}
             ]}
           ],
@@ -550,24 +550,24 @@
               {"id": "P2-n166", "note": "Ab3"},
               {"note": "Eb4"}
             ]},
-            {"id": "P2-n168", "note": "D4", "type": "8"},
+            {"note": "D4", "type": "8"},
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n169", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "Db4"},
               {"note": "Ab4"}
             ]}
           ],
           "P2-v2": [
             {"type": "4", "chord": [
-              {"id": "P2-n172", "note": "Cb2"},
+              {"note": "Cb2"},
               {"note": "Cb3"}
             ]},
             {"type": "8", "chord": [
-              {"id": "P2-n174", "note": "Bb1"},
+              {"note": "Bb1"},
               {"note": "Bb2"}
             ]},
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n176", "note": "Fb2"},
+              {"note": "Fb2"},
               {"note": "Fb3"}
             ]}
           ]
@@ -577,19 +577,19 @@
         "voices": {
           "P1-v1": [
             {"id": "P1-n59", "note": "Eb5", "type": "8"},
-            {"id": "P1-n60", "note": "Cb5", "type": "8"},
+            {"note": "Cb5", "type": "8"},
             {"id": "P1-n61", "note": "Ab4", "type": "8"},
             {"id": "P1-n62", "note": "Gb4", "type": "4"},
             {"id": "P1-n63", "note": "Fb4", "type": "8"}
           ],
           "P2-v1": [
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n178", "note": "Cb4"},
+              {"note": "Cb4"},
               {"note": "Eb4"},
               {"note": "Ab4"}
             ]},
             {"type": "4", "chord": [
-              {"id": "P2-n181", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "Eb4"},
               {"note": "Gb4"}
             ]},
@@ -601,11 +601,11 @@
           ],
           "P2-v2": [
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n187", "note": "Eb2"},
+              {"note": "Eb2"},
               {"note": "Eb3"}
             ]},
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n189", "note": "Db2"},
+              {"note": "Db2"},
               {"note": "Db3"}
             ]}
           ]
@@ -618,7 +618,7 @@
           ],
           "P2-v1": [
             {"type": "4", "dots": 1, "chord": [
-              {"id": "P2-n191", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "C4"},
               {"note": "Eb4"}
             ]},
@@ -627,11 +627,11 @@
               {"note": "Db4"},
               {"note": "Eb4"}
             ]},
-            {"id": "P2-n197", "note": "G3", "type": "8"}
+            {"note": "G3", "type": "8"}
           ],
           "P2-v2": [
             {"type": "2", "dots": 1, "chord": [
-              {"id": "P2-n198", "note": "Ab1"},
+              {"note": "Ab1"},
               {"note": "Ab2"}
             ]}
           ]
@@ -657,7 +657,7 @@
           ],
           "P2-v2": [
             {"type": "2", "dots": 1, "chord": [
-              {"id": "P2-n207", "note": "Ab1"},
+              {"note": "Ab1"},
               {"note": "Ab2"}
             ]}
           ]
@@ -680,11 +680,11 @@
           ],
           "P2-v2": [
             {"type": "8", "chord": [
-              {"id": "P2-n212", "note": "Ab1"},
+              {"note": "Ab1"},
               {"note": "Ab2"}
             ]},
             {"id": "P2-n214", "note": "C3", "type": "8"},
-            {"id": "P2-n215", "note": "Db3", "type": "8"}
+            {"note": "Db3", "type": "8"}
           ]
         }
       },
@@ -696,7 +696,7 @@
           ],
           "P2-v1": [
             {"type": "4", "chord": [
-              {"id": "P2-n216", "note": "Ab3"},
+              {"note": "Ab3"},
               {"note": "C4"},
               {"note": "Eb4"}
             ]},
@@ -709,7 +709,7 @@
           ],
           "P2-v2": [
             {"type": "4", "chord": [
-              {"id": "P2-n223", "note": "Ab1"},
+              {"note": "Ab1"},
               {"note": "Ab2"}
             ]},
             {"note": "rest", "type": "8"},
@@ -764,8 +764,8 @@
         {
           "measures": ["xml-m2", "xml-m21"],
           "endings": [
-            {"measures": ["xml-m19", "xml-m19"], "text": "1.", "times": [1]},
-            {"measures": ["xml-m20", "xml-m21"], "text": "2.", "times": [2]}
+            {"measures": ["xml-m19", "xml-m19"], "times": [1]},
+            {"measures": ["xml-m20", "xml-m21"], "times": [2]}
           ]
         }
       ]
@@ -782,120 +782,18 @@
       {"of": "P2-n206", "courtesy": true}
     ],
     "beam": [
-      {"of": "P2-n3", "depth": 0},
       {"of": "P2-n5", "depth": 1},
-      {"of": "P2-n6", "depth": 1},
-      {"of": "P2-n11", "depth": 0},
-      {"of": "P2-n12", "depth": 1},
-      {"of": "P1-n4", "depth": 0},
-      {"of": "P2-n9", "depth": 0},
-      {"of": "P2-n13", "depth": 1},
-      {"of": "P2-n23", "depth": 0},
-      {"of": "P2-n24", "depth": 1},
-      {"of": "P1-n6", "depth": 0},
-      {"of": "P2-n16", "depth": 0},
-      {"of": "P2-n25", "depth": 1},
-      {"of": "P2-n18", "depth": 0},
-      {"of": "P2-n20", "depth": 1},
-      {"of": "P1-n8", "depth": 0},
-      {"of": "P2-n21", "depth": 1},
-      {"of": "P2-n27", "depth": 0},
-      {"of": "P2-n29", "depth": 0},
-      {"of": "P2-n31", "depth": 1},
-      {"of": "P1-n10", "depth": 0},
-      {"of": "P2-n32", "depth": 1},
-      {"of": "P2-n41", "depth": 0},
-      {"of": "P2-n34", "depth": 0},
-      {"of": "P2-n36", "depth": 1},
-      {"of": "P1-n12", "depth": 0},
-      {"of": "P2-n37", "depth": 1},
-      {"of": "P2-n43", "depth": 0},
-      {"of": "P1-n13", "depth": 0},
-      {"of": "P2-n45", "depth": 0},
-      {"of": "P1-n14", "depth": 1},
-      {"of": "P2-n48", "depth": 1},
       {"of": "P1-n15", "depth": 0},
-      {"of": "P2-n51", "depth": 1},
-      {"of": "P1-n16", "depth": 0},
-      {"of": "P1-n17", "depth": 1},
       {"of": "P1-n18", "depth": 0},
-      {"of": "P2-n57", "depth": 0},
-      {"of": "P2-n63", "depth": 0},
-      {"of": "P2-n65", "depth": 1},
-      {"of": "P2-n66", "depth": 1},
-      {"of": "P2-n67", "depth": 0},
-      {"of": "P2-n69", "depth": 1},
-      {"of": "P1-n22", "depth": 0},
-      {"of": "P2-n70", "depth": 1},
-      {"of": "P2-n74", "depth": 0},
-      {"of": "P2-n76", "depth": 1},
-      {"of": "P1-n24", "depth": 0},
-      {"of": "P2-n77", "depth": 1},
-      {"of": "P2-n79", "depth": 0},
-      {"of": "P2-n81", "depth": 1},
-      {"of": "P1-n26", "depth": 0},
-      {"of": "P2-n82", "depth": 1},
-      {"of": "P2-n85", "depth": 0},
-      {"of": "P2-n86", "depth": 0},
-      {"of": "P2-n88", "depth": 1},
-      {"of": "P1-n28", "depth": 0},
-      {"of": "P2-n89", "depth": 1},
-      {"of": "P2-n98", "depth": 0},
-      {"of": "P2-n92", "depth": 0},
-      {"of": "P2-n93", "depth": 1},
-      {"of": "P1-n30", "depth": 0},
-      {"of": "P2-n94", "depth": 1},
-      {"of": "P1-n31", "depth": 0},
-      {"of": "P2-n102", "depth": 0},
-      {"of": "P1-n32", "depth": 1},
-      {"of": "P2-n103", "depth": 1},
       {"of": "P1-n33", "depth": 0},
-      {"of": "P2-n106", "depth": 1},
-      {"of": "P1-n34", "depth": 0},
-      {"of": "P2-n109", "depth": 0},
-      {"of": "P1-n35", "depth": 1},
-      {"of": "P2-n110", "depth": 1},
       {"of": "P1-n36", "depth": 0},
-      {"of": "P2-n113", "depth": 1},
-      {"of": "P2-n121", "depth": 0},
-      {"of": "P2-n123", "depth": 1},
-      {"of": "P1-n39", "depth": 0},
       {"of": "P1-n40", "depth": 0},
-      {"of": "P2-n130", "depth": 0},
-      {"of": "P1-n42", "depth": 0},
-      {"of": "P2-n132", "depth": 1},
-      {"of": "P1-n44", "depth": 0},
-      {"of": "P2-n139", "depth": 0},
-      {"of": "P1-n46", "depth": 0},
-      {"of": "P2-n141", "depth": 1},
-      {"of": "P1-n48", "depth": 0},
       {"of": "P1-n49", "depth": 0},
-      {"of": "P2-n148", "depth": 0},
-      {"of": "P1-n51", "depth": 0},
-      {"of": "P2-n150", "depth": 1},
-      {"of": "P1-n53", "depth": 0},
-      {"of": "P2-n158", "depth": 0},
-      {"of": "P2-n164", "depth": 0},
-      {"of": "P2-n168", "depth": 0},
-      {"of": "P2-n174", "depth": 0},
-      {"of": "P1-n58", "depth": 0},
-      {"of": "P1-n59", "depth": 0},
-      {"of": "P1-n60", "depth": 1},
       {"of": "P1-n61", "depth": 0},
-      {"of": "P1-n63", "depth": 0},
-      {"of": "P2-n184", "depth": 0},
-      {"of": "P2-n197", "depth": 0},
-      {"of": "P2-n206", "depth": 0},
-      {"of": "P2-n212", "depth": 0},
-      {"of": "P2-n214", "depth": 1},
-      {"of": "P2-n215", "depth": 1}
+      {"of": "P2-n214", "depth": 1}
     ],
     "direction": [
-      {"of": "P1-direction1", "placement": "above", "font": {"weight": "bold", "size": "medium"}}
-    ],
-    "ending": [
-      {"of": "xml-m19", "line_end": "down"},
-      {"of": "xml-m20", "line_end": "down"}
+      {"of": "P1-direction1", "font": {"weight": "bold", "size": "medium"}}
     ],
     "lyric": [
       {"of": "P1-n3", "line": 2, "font": {"style": "italic"}},
@@ -956,187 +854,13 @@
       {"of": "P2-slur2", "placement": "above"}
     ],
     "stem": [
-      {"of": "P2-n3", "direction": "up"},
-      {"of": "P2-n5", "direction": "up"},
-      {"of": "P2-n6", "direction": "up"},
-      {"of": "P1-n3", "direction": "down"},
-      {"of": "P2-n7", "direction": "up"},
       {"of": "P2-n11", "direction": "up"},
       {"of": "P2-n12", "direction": "up"},
-      {"of": "P1-n4", "direction": "down"},
-      {"of": "P2-n9", "direction": "up"},
       {"of": "P2-n13", "direction": "up"},
-      {"of": "P1-n5", "direction": "up"},
-      {"of": "P2-n14", "direction": "up"},
       {"of": "P2-n23", "direction": "down"},
-      {"of": "P2-n28", "direction": "down"},
       {"of": "P2-n24", "direction": "down"},
-      {"of": "P1-n6", "direction": "up"},
-      {"of": "P2-n16", "direction": "up"},
       {"of": "P2-n25", "direction": "down"},
-      {"of": "P1-n7", "direction": "up"},
-      {"of": "P2-n18", "direction": "up"},
-      {"of": "P2-n26", "direction": "up"},
-      {"of": "P2-n20", "direction": "up"},
-      {"of": "P1-n8", "direction": "up"},
-      {"of": "P2-n21", "direction": "up"},
-      {"of": "P2-n27", "direction": "up"},
-      {"of": "P1-n9", "direction": "up"},
-      {"of": "P2-n29", "direction": "up"},
-      {"of": "P2-n40", "direction": "up"},
-      {"of": "P2-n44", "direction": "down"},
-      {"of": "P2-n31", "direction": "up"},
-      {"of": "P1-n10", "direction": "up"},
-      {"of": "P2-n32", "direction": "up"},
-      {"of": "P2-n41", "direction": "up"},
-      {"of": "P1-n11", "direction": "up"},
-      {"of": "P2-n34", "direction": "up"},
-      {"of": "P2-n42", "direction": "up"},
-      {"of": "P2-n36", "direction": "up"},
-      {"of": "P1-n12", "direction": "up"},
-      {"of": "P2-n37", "direction": "up"},
-      {"of": "P2-n43", "direction": "up"},
-      {"of": "P1-n13", "direction": "down"},
-      {"of": "P2-n45", "direction": "up"},
-      {"of": "P2-n61", "direction": "up"},
-      {"of": "P1-n14", "direction": "down"},
-      {"of": "P2-n48", "direction": "up"},
-      {"of": "P1-n15", "direction": "down"},
-      {"of": "P2-n51", "direction": "up"},
-      {"of": "P1-n16", "direction": "down"},
-      {"of": "P2-n54", "direction": "up"},
-      {"of": "P1-n17", "direction": "down"},
-      {"of": "P1-n18", "direction": "up"},
-      {"of": "P2-n57", "direction": "up"},
-      {"of": "P1-n19", "direction": "up"},
-      {"of": "P2-n63", "direction": "up"},
-      {"of": "P2-n72", "direction": "up"},
-      {"of": "P2-n65", "direction": "up"},
-      {"of": "P2-n66", "direction": "up"},
-      {"of": "P1-n21", "direction": "up"},
-      {"of": "P2-n67", "direction": "up"},
-      {"of": "P2-n73", "direction": "down"},
-      {"of": "P2-n69", "direction": "up"},
-      {"of": "P1-n22", "direction": "up"},
-      {"of": "P2-n70", "direction": "up"},
-      {"of": "P1-n23", "direction": "up"},
-      {"of": "P2-n74", "direction": "up"},
-      {"of": "P2-n83", "direction": "up"},
-      {"of": "P2-n76", "direction": "up"},
-      {"of": "P1-n24", "direction": "up"},
-      {"of": "P2-n77", "direction": "up"},
-      {"of": "P1-n25", "direction": "up"},
-      {"of": "P2-n79", "direction": "up"},
-      {"of": "P2-n84", "direction": "down"},
-      {"of": "P2-n81", "direction": "up"},
-      {"of": "P1-n26", "direction": "down"},
-      {"of": "P2-n82", "direction": "up"},
-      {"of": "P2-n85", "direction": "down"},
-      {"of": "P1-n27", "direction": "down"},
-      {"of": "P2-n86", "direction": "up"},
-      {"of": "P2-n97", "direction": "up"},
-      {"of": "P2-n100", "direction": "down"},
-      {"of": "P2-n88", "direction": "up"},
-      {"of": "P1-n28", "direction": "down"},
-      {"of": "P2-n89", "direction": "up"},
-      {"of": "P2-n98", "direction": "up"},
-      {"of": "P1-n29", "direction": "down"},
-      {"of": "P2-n92", "direction": "down"},
-      {"of": "P2-n99", "direction": "down"},
-      {"of": "P2-n101", "direction": "down"},
-      {"of": "P2-n93", "direction": "down"},
-      {"of": "P1-n30", "direction": "down"},
-      {"of": "P2-n94", "direction": "down"},
-      {"of": "P1-n31", "direction": "down"},
-      {"of": "P2-n102", "direction": "down"},
-      {"of": "P2-n116", "direction": "down"},
-      {"of": "P1-n32", "direction": "down"},
-      {"of": "P2-n103", "direction": "down"},
-      {"of": "P1-n33", "direction": "down"},
-      {"of": "P2-n106", "direction": "down"},
-      {"of": "P1-n34", "direction": "down"},
-      {"of": "P2-n109", "direction": "up"},
-      {"of": "P2-n118", "direction": "up"},
-      {"of": "P1-n35", "direction": "down"},
-      {"of": "P2-n110", "direction": "up"},
-      {"of": "P1-n36", "direction": "down"},
-      {"of": "P2-n113", "direction": "up"},
-      {"of": "P1-n37", "direction": "up"},
-      {"of": "P2-n127", "direction": "up"},
-      {"of": "P2-n121", "direction": "up"},
-      {"of": "P2-n123", "direction": "up"},
-      {"of": "P2-n125", "direction": "up"},
-      {"of": "P1-n39", "direction": "up"},
-      {"of": "P1-n40", "direction": "up"},
-      {"of": "P1-n41", "direction": "down"},
-      {"of": "P2-n136", "direction": "up"},
-      {"of": "P2-n130", "direction": "up"},
-      {"of": "P1-n42", "direction": "down"},
-      {"of": "P2-n132", "direction": "up"},
-      {"of": "P1-n43", "direction": "down"},
-      {"of": "P2-n134", "direction": "up"},
-      {"of": "P1-n44", "direction": "down"},
-      {"of": "P1-n45", "direction": "down"},
-      {"of": "P2-n145", "direction": "up"},
-      {"of": "P2-n139", "direction": "up"},
-      {"of": "P1-n46", "direction": "up"},
-      {"of": "P2-n141", "direction": "up"},
-      {"of": "P2-n143", "direction": "up"},
-      {"of": "P1-n48", "direction": "up"},
-      {"of": "P1-n49", "direction": "up"},
-      {"of": "P1-n50", "direction": "down"},
-      {"of": "P2-n154", "direction": "up"},
-      {"of": "P2-n148", "direction": "up"},
-      {"of": "P1-n51", "direction": "down"},
-      {"of": "P2-n150", "direction": "up"},
-      {"of": "P1-n52", "direction": "down"},
-      {"of": "P2-n152", "direction": "up"},
-      {"of": "P1-n53", "direction": "up"},
-      {"of": "P1-n54", "direction": "up"},
-      {"of": "P2-n156", "direction": "up"},
-      {"of": "P2-n159", "direction": "down"},
-      {"of": "P2-n160", "direction": "up"},
-      {"of": "P2-n157", "direction": "up"},
-      {"of": "P2-n162", "direction": "up"},
-      {"of": "P2-n158", "direction": "up"},
-      {"of": "P2-n164", "direction": "up"},
-      {"of": "P2-n166", "direction": "up"},
-      {"of": "P2-n172", "direction": "up"},
-      {"of": "P2-n168", "direction": "up"},
-      {"of": "P2-n174", "direction": "up"},
-      {"of": "P1-n57", "direction": "up"},
-      {"of": "P2-n169", "direction": "up"},
-      {"of": "P2-n176", "direction": "up"},
-      {"of": "P1-n58", "direction": "up"},
-      {"of": "P1-n59", "direction": "down"},
-      {"of": "P2-n178", "direction": "up"},
-      {"of": "P2-n187", "direction": "up"},
-      {"of": "P1-n60", "direction": "down"},
-      {"of": "P1-n61", "direction": "up"},
-      {"of": "P1-n62", "direction": "up"},
-      {"of": "P2-n181", "direction": "up"},
-      {"of": "P2-n189", "direction": "up"},
-      {"of": "P1-n63", "direction": "up"},
-      {"of": "P2-n184", "direction": "up"},
-      {"of": "P1-n64", "direction": "up"},
-      {"of": "P2-n191", "direction": "up"},
-      {"of": "P2-n198", "direction": "up"},
-      {"of": "P2-n194", "direction": "up"},
-      {"of": "P2-n197", "direction": "up"},
-      {"of": "P2-n200", "direction": "up"},
-      {"of": "P2-n207", "direction": "up"},
-      {"of": "P2-n203", "direction": "up"},
-      {"of": "P2-n206", "direction": "up"},
-      {"of": "P2-n209", "direction": "up"},
-      {"of": "P2-n212", "direction": "up"},
-      {"of": "P2-n214", "direction": "up"},
-      {"of": "P2-n215", "direction": "up"},
-      {"of": "P2-n216", "direction": "up"},
-      {"of": "P2-n223", "direction": "up"},
-      {"of": "P2-n220", "direction": "up"},
-      {"of": "P2-n226", "direction": "up"},
-      {"of": "P2-n228", "direction": "up"},
-      {"of": "P2-n231", "direction": "up"}
+      {"of": "P2-n99", "direction": "down"}
     ]
   },
   "lyrics": {

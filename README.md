@@ -7,7 +7,7 @@
 
 [![Format version: 0, draft](https://img.shields.io/badge/format-version_0_(draft)-8e2a2a)](spec/core.md#41-top-level-fields)
 [![Check](https://github.com/mujson/spec/actions/workflows/check.yml/badge.svg)](https://github.com/mujson/spec/actions/workflows/check.yml)
-[![Conformance tests](https://img.shields.io/badge/conformance_tests-828-555)](tests/README.md)
+[![Conformance tests](https://img.shields.io/badge/conformance_tests-829-555)](tests/README.md)
 [![Specification: CC BY 4.0](https://img.shields.io/badge/specification-CC_BY_4.0-555)](#licences)
 [![Tests and schema: CC0](https://img.shields.io/badge/tests_and_schema-CC0-555)](#licences)
 

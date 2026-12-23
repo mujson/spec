@@ -79,6 +79,25 @@ $ mujson-check format crates/mujson-core/examples/data/noncanonical.mujson
 }
 ```
 
+## Leave out what the rules give
+
+A MusicXML file often states every stem and every beam, and the importer keeps what the source states. Most of these values are the same as the [rules](site:rules) give. With `--drop-derived` both commands leave them out:
+
+```console
+$ mujson-import crates/mujson-import/examples/data/scale.musicxml --drop-derived -o short.mujson
+info DEFAULTED_VOICE 7:3 Missing voice labels use voice 1.
+info DEFAULTED_STAFF 7:3 Missing staff labels or staff count use staff 1.
+2 derived values left out
+$ mujson-check format scale.mujson --drop-derived -o shorter.mujson
+2 derived values left out
+```
+
+The score means the same and looks the same as before, and a value that differs from the rules stays. So do the lists of passes, `times` and the `of` beside it, because they choose what is played. The file becomes shorter and easier to read and to edit, often by a third.
+
+What you give up: a value that was left out follows the rules again. When you change a note, its stem may turn and its beam may break, where a written value would have stayed. Keep the values if they are to stay as the source printed them, whatever changes later. The option does nothing in a file that says `"derivation_rules": "unspecified"`, because no rules are fixed there.
+
+## Help
+
 Both commands have `--help`. Their READMEs list every option and exit status: [mujson-check](https://github.com/mujson/mujson-rs/tree/main/crates/mujson-check), [mujson-import](https://github.com/mujson/mujson-rs/tree/main/crates/mujson-import).
 
 ## In an editor

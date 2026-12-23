@@ -7,10 +7,12 @@ The time signature a measure is counted by.
 
 ## measure_duration | Length of a measure
 
-How long a measure is, with a quarter note as 1.
+How long a measure is by its time signature, with a quarter note as 1.
 
-1. `length` is written: use it.
-2. Otherwise it follows from the time signature in force: 4 for 4/4, 3 for 6/8.
+1. It follows from the time signature in force: 4 for 4/4, 3 for 6/8.
+2. In free time there is no such length, so `length` must be written.
+
+Where `length` is written, the measure has that length instead.
 
 >> For example a pickup measure; written in the measure
 
@@ -30,7 +32,7 @@ The number of a measure.
 1. A measure with `number_from` has that number.
 2. Otherwise: start from the most recent `number_from` and add 1 for every measure that counts. Without one, start from 0, so the first measure that counts is 1.
 
-A measure that does not count has the number of the one before it. `text` of a measure prints something else instead.
+Without `number_from`, a measure that does not count has the number of the one before it. `text` of a measure prints something else instead.
 
 ## duration | Duration
 
@@ -375,7 +377,7 @@ The order of the voices on one staff. Stem directions use it.
 
 > The voice declared first is the upper one
 
-Voices of an ossia printed on the main staff are placed among the others by pitch.
+A voice of an ossia printed on the main staff is placed among the others by its highest note. The whole range of the ossia counts for this, not only this measure, and grace notes do not count.
 
 ## overlap_voice_rank | Height of voices
 
@@ -385,7 +387,7 @@ Which voice on a staff is higher within a given range. Marks, dots and curves us
 - They are ordered by their highest note, from high to low.
 - If the highest notes are equal, the order of declaration decides.
 
-For a mark or a dot the range is the length of its note, for a curve everything it spans.
+For a mark or a dot the range is the length of its note, for a curve everything it spans. For an ossia printed on the main staff it is the whole range of the ossia, and there grace notes do not count.
 
 ## voice_side | Side of a voice
 
