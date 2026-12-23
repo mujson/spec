@@ -72,7 +72,7 @@ class Page:
                     f'<div>{"".join(choices)}</div></details>')
         theme = f'<button id="theme" type="button" data-dark="{words["dark"]}" data-light="{words["light"]}" hidden>{words["dark"]}</button>'
         return (f'<nav class="pages" aria-label="{words["menu"]}">{"".join(rows)}</nav>'
-                f'<div class="more">{theme}{language}<a href="{GITHUB}">GitHub</a></div>')
+                f'<div class="more">{theme}{language}<a class="github" href="{GITHUB}" aria-label="GitHub">{self.site.github}<span>GitHub</span></a></div>')
 
     def write(self, body, kind="plain"):
         words, site = self.words, self.site

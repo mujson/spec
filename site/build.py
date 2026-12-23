@@ -20,6 +20,7 @@ from generate.rules import Rules, rule_texts, rules  # noqa: E402
 from generate.shell import ADDRESS, Page  # noqa: E402
 
 REPOSITORY = HERE.parent
+INLINE = ("logo.svg", "github.svg")  # the assets that stand in the pages themselves
 LANGUAGES = ("en", "zh")
 
 
@@ -32,7 +33,8 @@ class Site:
         self.rules = Rules()
         self.words = {lang: json.loads(self.text(lang, "words.json")) for lang in LANGUAGES}
         self.sentences = json.loads(self.text("zh", "fields.json"))
-        self.logo = (HERE / "assets/logo.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg aria-hidden="true" ')
+        self.logo, self.github = ((HERE / "assets" / name).read_text(encoding="utf-8").strip().replace("<svg ", '<svg aria-hidden="true" ')
+                                  for name in INLINE)
         self.examples = {}
         self.output = {}  # {path in dist: str or bytes}
         both = ["", *(f"guide/{name}" for name in CHAPTERS), "guide", "fields", *(f"fields/{name}" for name in [*PAGES, "values"]),
@@ -86,7 +88,7 @@ def build(files=False):
     simple(site, "en", "404", "404")
     documents(site)
     for path in sorted((HERE / "assets").iterdir()):
-        if path.name != "logo.svg":
+        if path.name not in INLINE:
             site.output[f"assets/{path.name}"] = path.read_bytes()
     schema = site.schema_source["$id"].removeprefix(ADDRESS + "/")
     if schema != f"schema/{site.version}/mujson.schema.json":
