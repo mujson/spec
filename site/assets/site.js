@@ -1,5 +1,6 @@
-// The pages work without this file. It adds the switch between light and dark, the marks that show what belongs together
-// in a score and its file, the current place in the list at the right, the filter of the fields and the tabs of the comparison.
+// The pages work without this file. It adds the switch between light and dark, the closing of the language menu, the marks
+// that show what belongs together in a score and its file, the current place in the list at the right, the filter of the fields
+// and the tabs of the comparison.
 // Copyright the MuJSON authors; licence MIT or Apache-2.0.
 const root = document.documentElement;
 const all = (query, inside = document) => [...inside.querySelectorAll(query)];
@@ -17,6 +18,11 @@ button.onclick = () => {
 };
 system.onchange = name;
 name();
+
+// the menu of the languages closes like other menus
+const language = document.querySelector('.language');
+document.addEventListener('click', event => { if (!language.contains(event.target)) language.open = false; });
+language.onkeydown = event => { if (event.key === 'Escape' && language.open) { language.open = false; language.firstElementChild.focus(); } };
 
 // what belongs together
 const show = (group, link, source) => {

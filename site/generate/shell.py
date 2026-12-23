@@ -8,6 +8,7 @@ ADDRESS = "https://mujson.org"
 GITHUB = "https://github.com/mujson"
 MENU = ("guide", "fields", "rules", "examples", "tools", "compare", "spec")
 ICON = "icon.svg"
+LANGUAGES = {"en": "English", "zh": "中文"}  # each by its own name
 
 
 class Page:
@@ -62,9 +63,13 @@ class Page:
             text = words["pages"][name]
             current = self.path.split("/")[0] == name
             rows.append(f'<a href="{self.link(name)}"{" aria-current=" + chr(34) + ("page" if self.path == name else "true") + chr(34) if current else ""}>{text}</a>')
-        other = "zh" if self.lang == "en" else "en"
-        there = self.path if (other, self.path) in self.site.known else "home"
-        language = f'<a href="{self.link(f"{other}/{there}")}" lang="{other}" hreflang="{other}">{words["language"]}</a>'
+        choices = []
+        for lang, name in LANGUAGES.items():
+            there = self.path if (lang, self.path) in self.site.known and self.path != "404" else "home"
+            current = ' aria-current="page"' if lang == self.lang else ""
+            choices.append(f'<a href="{self.link(f"{lang}/{there}")}" lang="{lang}" hreflang="{lang}"{current}>{name}</a>')
+        language = (f'<details class="language"><summary aria-label="{words["language"]}: {LANGUAGES[self.lang]}">{LANGUAGES[self.lang]}</summary>'
+                    f'<div>{"".join(choices)}</div></details>')
         theme = f'<button id="theme" type="button" data-dark="{words["dark"]}" data-light="{words["light"]}" hidden>{words["dark"]}</button>'
         return (f'<nav class="pages" aria-label="{words["menu"]}">{"".join(rows)}</nav>'
                 f'<div class="more">{theme}{language}<a href="{GITHUB}">GitHub</a></div>')
@@ -85,6 +90,8 @@ class Page:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <title>{escape(title, quote=False)}</title>
 <meta name="description" content="{escape(self.description)}">
 {robots}
