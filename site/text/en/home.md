@@ -1,6 +1,6 @@
 # MuJSON score format
 
-MuJSON is an open format for music scores, based on JSON. It records the musical structure of a piece: notes, voices, repeats and endings. Values that are left out follow from fixed rules, so every file has exactly one meaning, and the same content is always written the same way.
+MuJSON is an open format for music scores, based on JSON. It records the musical structure of a piece: notes, voices, repeats and endings. Values that are left out follow from fixed rules, so every file has exactly one meaning, and the same content is always written the same way. [Draft: format version {{version}} may still change.](site:spec/core#41-top-level-fields)
 
 <div class="feat">
 <div>

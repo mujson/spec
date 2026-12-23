@@ -1,9 +1,8 @@
 {
  "site": "MuJSON",
  "language": "Language",
- "dark": "Dark",
- "light": "Light",
- "draft": "Draft: format version {version} may still change.",
+ "dark": "Dark mode",
+ "light": "Light mode",
  "pages": {
   "guide": "Guide",
   "fields": "Fields",

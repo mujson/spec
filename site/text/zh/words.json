@@ -1,9 +1,8 @@
 {
  "site": "MuJSON",
  "language": "语言",
- "dark": "深色",
- "light": "浅色",
- "draft": "草案：格式版本 {version} 仍可能改变。",
+ "dark": "深色模式",
+ "light": "浅色模式",
  "pages": {
   "guide": "指南",
   "fields": "格式说明",

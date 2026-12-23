@@ -14,13 +14,12 @@ header,main,footer{max-width:1240px;margin:auto;padding:0 24px}
 .home>*{max-width:860px}
 header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 40px;padding-top:24px;font-size:15px}
 .logo{color:inherit;display:block}.logo svg{display:block;height:30px;width:auto}
-.pages{display:flex;flex-wrap:wrap;gap:6px 22px}.more{display:flex;gap:6px 20px}
+.pages{display:flex;flex-wrap:wrap;gap:6px 22px}.more{display:flex;align-items:center;gap:6px 20px}
 .pages [aria-current]{color:var(--text);font-weight:600;text-decoration:none}
-#theme{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;white-space:nowrap}
+#theme{color:var(--accent);background:none;border:0;padding:0;cursor:pointer}#theme svg{display:block;fill:currentColor;width:18px;height:18px}#theme:not(.on) svg+svg,#theme.on svg:first-child{display:none}
 .language{position:relative;margin:0}.language summary{list-style:none;white-space:nowrap}.language summary::-webkit-details-marker{display:none}.language summary::after{content:"";display:inline-block;width:.4em;height:.4em;margin:0 .15em .2em .5em;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .language div{position:absolute;z-index:2;right:0;top:calc(100% + 6px);min-width:120px;padding:6px 0;background:var(--bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 14px #0002}.language a{display:block;padding:5px 16px;color:var(--text);text-decoration:none}.language a:hover{background:var(--soft)}.language [aria-current]{color:var(--accent);font-weight:600}
 .github{white-space:nowrap}.github svg{fill:currentColor;vertical-align:-.15em}.github span{margin-left:.4em}
-.draft{grid-column:1/-1;margin:16px 0 0;font-size:13.5px;color:var(--muted)}.draft a{color:inherit}
 .home header{grid-template-columns:1fr auto}.home .pages{grid-row:2;grid-column:1/-1;margin-top:18px}
 footer{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:80px;padding-top:18px;padding-bottom:40px;font-size:14px}
 footer a{color:var(--muted)}

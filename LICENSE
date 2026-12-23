@@ -8,7 +8,7 @@ The parts of this repository have different licences.
 - The examples, in spec/examples/ and site/examples/, the conformance tests, in
   tests/, and the JSON Schema, in schema/: CC0 1.0 Universal, a dedication to the
   public domain (spec/examples/LICENSE, tests/LICENSE, schema/LICENSE).
-- The icon of GitHub, site/assets/github.svg: from Octicons, Copyright (c) 2026
+- The icons site/assets/{github,moon,sun}.svg: from Octicons, Copyright (c) 2026
   GitHub Inc., MIT (LICENSE-MIT has the terms).
 - Programs, which are formal/ and the programs in site/, tests/, schema/ and .github/:
   MIT (LICENSE-MIT) or Apache-2.0 (LICENSE-APACHE), at your option.

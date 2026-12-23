@@ -9,7 +9,7 @@ root.classList.add('js');
 // light and dark
 const button = document.getElementById('theme'), system = matchMedia('(prefers-color-scheme: dark)');
 const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
-const name = () => { button.textContent = dark() ? button.dataset.light : button.dataset.dark; };
+const name = () => { button.title = button.ariaLabel = dark() ? button.dataset.light : button.dataset.dark; button.classList.toggle('on', dark()); };
 button.hidden = false;
 button.onclick = () => {
   root.dataset.theme = dark() ? 'light' : 'dark';

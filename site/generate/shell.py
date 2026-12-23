@@ -68,14 +68,14 @@ class Page:
             choices.append(f'<a href="{self.link(f"{lang}/{there}")}" lang="{lang}" hreflang="{lang}"{current}>{name}</a>')
         language = (f'<details class="language"><summary aria-label="{words["language"]}: {LANGUAGES[self.lang]}">{LANGUAGES[self.lang]}</summary>'
                     f'<div>{"".join(choices)}</div></details>')
-        theme = f'<button id="theme" type="button" data-dark="{words["dark"]}" data-light="{words["light"]}" hidden>{words["dark"]}</button>'
+        theme = (f'<button id="theme" type="button" data-dark="{words["dark"]}" data-light="{words["light"]}" hidden>'
+                 f'{self.site.icons["moon"]}{self.site.icons["sun"]}</button>')
         return (f'<nav class="pages" aria-label="{words["menu"]}">{"".join(rows)}</nav>'
-                f'<div class="more">{theme}{language}<a class="github" href="{GITHUB}" aria-label="GitHub">{self.site.github}<span>GitHub</span></a></div>')
+                f'<div class="more">{theme}{language}<a class="github" href="{GITHUB}" aria-label="GitHub">{self.site.icons["github"]}<span>GitHub</span></a></div>')
 
     def write(self, body, kind="plain"):
         words, site = self.words, self.site
         home = self.link("home")
-        draft = escape(words["draft"].format(version=site.version))
         others = "".join(f'<link rel="alternate" hreflang="{lang}" href="{ADDRESS}/{Page(site, lang, self.path, "", "").address}">'
                          for lang in LANGUAGES)
         icon = self.relative("assets/" + ICON)
@@ -98,7 +98,7 @@ class Page:
 <script src="{self.relative("assets/site.js")}" defer></script>
 </head>
 <body class="{kind}">
-<header><a class="logo" href="{home}" aria-label="MuJSON">{site.logo}</a>{self.menu()}<p class="draft"><a href="{self.link("spec/core#41-top-level-fields")}">{draft}</a></p></header>
+<header><a class="logo" href="{home}" aria-label="MuJSON">{site.icons["logo"]}</a>{self.menu()}</header>
 {body}
 <footer><a href="{self.link("licences")}">{words["pages"]["licences"]}</a><a href="{GITHUB}">github.com/mujson</a></footer>
 </body>
