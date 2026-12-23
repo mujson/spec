@@ -7,13 +7,12 @@ Two commands for the command line, a schema for editors, and tests for programs.
 With Rust 1.85 or later:
 
 ```console
-$ git clone https://github.com/mujson/mujson-rs
-$ cd mujson-rs
-$ cargo install --locked --path crates/mujson-check
-$ cargo install --locked --path crates/mujson-import
+$ cargo install --locked mujson-check mujson-import
 ```
 
-The examples on this page use files of that repository.
+Without Rust, take the archive for your system from the [releases](https://github.com/mujson/mujson-rs/releases): Windows, macOS and Linux. It contains both programs. The programs are not signed, so Windows and macOS may warn when you first start them.
+
+The examples on this page use files of the [repository](https://github.com/mujson/mujson-rs).
 
 ## Import MusicXML
 

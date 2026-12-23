@@ -7,13 +7,12 @@
 需要 Rust 1.85 或更新的版本：
 
 ```console
-$ git clone https://github.com/mujson/mujson-rs
-$ cd mujson-rs
-$ cargo install --locked --path crates/mujson-check
-$ cargo install --locked --path crates/mujson-import
+$ cargo install --locked mujson-check mujson-import
 ```
 
-本页的例子使用那个仓库里的文件。
+没有 Rust 时，从[发布页](https://github.com/mujson/mujson-rs/releases)下载适合你的系统的压缩包，有 Windows、macOS 和 Linux 版，两个程序都在里面。程序没有签名，第一次运行时 Windows 和 macOS 可能会警告。
+
+本页的例子使用[仓库](https://github.com/mujson/mujson-rs)里的文件。
 
 ## 导入 MusicXML
 
