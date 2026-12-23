@@ -12,10 +12,13 @@ A change of a record also changes the [reference implementation](https://github.
 
 Corrections of the text that change no rule can come as a pull request at once. The comments `<!-- … -->` in the documents mark the tables that a program of mujson-rs compares with the implementation; please leave them where they are.
 
+The [Chinese translation](spec/zh/README.md) may be behind the English text; `check_translation.py` then names the sections, and the website marks them. Someone who brings a section up to date runs it once with `--record` and the name of the file. [terms.md](spec/zh/terms.md) has the Chinese terms.
+
 The checks of this repository need only Python 3.11, and Lean for `formal/`:
 
 ```
 python3 .github/check_links.py
+python3 .github/check_translation.py
 python3 schema/coverage.py
 python3 schema/test_validate.py
 (cd formal && lake build)

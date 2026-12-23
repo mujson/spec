@@ -2,7 +2,7 @@
 
 Format version 0, a draft ([core, Section 4.1](core.md#41-top-level-fields)).
 
-This document defines the one exact form in which a program writes a score, and what a checker reports about an accepted file. It continues [core.md](core.md). The canonical form makes files comparable: one content has exactly one writing, and two canonical files with the same content are identical byte for byte.
+This document defines the one exact form in which a program writes a score, and what a checker reports about an accepted file. It continues [core.md](core.md). The canonical form makes files comparable: files that differ only in what this document settles (spelling, order, layout and what is left out) have the same canonical form, byte for byte.
 
 ## Contents
 
@@ -34,8 +34,8 @@ This document defines the one exact form in which a program writes a score, and 
 A conforming writer:
 
 1. MUST write only canonical files.
-2. MUST write the same bytes for the same content. Reading a canonical file and writing it again MUST reproduce the file byte for byte, and read, write, read, write MUST yield identical bytes for any accepted input.
-3. MUST keep every value the author wrote: names that nothing refers to ([core, Section 3.3](core.md#33-names-and-references)), relative defaults equal to their derived value, a time signature, clef, key signature (also an empty one at the start of the score) or label equal to the one in force, an explicit `scope` or `of`, key rows at the level where they are written (it neither merges nor splits them), both forms of an omission, and explicit glyphs.
+2. MUST write the same bytes for files that differ only in what this document settles. Reading a canonical file and writing it again MUST reproduce the file byte for byte, and read, write, read, write MUST yield identical bytes for any accepted input.
+3. MUST keep every value the author wrote, except where item 4, [Section 2](#2-the-form-of-single-values) or the rule on appearance rows below leaves it out or rewrites it: names that nothing refers to ([core, Section 3.3](core.md#33-names-and-references)), relative defaults equal to their derived value, a time signature, clef, key signature (also an empty one at the start of the score) or label equal to the one in force, an explicit `scope` or `of`, key rows at the level where they are written (it neither merges nor splits them), both forms of an omission, and explicit glyphs.
 4. MUST leave out an explicit fixed default, a necessary value equal to its determined value, and an empty optional collection.
 5. MUST NOT write values derived by a rule into fields the author did not set, unless the author asks for the value to be fixed.
 6. MUST write the declared `derivation_rules` of a file it read back unchanged; a new file is written with `"standard/1"`.
@@ -97,7 +97,7 @@ A different spelling of the same value (such as `120.50` or `1.205e2`) is accept
 
 ### 2.6 Length of a printed text
 
-One printed text MUST NOT exceed 4,096 bytes of UTF-8 in its canonical spelling: the spelling after white space, emphasis runs, escapes, glyph synonyms and lyric elisions are normalised. The limit is checked once, on that spelling, when the field is read; a longer written text whose canonical spelling fits is accepted. A text that is too long is reported like an error of its syntax, at the smaller of 4,096 and its written length.
+One printed text MUST NOT exceed 4,096 bytes of UTF-8 in its canonical spelling: the spelling after white space, emphasis runs, escapes and lyric elisions are normalised. The limit is checked once, on that spelling, when the field is read; a longer written text whose canonical spelling fits is accepted. A text that is too long is reported like an error of its syntax, at the smaller of 4,096 and its written length.
 
 Moving brackets to appearance ([Section 2.7](#27-brackets-written-as-text)) and omitting a text equal to the default happen after the check. They only shorten or remove the text, so every text a reader accepts is written back as a text it accepts. A chord symbol `value` is bounded by its grammar and has no separate limit.
 
@@ -204,7 +204,7 @@ The canonical bytes of a document are `render(document, depth 0, inline false, t
 2. A record (R): its one-line form, whatever its width.
 3. An object (O): it is written inline when `inline` is true or its width is at most 100 − column − `tail`. Inline: `{`, the members as `"key": ` followed by `render(member, d+1, true, 0)`, separated by `, `, then `}`. Otherwise: `{`; for each member, a `,` after the previous member if any, a line feed, the indent of *d*+1, `"key": ` and `render(member, d+1, false, t)` where *t* is 1 for every member but the last and 0 for the last; then a line feed, the indent of *d* and `}`. An empty object is `{}`.
 4. An array: it is written inline when `inline` is true or every element is a scalar; otherwise like a multi-line object with elements in place of members and `[`, `]` as brackets. An empty array is `[]`.
-5. A group (G): when `inline` is true, its one-line form. Otherwise `{`, then its members separated by `, `, each as `"key": ` followed by: for a list field marked † in [Section 6](#6-order-of-keys), `[`, then for each item a `,` after the previous item if any, a line feed, the indent of *d*+1 and `render(item, d+1, false, t)`, then a line feed, the indent of *d* and `]`; for any other member `render(member, d, true, 0)`. Then `}`. A list field that follows another one thus continues on the line of the closing `]`, as in `], "chord": [`, and a group that ends with a list closes with `]}`.
+5. A group (G): when `inline` is true, its one-line form. Otherwise `{`, then its members separated by `, `, each as `"key": ` followed by: for a list field marked † in [Section 6](#6-order-of-keys), `[`, then for each item a `,` after the previous item if any, a line feed, the indent of *d*+1 and `render(item, d+1, false, t)` where *t* is 1 for every item but the last and 0 for the last, then a line feed, the indent of *d* and `]`; for any other member `render(member, d, true, 0)`. Then `}`. A list field that follows another one thus continues on the line of the closing `]`, as in `], "chord": [`, and a group that ends with a list closes with `]}`.
 
 ---
 
@@ -216,7 +216,7 @@ A checker MUST say of every accepted file whether it is canonical, that is, whet
 
 ### 5.2 Findings about the content
 
-These findings point to a likely mistake in the music. The file is accepted, and everything is kept as written. A checker MUST report them, and any other reader SHOULD: one finding for each record concerned, with the record and the kind. A program that is not a checker and has not the capacity to try all readings may still read and write the file; it leaves out *unreachable content* and SHOULD say so.
+These findings point to a likely mistake in the music. The file is accepted, and everything is kept as written. A checker MUST report them, and any other reader SHOULD: one finding for each record concerned, with the record and the kind. A program that is not a checker and has not the capacity to try all readings may still read and write the file; it does not report *unreachable content* and SHOULD say so.
 
 | Finding | Record | Reported when |
 | --- | --- | --- |

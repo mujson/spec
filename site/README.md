@@ -13,13 +13,14 @@ python3 -m http.server --directory site/dist 8000      # look at it: http://loca
 
 | Pages | Source |
 | --- | --- |
-| Specification | `spec/*.md`, and the READMEs of `tests/`, `schema/` and `formal/` |
+| Specification | `spec/*.md`, and the READMEs of `tests/`, `schema/` and `formal/`; the Chinese pages: `spec/zh/*.md` |
 | Fields | [mujson.schema.json](../schema/mujson.schema.json); which record stands on which page: `generate/fields.py`; the Chinese sentences: `text/zh/fields.json`, by the English sentence |
 | Rules | the names and what the content rules read: the tables of [core.md](../spec/core.md) and [presentation.md](../spec/presentation.md); the order, the drawings and what the presentation rules read: `rules.json`; the words: `text/*/rules.md` |
 | Comparison | `text/*/compare.md` and `examples/compare/` |
 | the others | `text/*/*.md` |
 
-- `text/en` and `text/zh` hold all words of the pages, one file for a page. `words.json` has the words of the menu, the headings and the records. The Chinese pages have the same headings as the English ones; the build stops when a text, a rule or a caption is missing, and names the sentences of the schema that have no translation.
+- `text/en` and `text/zh` hold all words of the pages, one file for a page. `words.json` has the words of the menu, the headings and the records. The Chinese pages have the same headings as the English ones; the build stops when a text, a rule or a caption is missing, and names the sentences of the schema that have no translation. All pages are in both languages.
+- The pages of the specification have the anchors of the English headings in both languages; the build translates the links of the Chinese files. Where the English text of a section has changed since its translation, the Chinese page says so below the heading and links to the English section. `spec/zh/sections.json` records what was translated, and `.github/check_translation.py` compares it. Other pages link to the rows of rules and tables, so a new row must be in the Chinese file too, or the build stops.
 - A line `{{…}}` in a text puts something into the page: `{{score NAME}}` a drawing, `{{cut NAME "slur": [}}` the field or record of the file that begins with these characters, `{{rule NAME}}` a link. `generate/texts.py` has them all.
 - Numbers, such as the version, the number of rules and tests, positions and playing orders, are computed.
 - `examples/` holds complete, canonical files, each with its drawing beside it. In `examples/fields`, `Slur.from.1` and `Slur.from.2` are the drawings of the field `from` of the record `Slur`; they differ in this field only.

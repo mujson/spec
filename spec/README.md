@@ -1,5 +1,7 @@
 # The MuJSON score format
 
+A [Chinese translation](zh/README.md) is informative.
+
 Format version 0, a draft ([core, Section 4.1](core.md#41-top-level-fields)), and rule set `standard/1`. The specification has four parts. They were written to be read separately: most programs need only the first.
 
 | Document | Content | Read it when |
@@ -17,9 +19,9 @@ The file `smufl-names.txt` belongs to the specification: it is the registry of g
 | --- | --- |
 | [JSON Schema](../schema/README.md) | Completion and a first check in editors, and the list of all fields for a program to read. |
 | [Conformance tests](../tests/README.md) | Small files that break one rule each, and accepted files with the values a program should find. |
-| [Formal model](../formal/README.md) | The rules on repeats and jumps as definitions in Lean, with proofs that every accepted score has one play order. |
+| [Formal model](../formal/README.md) | The rules on repeats and jumps as definitions in Lean, with proofs that every accepted score has exactly one play order for each reading (the player decides the rounds of a `live` repeat). |
 
-Neither is normative. Where one of them and the text disagree, the text holds.
+None of them is normative. Where one of them and the text disagree, the text holds.
 
 ## Conformance
 

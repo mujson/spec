@@ -100,7 +100,7 @@ When heads of a chord remain after an omission, the marks, graces and lyrics of 
 ### 2.4 Optional cuts
 
 - An optional cut MUST go forward, to a target or to the end of the score: its destination lies strictly after its cut, and the passage it skips has a positive length. It MUST NOT have `replica: "con"`.
-- Neither its cut nor its destination may lie strictly inside a note, chord, rest or tuplet of any voice, or inside the two members of a two-note measured tremolo. Spaces MAY be crossed.
+- Neither its cut nor its destination may lie strictly inside a note, chord, rest or tuplet of any voice, or strictly inside the time that the two members of a two-note measured tremolo take together, the boundary between them included. Spaces MAY be crossed.
 - The passage it skips MUST be plain music: no repeat boundary, no ending boundary, and no cut of another jump lies strictly between its cut and its destination, in written position. (A repeat or an ending that ends at the end of the last measure does not end between the cut and the destination `"end"`.)
 - **Clash.** On every arrival in every combination of route choices whose number is in the `times` of the cut, no other jump at the same cut may have that number in its `times`, and no repeat may return there. This holds whether or not the reading takes the cut, and whichever of the jumps is written first. A clash is refused, because the page cannot show which of the two takes precedence.
 
@@ -160,7 +160,7 @@ Content that no checked reading reaches is kept and printed. It is a finding *un
 
 A pass or arrival number that is written in the file is reached by a checked reading if any reading reaches it. Passes of an open repeat beyond every written number are not listed.
 
-To find this content, the combinations of route choices suffice. A content choice changes no visit, and one fixed content choice lets each object take part: a syllable on a note of an ossia choice is sung with `ossia`, and every other object above is reached with the defaults if with any choice. So one walk of each route, on which every object is taken with that choice, gives the same result as all checked readings.
+To find this content, the combinations of route choices suffice. A content choice changes no visit, and for each object one fixed content choice is enough: `ossia` of its own ossia choice for a syllable on an ossia note, the defaults for every other object above. If a route reaches the object, or sings the syllable, on a pass with any choice, it does so with this one. So one walk of each route, on which every object is taken with that choice, gives the same result as all checked readings.
 
 ---
 

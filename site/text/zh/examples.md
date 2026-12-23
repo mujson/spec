@@ -16,4 +16,4 @@
 
 {{spec examples}}
 
-[测试集](site:spec/conformance)（英文）里另有 {{count tests}} 个测试，包括应当被拒绝的文件。
+[符合性测试](site:spec/conformance)里另有 {{count tests}} 个测试，包括应当被拒绝的文件。

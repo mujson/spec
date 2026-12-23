@@ -17,11 +17,10 @@ from generate.fields import PAGES, Schema, fields  # noqa: E402
 from generate.guide import CHAPTERS, guide, simple  # noqa: E402
 from generate.music import Example  # noqa: E402
 from generate.rules import Rules, rule_texts, rules  # noqa: E402
-from generate.shell import ADDRESS, Page  # noqa: E402
+from generate.shell import ADDRESS, LANGUAGES, Page  # noqa: E402
 
 REPOSITORY = HERE.parent
 INLINE = ("logo.svg", "github.svg")  # the assets that stand in the pages themselves
-LANGUAGES = ("en", "zh")
 
 
 class Site:
@@ -38,8 +37,8 @@ class Site:
         self.examples = {}
         self.output = {}  # {path in dist: str or bytes}
         both = ["", *(f"guide/{name}" for name in CHAPTERS), "guide", "fields", *(f"fields/{name}" for name in [*PAGES, "values"]),
-                "rules", *(f"rules/{name}" for name in self.rules.pages), "examples", "compare"]
-        self.known = {(lang, path) for lang in LANGUAGES for path in both} | {("en", path) for path in [*DOCUMENTS, "tools", "licences", "404"]}
+                "rules", *(f"rules/{name}" for name in self.rules.pages), "examples", "tools", "compare", *DOCUMENTS, "licences"]
+        self.known = {(lang, path) for lang in LANGUAGES for path in both} | {("en", "404")}
         self.tests = sum(len(json.loads((REPOSITORY / f"tests/{name}/index.json").read_text(encoding="utf-8"))["tests"])
                          for name in ("refuse", "content", "presentation", "canonical", "findings"))
         self.spec_examples = sorted(path for path in (REPOSITORY / "spec/examples").glob("*.mujson"))
@@ -83,10 +82,10 @@ def build(files=False):
         rules(site, lang)
         simple(site, lang, "examples", "examples", "three")
         compare(site, lang)
-    simple(site, "en", "tools", "tools", "three")
-    simple(site, "en", "licences", "licences", "three")
+        simple(site, lang, "tools", "tools", "three")
+        simple(site, lang, "licences", "licences", "three")
+        documents(site, lang)
     simple(site, "en", "404", "404")
-    documents(site)
     for path in sorted((HERE / "assets").iterdir()):
         if path.name not in INLINE:
             site.output[f"assets/{path.name}"] = path.read_bytes()

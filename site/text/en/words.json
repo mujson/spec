@@ -1,11 +1,9 @@
 {
  "site": "MuJSON",
  "language": "Language",
- "other language": "Chinese",
  "dark": "Dark",
  "light": "Light",
  "draft": "Draft: format version {version} may still change.",
- "english only": "",
  "pages": {
   "guide": "Guide",
   "fields": "Fields",
@@ -16,6 +14,17 @@
   "spec": "Specification",
   "licences": "Licences and contact"
  },
+ "documents": {
+  "spec": "Overview",
+  "spec/core": "Core",
+  "spec/presentation": "Presentation",
+  "spec/canonical": "Canonical writing",
+  "spec/choices": "Choices",
+  "spec/conformance": "Conformance tests",
+  "spec/schema": "JSON Schema",
+  "spec/formal": "Formal model"
+ },
+ "document list": "Documents",
  "menu": "Pages",
  "chapters": "Contents",
  "on this page": "On this page",

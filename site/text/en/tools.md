@@ -109,7 +109,7 @@ $ python3 spec/tests/run.py --check "$P check"
 {{output check}}
 ```
 
-The files are in the submodule `spec`; `git submodule update --init` fetches it. Other options test a reader, a renderer or a writer.
+The files are in the submodule `spec`; `git submodule update --init` fetches it. Other options test what a program reads, the values of the presentation rules it derives, and what it writes.
 
 ## In a program
 

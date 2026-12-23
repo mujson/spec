@@ -7,7 +7,7 @@
 
 [![Format version: 0, draft](https://img.shields.io/badge/format-version_0_(draft)-8e2a2a)](spec/core.md#41-top-level-fields)
 [![Check](https://github.com/mujson/spec/actions/workflows/check.yml/badge.svg)](https://github.com/mujson/spec/actions/workflows/check.yml)
-[![Conformance tests](https://img.shields.io/badge/conformance_tests-819-555)](tests/README.md)
+[![Conformance tests](https://img.shields.io/badge/conformance_tests-828-555)](tests/README.md)
 [![Specification: CC BY 4.0](https://img.shields.io/badge/specification-CC_BY_4.0-555)](#licences)
 [![Tests and schema: CC0](https://img.shields.io/badge/tests_and_schema-CC0-555)](#licences)
 
@@ -87,7 +87,7 @@ Version 1 comes when a second implementation has confirmed the presentation rule
 | [tests](tests/README.md) | Conformance tests for programs in any language, and `run.py`, which runs them. |
 | [schema](schema/README.md) | A JSON Schema, for completion in editors and as a list of all fields for programs. |
 | [site](site/README.md) | The website, [mujson.org](https://mujson.org), built from the files here. |
-| [formal](formal/README.md) | The rules on repeats and jumps in Lean, with proofs that every accepted score has one play order. |
+| [formal](formal/README.md) | The rules on repeats and jumps in Lean, with proofs that every accepted score has exactly one play order for each reading (the player decides the rounds of a `live` repeat). |
 
 To write a reader, begin with [core.md](spec/core.md) and test it with the directories `content` and `refuse` of the tests.
 

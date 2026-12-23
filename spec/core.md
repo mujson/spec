@@ -137,7 +137,7 @@ Field names, values and JSON text are written in `code`. `parts[]` denotes the e
 These terms are used from the start:
 
 - A **head** is one notehead of a note or chord. Its **key** is the MIDI number of its pitch.
-- A **written value** is a note value such as quarter or eighth together with its dots. The **quarter note** is the unit of musical time.
+- A **written value** is a note value such as quarter or eighth, without its dots. The **quarter note** is the unit of musical time.
 - An **item** is a note, rest, chord, tuplet or space in a voice. Grace notes are attached to an item, their **host**: **before-graces** (field `graces`) and **tail graces** (field `tail_graces`). A **main item** is an item that is not a grace ([Section 7](#7-notes-chords-tuplets-and-spaces)).
 - A **cue** head is printed small and silent; every other note head is a **sounding** head.
 - The music is played in **visits** to measures. A **pass** is one round of a repeat. A **reading** is one way through the score; the **printed reading** is the one without any choice of the player ([Section 11](#11-routes), [Section 12](#12-choice-points)).
@@ -166,7 +166,7 @@ A content reader:
 
 A content reader MAY ignore:
 
-- the object `appearance`, except that [Section 3.1](#31-json) and the rule for strings in [Section 3.4](#34-scalars) hold in it. Its records have no names. Appearance never changes the performance: which notes sound, when, in which order and with which words does not depend on it;
+- the object `appearance`, except for what holds in the whole file: the encoding and syntax of JSON, unique keys and no `null` ([Section 3.1](#31-json)), and the characters of strings ([Section 3.4](#34-scalars)). It need not look for unknown fields there. Its records have no names. Appearance never changes the performance: which notes sound, when, in which order and with which words does not depend on it;
 - every rule of [presentation.md](presentation.md): written and displayed pitch, keys and clefs in force, stems, beams, accidental signs, sides, stacking, brackets and similar. Pitch is stored as concert pitch, so no content rule needs a written pitch, a key signature, a clef or a transposition;
 - every rule of [canonical.md](canonical.md). The writings a reader must accept are stated here;
 - every rule of [choices.md](choices.md). A content reader reads each choice point at its default ([Section 12](#12-choice-points)). It checks the records that declare choices as this document describes them, and need not evaluate them.
@@ -177,7 +177,7 @@ A program that writes a file back MUST keep what it ignored, `appearance` includ
 
 A file is a valid score only when it keeps the rules of all parts of the specification. Deciding this is the task of a checker and is not split into levels: it may read any rule and any appearance field. A content reader gives the right content for every valid score. It does not find these errors, and so it may read a file that a checker refuses:
 
-- anything wrong inside `appearance`; a span written twice ([presentation, Section 6.3](presentation.md#63-spans)); and music that cannot be printed, for example a pitched note under a percussion clef ([presentation.md](presentation.md));
+- anything else wrong inside `appearance`; a span written twice ([presentation, Section 6.3](presentation.md#63-spans)); and music that cannot be printed, for example a pitched note under a percussion clef ([presentation.md](presentation.md));
 - an error that shows only in another reading than the default one, and a rule on where alternatives may stand ([choices.md](choices.md));
 - texts longer than the size limit and numbers in a refused spelling ([canonical.md](canonical.md)).
 
@@ -246,7 +246,7 @@ Handles that a program gives to unnamed records MUST NOT be written into a score
 - A **boolean** is `true` or `false`.
 - An **enumeration** is a string from the listed vocabulary.
 - A number inside a string, such as `"3/4"` or `"C4"`, is written in ASCII decimal digits. It has a sign only where its syntax says so. Leading zeros are accepted, except where a rule excludes them.
-- A **string** is a JSON string. Every string in a file MUST be valid as XML character data. A field called *printed text* uses the syntax of [Section 3.10](#310-printed-text).
+- A **string** is a JSON string. Every string in a file MUST consist of characters that XML 1.0 allows (its production `Char`), after the escapes of JSON are resolved; `&` and `<` are ordinary characters. A field called *printed text* uses the syntax of [Section 3.10](#310-printed-text).
 
 ### 3.5 Musical time
 
@@ -325,8 +325,8 @@ The **written position** puts every written object in one order. Two objects are
 2. the cut within the measure (`end` is the length of the measure);
 3. the phase at the cut:
    1. *left*: the ends of main notes (`n@end`) and tail graces;
-   2. *at*: the cut itself: directions, context rows without `at`, barlines, route cuts, and span starts and ends written as global cuts;
-   3. *after the barline*: a context row at `at: "0"`;
+   2. *at*: the cut itself: directions, barlines, route cuts and, unless named below, context rows and span starts and ends written as global cuts;
+   3. *after the barline*: a clef at `at: "0"`, unless marked `after_graces: true`;
    4. *before-graces*;
    5. *after graces*: clefs, octave line starts and pedal presses marked `after_graces: true`;
    6. *main*: the attacks of main items;
@@ -361,13 +361,13 @@ A printed text is what the JSON string holds after unescaping:
 | `\*`, `$$`, `\\` | A literal asterisk, dollar sign and backslash. `$$` is recognised first, so `$${auto}` prints the literal text `${auto}`. Any other use of `\` or `$` MUST be refused. |
 
 - Where a text is omitted, the default text of the object is printed; an object without a default prints nothing.
-- A printed text MAY contain any character allowed in XML 1.0 character data, including tab and line feed. CR LF and CR are read as LF.
+- A printed text MAY contain any character that XML 1.0 allows ([Section 3.4](#34-scalars)), including tab and line feed. CR LF and CR are read as LF.
 - White space (space, no-break space, tab, line break and every other character with the Unicode property White_Space) is dropped at the start and end of the text. At the edge of an emphasised run, it is outside the emphasis, unless the runs on both sides have the same emphasis. A run of white space alone carries no emphasis.
 - A text with only white space or characters without ink MUST be refused. It does not stand for `""`. The characters without ink are U+00AD, U+034F, U+061C, U+115F–1160, U+17B4–17B5, U+180B–180F, U+200B–200F, U+202A–202E, U+2060–206F, U+2800, U+3164, U+FE00–FE0F, U+FEFF, U+FFA0, U+FFF9–FFFB, U+1BCA0–1BCA3, U+1D173–1D17A and U+E0000–E0FFF.
 - Characters of the Unicode private use areas MUST be written as glyph names.
 - Glyph names consist of ASCII letters and digits and MAY begin with a digit. The registry is the file `smufl-names.txt` next to this document, one name and its code point per line: every name of the SMuFL glyph-name registry (at the commit named in that file), and the route-sign alternates `segnoJapanese`, `segnoSerpent1`, `segnoSerpent2`, `codaJapanese` and `codaSquare` of Bravura 1.482.
 
-A **plain string** is printed without markup. It is XML character data without private-use characters, white space at both ends is dropped, CR LF and CR are read as LF, and it MUST NOT be empty or hold only white space and characters without ink.
+A **plain string** is printed without markup. It holds the characters of [Section 3.4](#34-scalars) except those for private use, white space at both ends is dropped, CR LF and CR are read as LF, and it MUST NOT be empty or hold only white space and characters without ink.
 
 **Which fields hold text.** *Empty* says what `""` means. *`${auto}`* gives the default text it inserts, or says that the placeholder is refused; a text of only `${auto}` means the omitted text unless the table says otherwise. The texts in `appearance` are listed in [presentation, Section 2.3](presentation.md#23-texts).
 
@@ -417,7 +417,7 @@ Single values have these limits. They are rules of the format; a value beyond th
 | string in `metadata` | 4 MiB of UTF-8 |
 | time signature | 16 numerators; 1,024 units of its finest denominator |
 | tuplet | ratio numbers from 1 to 64; 64 items per level; 4 levels |
-| written value | 8 dots; 2 dots for a metronome beat |
+| dots of a written value | 8; 2 for a metronome beat |
 | figured bass | 1 to 64 figures |
 
 ---
@@ -583,7 +583,7 @@ A `merge` or `choice` ossia shares the key and time signatures of its host and t
 
 The notes of an ossia that is not played remain content of the page, but lyrics on them are not sung ([Section 13.4](#134-what-is-sung)).
 
-**Range.** An ossia has one range (rule `ossia_range`): from the start of the first note, chord or rest on any member staff to the end of the last. An ossia without one MUST be refused. Empty beats and measures inside the range belong to it.
+**Range.** An ossia has one range (rule `ossia_range`): from the earliest start to the latest end of the notes, chords and rests on its member staves. An ossia without one MUST be refused. Empty beats and measures inside the range belong to it.
 
 **What an ossia may hold.** An ossia is a passage of notes, not a second score. The table lists what MUST be refused; graces are judged by their own heads and the attack of their host. *In the range* means that the attack or cut lies from the start of the range (included) to its end (excluded), compared as moments. The *replaced* voices of a choice are its main voices.
 
@@ -651,7 +651,7 @@ Alternating time signatures, denominators that are not powers of two and a chang
 
 ### 6.3 Measure numbers
 
-Measures are counted from 1. The rules `measure_count` and `measure_number` ([Section 14.2](#142-the-content-rules)) give the number of each measure. A short measure aligned `right` is not counted and shows the number of the measure before it, so an opening pickup is measure 0. Numbers are only labels: positions in a file use measure names, never numbers.
+Measures are counted from 1. The rules `measure_count` and `measure_number` ([Section 14.2](#142-the-content-rules)) give the number of each measure. Without `number_from`, a measure that is not counted, by default a short measure aligned `right`, has the number of the measure before it, so an opening pickup is by default measure 0. Numbers are only labels: positions in a file use measure names, never numbers.
 
 ### 6.4 Barlines
 
@@ -702,7 +702,7 @@ There MUST NOT be two barlines with the same cut and scope.
 
 **Which row holds.** A row holds from its cut until the next row for the same target. The key of a staff is that of the latest key row that covers the staff, whether for the staff, its part or the whole score; among rows at the same cut, the staff wins over the part, and the part over the whole score. Before the first key row the key has no accidentals; before the first transposition row the interval is `"+P1"`. A score without clefs is allowed. How keys, clefs and labels are printed is defined in [presentation, Section 5.1](presentation.md#51-printing-clefs-keys-and-labels) and is not needed for reading.
 
-**Transposition.** `transpose` is the interval from written to concert pitch: a sign `+` or `-`, a quality (`P`, `M`, `m`, or a run of at most 120 `A` or `d`) and a degree from 1 to 71, for example `"-M2"` for a B flat clarinet. Perfect qualities apply to unisons, fourths and fifths and their compounds; major and minor to the others. `"+P1"` (or `"-P1"`) ends a transposition. `key_signature` is `derived` (fixed default) or `none`: with `none`, the part is written without a key signature and with accidentals note by note, and key rows give only the concert key. A later transposition row MUST state `none` again.
+**Transposition.** `transpose` is the interval from written to concert pitch: a sign `+` or `-`, a quality (`P`, `M`, `m`, or a run of at most 120 `A` or `d`) and a degree from 1 to 71, for example `"-M2"` for a B flat clarinet. Perfect qualities apply to unisons, fourths and fifths and their compounds; major and minor to the others. `"+P1"` (or `"-P1"`) ends a transposition. `key_signature` is `derived` (fixed default) or `none`: with `none`, the part is written without a key signature and with accidentals note by note, and key rows give only the concert key. `none` holds only while its row is in force: a later transposition row that omits it is `derived` again.
 
 ### 6.6 Signs after grace notes
 
@@ -731,7 +731,7 @@ Written values are the strings `maxima`, `long`, `breve`, `1`, `2`, `4`, `8`, `1
 
 The onset of an item is the sum of the durations before it in its voice and measure (rule `position`). Its **duration** (rule `duration`) is
 
-> written value in quarter notes × (2 − 2<sup>−d</sup>) for *d* dots × `normal/actual` of every enclosing tuplet × `1/2` when the item is one of the two members of a measured tremolo ([Section 10.5](#105-measured-tremolos)).
+> value of `type` in quarter notes × (2 − 2<sup>−d</sup>) for *d* dots × `normal/actual` of every enclosing tuplet × `1/2` when the item is one of the two members of a measured tremolo ([Section 10.5](#105-measured-tremolos)).
 
 A whole-measure rest has the length of the measure. A space has its own length × the ratios of the enclosing tuplets. A grace has no duration. Find the members of all two-note tremolos by their names before computing any duration.
 
@@ -782,7 +782,7 @@ A tuplet is <!-- shape: Tuplet -->`{tuplet, items}`: the ratio `"actual:normal"`
 
 - The size limits are in [Section 3.12](#312-size-limits). Tuplets may be nested. A tuplet lies within one measure.
 - The ratio is kept as written: `6:4` is not `3:2`.
-- The items MUST fill the tuplet: their written durations add up to `actual` × one written value with 0 to 8 dots. In this sum a nested tuplet counts with the duration it occupies (its own sum × its `normal/actual`), and a space with its written length.
+- The items MUST fill the tuplet: their durations before the scaling of this tuplet, dots included, add up to `actual` × one written value with 0 to 8 dots. In this sum a nested tuplet counts with the duration it occupies (its own sum × its `normal/actual`), and a space with its written length.
 - A tuplet of spaces only MUST be refused, at any depth.
 
 **Cross-staff tuplets.** A tuplet whose notes and rests, at any depth, stand on more than one staff MUST use exactly two adjacent ordinary staves of its part. It may hold notes, chords, rests and spaces, but no unpitched note, and each chord MUST be on one staff.
@@ -994,7 +994,7 @@ An instance *a* of `from` connects to an instance *b* of `to` when the attack of
 2. *Shared boundary:* *a* ends exactly at the attack of *b*.
 3. *Bridged gap:* *a* ends before the attack of *b*, and the sounding pitched items of the voice of `from` that are selected cover the time between them without a gap. This holds only within one stretch of the reading: across a jump, a repeat return or an ending skip, a tie joins only at the shared boundary.
 
-In the cases 2 and 3 the key must also be free: no rest of the voice of `from` and no other attack of the same key in the part may lie strictly between the end of *a* and the attack of *b*, in the order that [Section 10.3](#103-slurs-and-lines-between-notes) gives to events at one moment. An attack that is itself the second end of a connected tie does not count. So a grace can be tied to the note after it, and a rest or another voice's attack at the very moment of *b* breaks nothing. The instances *b* are taken in order of attack, and each connects to the latest *a* that qualifies. Where a tie does not connect, its heads sound on their own.
+In the cases 2 and 3 the key must also be free: no rest of the voice of `from` and no other attack of the same key in the part may lie strictly between the end of *a* and the attack of *b*, in the order that [Section 10.3](#103-slurs-and-lines-between-notes) gives to events at one moment. An attack that is itself the second end of a connected tie does not count. So a grace can be tied to the note after it, and a rest or another voice's attack that is not before *b* in this order breaks nothing. The instances *b* are taken in order of attack, and each connects to the latest *a* that qualifies. Where a tie does not connect, its heads sound on their own.
 
 **Example** ([ties.mujson](examples/ties.mujson)). In 2/4, *a*, *b* and *d* are half notes and *c* is a quarter note, all C4, with ties *a–b*, *b–c* and *b–d*. The repeat m1–m4 has the endings m3 and m4.
 
@@ -1017,12 +1017,12 @@ These ends are compared by their musical moment. At one moment they follow in th
 
 ### 10.4 Arpeggios
 
-An arpeggio runs through all heads of the part between `bottom` and `top`, also on several staves.
+An arpeggio runs through all pitched heads of the part between `bottom` and `top`, also on several staves.
 
-- `bottom` and `top` are required heads of the same part at the same cut: both main heads, or both graces at the same place in the same kind of list (`graces` or `tail_graces`) of their hosts: `graces` are counted back from the host, `tail_graces` forward. One head MAY be both.
-- The **members** are the heads of the part at that cut that stand there in the same way (main heads, or graces at the same place in the same kind of list), from `bottom` to `top` inclusive, counted from the bottom up, on the staves from that of `bottom` to that of `top`. No ossia staff lies between two ordinary staves. A lower staff (later in declaration order) is lower; on one staff, a lower step (octave and letter, without alteration) is lower. Every head on the staff and step of an end is a member. Of two heads on the same staff and step, the one earlier in written position is the lower.
+- `bottom` and `top` are required pitched heads of the same part at the same cut: both main heads, or both graces at the same place in the same kind of list (`graces` or `tail_graces`) of their hosts: `graces` are counted back from the host, `tail_graces` forward. One head MAY be both.
+- The **members** are the pitched heads of the part at that cut that stand there in the same way (main heads, or graces at the same place in the same kind of list), from `bottom` to `top` inclusive, counted from the bottom up, on the staves from that of `bottom` to that of `top`. No ossia staff lies between two ordinary staves. A lower staff (later in declaration order) is lower; on one staff, a lower step (octave and letter, without alteration) is lower. Every head on the staff and step of an end is a member. Of two heads on the same staff and step, the one earlier in written position is the lower.
 - When `bottom` is above `top`, the ends are read in the other order.
-- No head may be a member of two brackets of these two kinds; such an overlap MUST be refused.
+- No head may be a member of two spans of the kinds arpeggio and non-arpeggiate bracket; such an overlap MUST be refused.
 
 ### 10.5 Measured tremolos
 
@@ -1030,8 +1030,8 @@ A tremolo with `from` only repeats one note or chord. With `to`, two notes or ch
 
 - `from` and `to` name the representative heads of main items without cue heads. An item MUST NOT be a member of two tremolos. `from` MAY be an unpitched note when there is no `to`.
 - `slashes` is an integer from 1 to 8.
-- **Strokes.** The number of strokes is *N* = written value of `from` in quarter notes × (2 − 2<sup>−d</sup>) for *d* dots × 2<sup>slashes + b</sup>, where *b* is the number of beams of the written value (0 for a quarter and longer, 1 for an eighth, 2 for a sixteenth and so on). *N* MUST be an integer of at least 2. The duration of the tremolo is that of `from`, plus that of `to` when written; each stroke lasts this duration divided by *N*.
-- **Two notes.** The two items MUST be in the same voice and adjacent (`to` begins where `from` ends, also across a barline), with the same written value and dots, the same scaling by the tuplets around them (`3:2` and `6:4` are equal here) and equal durations, and neither MAY have `times`. Each has half of its written duration ([Section 7.1](#71-items-and-durations)), so that both together fill one written value. A tuplet around them counts these halved durations.
+- **Strokes.** The number of strokes is *N* = value of the `type` of `from` in quarter notes × (2 − 2<sup>−d</sup>) for *d* dots × 2<sup>slashes + b</sup>, where *b* is the number of beams of the written value (0 for a quarter and longer, 1 for an eighth, 2 for a sixteenth and so on). *N* MUST be an integer of at least 2. The duration of the tremolo is that of `from`, plus that of `to` when written; each stroke lasts this duration divided by *N*.
+- **Two notes.** The two items MUST be in the same voice and adjacent (`to` begins where `from` ends, also across a barline), with the same written value and dots, the same scaling by the tuplets around them (`3:2` and `6:4` are equal here) and equal durations, and neither MAY have `times`. Each has half of the duration it would have outside the tremolo ([Section 7.1](#71-items-and-durations)), so that both together take that duration once. A tuplet around them counts these halved durations.
 
 ### 10.6 Pedals
 
@@ -1101,7 +1101,7 @@ A score without any of these records may still have a repeat, derived from its l
 | `id` | name | Absent if omitted | Needed when other files choose for the repeat. |
 | `measures` | `R` | Required | The whole region of the repeat, with its endings. |
 | `signs` | array of names | Fixed default `[]`; required and non-empty for an optional or open repeat | Names of text directions or position lines that tell the player about the choice. They change nothing in the reading. |
-| `rounds` | integer or string | Fixed default `2` without endings; necessary value with endings | How often the region is played: a positive integer. With endings it is the highest ending number (rule `repeat_rounds`). `"optional"` and `"open"` make the repeat a choice point ([Section 12](#12-choice-points)): an **optional** or an **open** repeat. Every other repeat is a **fixed** repeat. |
+| `rounds` | integer or string | Fixed default `2` without endings; with endings, a number is a necessary value | How often the region is played: a positive integer. With endings it is the highest ending number (rule `repeat_rounds`). `"optional"` and `"open"`, with or without endings, make the repeat a choice point ([Section 12](#12-choice-points)): an **optional** or an **open** repeat. Every other repeat is a **fixed** repeat. |
 | `endings` | array | Fixed default `[]` | The endings, below. Their order in the list has no meaning. |
 
 An **ending** is a passage played only on some passes, <!-- shape: CountedEnding -->`{measures, text?, times}`. `measures` is the range under the bracket, `times` the passes on which it is taken. The default of `text` is the pass numbers in ascending order, each followed by a full stop, joined by a comma and a space: `1., 3.`.
@@ -1193,7 +1193,7 @@ A complete visit is the next visit of the reading, and `visit` becomes none.
 
 A jump, a repeat return and an ending skip are the **route transitions**. A **stretch** of a reading is a run of consecutive visits with no route transition between them.
 
-**One play order.** At every cut exactly one step applies, and every traversal ends: each jump fires only on the finitely many arrivals in its `times`, and between two jumps each repeat returns a finite number of times. So every accepted file has exactly one play order; a machine-checked proof accompanies this specification.
+**One play order.** At every cut exactly one step applies, and every traversal ends: each jump fires only on the finitely many arrivals in its `times`, and between two jumps each repeat returns a finite number of times. So every accepted file has exactly one play order for each reading, once the player has decided the rounds of a repeat read `live` ([choices, Section 5](choices.md#5-the-play-order-guarantee)); a machine-checked proof accompanies this specification.
 
 ### 11.5 Visits and what they play
 
@@ -1211,11 +1211,11 @@ A **visit** is a part `[from, to]` of one measure, of positive length, that is p
 
 A visit **selects** a record when it reaches the anchor of the record and the `times` of the record contains the pass of the visit in the repeat counted ([Section 3.8](#38-pass-lists)). For notes, chords, rests and graces, the voice must also be played in the reading ([Section 5.3](#53-ossia)). A grace is selected when the visit reaches the grace itself and the passes of its host are met; so a tail grace of a rest that crosses the cut of a jump may be played without the rest. Jumps are not selected by visits; they are settled by the arrivals at their cut, also where no visit begins or ends.
 
-The rule `pass_set_times` only writes out what an omitted `times` stands for: the passes, in the repeat counted, of all visits of the printed reading that reach the anchor, whether or not the voice is played.
+The rule `pass_set_times` lists the passes, in the repeat counted, on which the printed reading reaches the anchor, whether or not the voice is played. The list selects nothing: in every reading, a record without `times` counts on every pass.
 
 **Example:** [passes.mujson](examples/passes.mujson), an open repeat and nested repeats, with `times` and `of`.
 
-**What sounds.** On each visit the selected sounding heads sound, for their durations or to the end of the visit, and joined by ties ([Section 10.2](#102-ties)); graces sound without a duration of their own. When several heads of one part with the same key sound at the same moment, there is one sound; it belongs to the head first in written position.
+**What sounds.** On each visit the selected sounding heads sound, for their durations or to the end of the visit, and joined by ties ([Section 10.2](#102-ties)); graces sound without a duration of their own. When several heads of one part with the same key are struck at the same moment and at the same place in the order of [Section 10.3](#103-slurs-and-lines-between-notes), there is one sound; it belongs to the head first in written position.
 
 ---
 
@@ -1313,7 +1313,7 @@ A syllable is **sung** on a visit when the pass of the visit, in the repeat coun
 
 - a rest, a gap or space, an unpitched note, or an item with only silent cue heads (when the syllable itself stands on one, it has no extender);
 - an item whose attack is at or after the next syllable of the same line, in any voice;
-- an item whose attack is at or after the next syllable in the same voice of another line of the group that has a pass in common. Pass numbers are compared as they are, also when they count different repeats; *every pass* has one in common with any list.
+- an item whose attack is at or after the next syllable, in the same voice and of another line of the group, whose passes have one in common with those of this syllable. Pass numbers are compared as they are, also when they count different repeats; *every pass* has one in common with any list.
 
 *Next* means the first at a later moment. The extender ends at the end of the last item reached, which may be the syllable's own. In a reading it is held through the same items, but ends earlier at the first route transition and before the first item that is not selected.
 
@@ -1374,7 +1374,7 @@ A content reader needs exactly these 18 rules. *Reads* names the rules whose res
 | `ossia_main_voices` | the voices an ossia choice replaces (`main_voices`) | All ordinary voices whose home staff is one of its hosts. | — |
 | `pass_set_of` | the repeat whose passes a record counts (`of`) | [Section 3.8](#38-pass-lists) | `strophic_repeat`, `position`, `measure_duration` |
 | `pass_set_times` | the passes of a note, chord, rest, direction, hairpin or omission (`times`) | [Section 11.5](#115-visits-and-what-they-play) | `pass_set_of`, `route_play_order`, `position` |
-| `lyric_round` | the passes of a syllable in a line without `times` (`times`) | [Section 13.3](#133-passes-of-lines). *Every pass* stands for the passes, in the place, of the visits that reach the note. | `strophic_repeat`, `route_play_order`, `position` |
+| `lyric_round` | the passes of a syllable in a line without `times` (`times`) | [Section 13.3](#133-passes-of-lines). For *every pass* it lists the passes, in the place, on which the printed reading reaches the note. | `strophic_repeat`, `route_play_order`, `position` |
 | `lyric_extender_end` | the written end of an extender | [Section 13.4](#134-what-is-sung) | `position`, `duration`, `lyric_round` |
 | `strophic_repeat` | the repeat of a score without routes | [Section 13.5](#135-strophic-repeat) | `position`, `duration` |
 | `route_play_order` | the play order of the score | [Section 11.4](#114-the-traversal), over the written or strophic repeats | `repeat_rounds`, `repeat_returns`, `strophic_repeat`, `measure_duration` |
@@ -1405,7 +1405,7 @@ Notation that this version does not support is named where it would be written, 
 | Visit | A part of a measure that is played without leaving it ([Section 11.5](#115-visits-and-what-they-play)). |
 | Written position | The order of all written objects ([Section 3.9.2](#392-written-position)). |
 
-The kinds of presence (required, fixed default, relative default, necessary value) are defined in [Section 3.2](#32-values-that-are-left-out).
+The kinds of presence (required, fixed default, relative default, absent if omitted, necessary value) are defined in [Section 3.2](#32-values-that-are-left-out).
 
 ## Appendix B. A complete example
 

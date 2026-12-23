@@ -15,9 +15,14 @@ def simple(site, lang, path, name, kind="plain"):
     page = Page(site, lang, path, source.split("\n", 1)[0].removeprefix("# "), "")
     text = Text(page, anchors=anchors)
     if name == "licences":
-        source = source.replace("{{repository licences}}", text.block("repository licences"))
-        source = re.sub(r"\]\((?!https?:|site:)([^)#]+)\)(?=[^\n]*\|)", lambda m: f"]({GITHUB}/spec/{'tree' if m[1].endswith('/') else 'blob'}/main/{m[1]})", source)
+        rows = re.sub(r"\]\((?!https?:)([^)#]+)\)", lambda m: f"]({GITHUB}/spec/{'tree' if m[1].endswith('/') else 'blob'}/main/{m[1]})", text.block("repository licences"))
+        source = source.replace("{{repository licences}}", rows)
+        if missing := set(re.findall(r"\]\(([^)]+)\)", rows)) - set(re.findall(r"\]\(([^)]+)\)", source)):
+            raise SystemExit(f"{lang}/licences.md has not all licences of the repository: {sorted(missing)}")
     if name == "tools":
+        blocks = [re.findall(r"(?ms)^```.*?^```$", words) for words in (source, site.text("en", "tools.md"))]
+        if blocks[0] != blocks[1]:
+            raise SystemExit(f"{lang}/tools.md has not the blocks of code of the English text")
         source = tools_blocks(source, text)
     html, headings = body_of(text, source)
     page.description = describe(html)

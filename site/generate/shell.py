@@ -51,8 +51,6 @@ class Page:
         path, mark, anchor = target.partition("#")
         path = "" if path == "home" else path
         if (lang, path) not in self.site.known:
-            lang = "en"
-        if (lang, path) not in self.site.known:
             raise SystemExit(f"{self.lang}/{self.path}: a link to {target}, which is not a page")
         return self.relative("/".join(part for part in ("" if lang == "en" else lang, path) if part) + ("/" if path or lang != "en" else "") + mark + anchor)
 
@@ -78,9 +76,8 @@ class Page:
         words, site = self.words, self.site
         home = self.link("home")
         draft = escape(words["draft"].format(version=site.version))
-        note = f' {words["english only"]}' if words["english only"] else ""
         others = "".join(f'<link rel="alternate" hreflang="{lang}" href="{ADDRESS}/{Page(site, lang, self.path, "", "").address}">'
-                         for lang in ("en", "zh") if (lang, self.path) in site.known and ("zh", self.path) in site.known)
+                         for lang in LANGUAGES)
         icon = self.relative("assets/" + ICON)
         part = self.path.split("/")[0]
         title = " – ".join([self.title, *([words["pages"][part]] if "/" in self.path else []), *(["MuJSON"] if "MuJSON" not in self.title else [])])
@@ -101,7 +98,7 @@ class Page:
 <script src="{self.relative("assets/site.js")}" defer></script>
 </head>
 <body class="{kind}">
-<header><a class="logo" href="{home}" aria-label="MuJSON">{site.logo}</a>{self.menu()}<p class="draft"><a href="{self.link("spec/core#41-top-level-fields")}">{draft}</a>{note}</p></header>
+<header><a class="logo" href="{home}" aria-label="MuJSON">{site.logo}</a>{self.menu()}<p class="draft"><a href="{self.link("spec/core#41-top-level-fields")}">{draft}</a></p></header>
 {body}
 <footer><a href="{self.link("licences")}">{words["pages"]["licences"]}</a><a href="{GITHUB}">github.com/mujson</a></footer>
 </body>

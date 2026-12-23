@@ -19,7 +19,7 @@
 |  | MuJSON | MusicXML | MNX |
 | --- | --- | --- | --- |
 | 和弦 | 一条记录，时值写一次，里面列出各个音 | [每个音一个 `note`](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/chord/)，第二个起加 `chord`，时值各写一次 | [一个 `event`](https://mnx.formats.music/docs/mnx-reference/objects/event/)，时值写一次，里面列出各个音 |
-| 音在哪行谱上 | 声部声明一次，其中的音都跟随；换到别的谱行的音单独写 | [每个音写 `staff`](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/staff/)（乐器多于一行谱时） | [每小节的每个声部写一次 `staff`](https://mnx.formats.music/docs/mnx-reference/objects/sequence/) |
+| 音在哪行谱上 | 声部声明一次，其中的音都跟随；换到别的谱表的音单独写 | [每个音写 `staff`](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/staff/)（乐器多于一行谱时） | [每小节的每个声部写一次 `staff`](https://mnx.formats.music/docs/mnx-reference/objects/sequence/) |
 | 从右手转到左手 | 两个声部各有自己的列表 | [用 `backup` 退回小节开头](https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/backup/) | 两个声部各有自己的 `sequence` |
 
 ## voices | 两个声部 | 同一行谱上的两个声部，下方声部半音下行

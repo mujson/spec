@@ -36,7 +36,7 @@ class Markdown:
 
     def __init__(self, link, directive=None, span=None, row=None, anchors=None):
         self.link, self.directive, self.span, self.row = link, directive, span, row
-        self.anchors = list(anchors) if anchors else None  # those of the English text, for a translation
+        self.anchors = list(anchors) if anchors else None  # those of the English text below its title, for a translation
         self.seen = {}
         self.headings = []  # (level, anchor, HTML)
 
@@ -76,7 +76,7 @@ class Markdown:
         return "\n".join(self.blocks(re.sub(r"(?m)^<!--.*?-->\n|<!--.*?-->", "", text).split("\n")))
 
     def heading(self, level, text):
-        if self.anchors is not None and level == 2:
+        if self.anchors is not None and level > 1:
             name = self.anchors.pop(0)
         else:
             name = anchor(text)

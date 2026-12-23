@@ -61,7 +61,7 @@ A schema looks at one record at a time. It checks the fields, types, words, rang
 - **Repeats, jumps and choices:** the shape and order of repeats and endings, what is reached and played in the readings, everything about where a choice may stand.
 - **Lyrics:** the order of the syllables, their notes, and who sings what at one moment.
 - **Appearance:** that a row fits the object it names: flags, stems, glyphs, entries, ranks and sides.
-- **Inside strings:** that emphasis is closed and well nested, that a glyph name exists, the lengths of texts, a chord symbol that can be read in two ways or changes a degree twice, a repeated part of a language tag.
+- **Inside strings:** that emphasis is closed and well nested, that a glyph name exists, the lengths of texts, a chord symbol that can be read in two ways, writes one modification twice, or omits a degree that it also adds or alters, a repeated part of a language tag.
 - **Tempo:** that a `bpm` with a fraction is the shortest decimal of its value.
 
 The schema also says nothing about whether an accepted file is canonical, or about a likely mistake in the music.

@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: python3 .github/check_links.py
+      - run: python3 .github/check_translation.py
       - run: python3 schema/coverage.py
       - run: python3 schema/test_validate.py
 
