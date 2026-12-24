@@ -1,19 +1,19 @@
-# 例子
+# 示例
 
-下面是几首完整的艺术歌曲，取自 OpenScore Lieder（以 CC0 发布，可以自由使用）。每首都是用 [mujson-import](site:tools#import-musicxml) 加上 [`--drop-derived`](site:tools#leave-out-what-the-rules-give) 从 MusicXML 转换的，没有手工修改。所以，只有与规则给出的不同时，符干和符杠才写在文件里。谱面按下方的文件画出。
+以下几首完整的艺术歌曲来自 OpenScore Lieder（以 CC0 发布，可自由使用），由 [mujson-import](site:tools#import-musicxml) 配合 [`--drop-derived`](site:tools#leave-out-what-the-rules-give) 从 MusicXML 转换而来，没有经过手工修改。因此，文件里只保留了与规则推导结果不同的符干和符杠。谱面根据下方的文件绘制。
 
-文件里的名字（如 `P1-n1`）是导入器按 MusicXML 的 Part 编号起的。音只有在别处要指向它时才有名字，例如歌词和连线。
+文件中的 `P1-n1` 之类的名字由导入器根据 MusicXML 的声部编号生成。只有被歌词、连线等引用的音符才有名字。
 
-{{song heidenroeslein 三段歌词写在同一组音下，反复记号。}}
+{{song heidenroeslein 同一旋律配三段歌词，带反复记号。}}
 
-{{song wiegenlied 两段歌词，钢琴的切分伴奏，反复记号。}}
+{{song wiegenlied 两段歌词，钢琴声部为切分节奏，带反复记号。}}
 
-{{song bitte 两段歌词，反复有两个结尾。}}
+{{song bitte 两段歌词，反复带有两个结尾（跳房子）。}}
 
-## 小例子
+## 小型示例
 
-规范里有 {{count spec examples}} 个小例子，每个都附有程序应当得出的值：
+规范附有 {{count spec examples}} 个小型示例，并列出了程序读取后应得到的值：
 
 {{spec examples}}
 
-[符合性测试](site:spec/conformance)里另有 {{count tests}} 个测试，包括应当被拒绝的文件。
+[符合性测试](site:spec/conformance)还包含 {{count tests}} 个用例，其中一部分是必须拒绝的文件。

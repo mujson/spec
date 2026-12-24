@@ -22,33 +22,36 @@
 | accept | 接受 |
 | address (of an appearance row) | 地址 |
 | canonical form, canonical | 规范写法 |
+| metadata | 元数据 |
 | capacity | 能力 |
+| capacity (of a beam portion) | 容量 |
 | checker | 检查器 |
 | conformance test | 符合性测试 |
-| content reader, presentation reader | 内容读取器、画谱读取器 |
-| content rule, presentation rule | 内容规则、画谱规则 |
+| content reader, presentation reader | 内容读取器、谱面读取器 |
+| content rule, presentation rule | 内容规则、谱面规则 |
 | derivation rule, derive | 推导规则、推导 |
 | finding | 提示 |
 | layout (of a page) | 排版 |
 | name (`id`) | 名字 |
 | policy | 规定 |
 | precedence | 优先次序 |
-| printed text, plain string | 印出文字、普通字符串 |
-| reader, writer | 读取器、写出器 |
+| printed text, plain string | 谱面文字、普通字符串 |
+| reader, writer | 读取器、写入器 |
 | record, row, table | 记录、行、表 |
 | reference implementation | 参考实现 |
 | rule set | 规则集 |
 | specification | 规范 |
 
-## 值是否写出
+## 必填和省略
 
 | English | 中文 |
 | --- | --- |
-| absent if omitted | 不写即没有 |
+| absent if omitted | 省略表示没有 |
 | fixed default | 固定默认值 |
-| necessary value | 必然值 |
+| necessary value | 既定值 |
 | relative default | 相对默认值 |
-| required | 必写 |
+| required | 必填 |
+| presence | 是否必填 |
 
 ## 时间和位置
 
@@ -70,8 +73,8 @@
 | scope | 作用范围 |
 | short, regular, long measure | 短小节、完整小节、长小节 |
 | time signature | 拍号 |
-| written position | 书写位置 |
-| written value | 书写时值 |
+| written position | 记谱位置 |
+| written value | 记谱时值 |
 
 ## Part、谱表和声部
 
@@ -88,6 +91,7 @@
 | ossia | 小谱 |
 | part | Part |
 | staff | 谱表 |
+| printed staff, written staff | 显示谱表、记谱谱表 |
 | system | 谱行 |
 | voice | 声部 |
 | voice rank (core 5.2) | 声部次序 |
@@ -99,41 +103,44 @@
 
 | English | 中文 |
 | --- | --- |
-| accidental | 升降号 |
-| alteration | 升降 |
+| accidental | 变音记号 |
+| alteration | 变音 |
 | arpeggio, non-arpeggiate bracket | 琶音、不分开弹的括线 |
 | articulation | 奏法 |
 | barline, interior barline | 小节线、小节内的小节线 |
 | brackets (of a text), enclosure | 括号、外框 |
 | chord, chord symbol | 和弦、和弦记号 |
 | clef, key signature | 谱号、调号 |
-| concert pitch, written pitch, displayed pitch | 实际音高、书写音高、印出的音高 |
-| courtesy accidental | 提示的升降号 |
-| cue note, cue head | 提示音、提示音头 |
+| concert pitch, written pitch, displayed pitch | 实际音高、记谱音高、显示音高 |
+| courtesy accidental | 提示性变音记号 |
+| cue note, cue head | 提示音、提示音符 |
 | direction | 指示 |
 | dynamic | 力度 |
 | fermata | 延长号 |
-| figured bass, figure | 数字低音、数字 |
+| figured bass, figure | 数字低音、条目 |
 | fingering | 指法 |
 | glissando, slide | 滑奏、滑音 |
 | grace note, before-grace, tail grace | 倚音、前倚音、后倚音 |
-| hairpin | 渐强渐弱 |
+| hairpin | 渐强渐弱线 |
 | hammer-on, pull-off | 击弦、勾弦 |
-| head, notehead | 音头、符头 |
+| head, notehead | 音符、符头 |
 | host (of a grace note) | 所属项 |
 | item, main item | 项、主项 |
 | key (MIDI) | 键号 |
 | mark | 记号 |
-| measured tremolo, stroke | 分拍震音、击 |
+| note (record) | 单音 |
+| measured tremolo, stroke | 有量震音、击 |
 | octave line, position line | 八度线、位置线 |
 | ornament | 装饰音 |
 | pedal | 踏板 |
+| pedal press, release, change | 踩下、松开、换踏板 |
 | rehearsal mark | 排练号 |
+| rest, whole-measure rest | 休止符、整小节休止符 |
 | representative head | 代表音 |
 | slur, tie | 连线、延音线 |
 | space | 空白 |
-| span | 有两端的记录 |
-| technical mark | 演奏方法 |
+| span | 起止记录 |
+| technical mark | 演奏技法 |
 | tempo | 速度 |
 | transposition | 移调 |
 | tuplet | 连音 |
@@ -147,13 +154,14 @@
 | choice point | 选择点 |
 | clash | 跳转冲突 |
 | ending, ending skip | 结尾、越过结尾 |
+| counted ending | 指定遍次的结尾 |
 | fixed, optional, open repeat | 固定的反复、可选的反复、次数不定的反复 |
 | jump, target | 跳转、跳转目标 |
 | navigation round | 跳回轮次 |
 | omission | 省略 |
 | optional cut | 可选的跳段 |
 | pass | 遍；它的编号：遍次 |
-| reading, printed reading, checked reading | 读法、印出的读法、受检读法 |
+| reading, printed reading, checked reading | 演奏方案、默认方案、受检方案 |
 | repeat | 反复 |
 | repeat return | 反复返回 |
 | return (of a jump) | 跳回 |
@@ -180,7 +188,7 @@
 | syllable | 音节 |
 | verse | 一段歌词 |
 
-## 画谱
+## 谱面
 
 | English | 中文 |
 | --- | --- |
@@ -191,6 +199,7 @@
 | curve, arc | 曲线、弧线 |
 | glyph | 字形 |
 | line type | 线型 |
+| style | 样式 |
 | partial beam, hook | 短符杠 |
 | hook (at the end of a line) | 端钩 |
 | part group | Part 组 |

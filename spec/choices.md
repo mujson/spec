@@ -88,7 +88,7 @@ An omission is a range or a list of heads ([core, Section 12.1](core.md#121-omis
 
 When heads of a chord remain after an omission, the marks, graces and lyrics of the chord are kept; a syllable is then sung on the lowest of them ([core, Section 13.4](core.md#134-what-is-sung)).
 
-**Omissions with passes.** An omission with `times` is selected on a visit as follows. Walking the visits of the reading in order, the omission becomes *active* on a visit containing the incoming side of its start ([core, Section 3.8](core.md#38-pass-lists)) whose pass is in `times`, and inactive on such a visit whose pass is not. It stays as it is across forward moves and ending skips, and becomes inactive after a jump or a repeat return. It omits its heads on the visits on which it is active.
+**Omissions with passes.** An omission with `times` is selected on a visit as follows. Walking the visits of the reading in order, the omission becomes *active* on a visit containing its start, taken at the right side of the cut ([core, Section 11.5](core.md#115-visits-and-what-they-play)), whose pass is in `times`, and inactive on such a visit whose pass is not. It stays as it is across forward moves and ending skips, and becomes inactive after a jump or a repeat return. It omits its heads on the visits on which it is active.
 
 ### 2.3 Signs
 
@@ -155,7 +155,7 @@ Content that no checked reading reaches is kept and printed. It is a finding *un
 - a direction or hairpin, and an omission, whose `times` contains such a pass;
 - a lyric line, when one of its syllables has a pass, written or by default pass *k*, on which no reading sings this syllable ([core, Section 13.4](core.md#134-what-is-sung)); that other syllables are sung on the pass does not help. Syllables in a `decoration` and syllables sung on every pass are not reported;
 - a jump whose `times` contains an arrival number on which it is taken in no reading, whether because the arrival does not occur or because an earlier jump at the same cut is taken on it;
-- an ossia choice, when no visit covers a part of a note, chord or rest of the ossia;
+- an ossia choice, when some note, chord or rest of the ossia lies in no visit, not even in part;
 - a sounding tie that is exempt because an end with `times` is selected in no reading ([Section 3.1](#31-ties)).
 
 A pass or arrival number that is written in the file is reached by a checked reading if any reading reaches it. Passes of an open repeat beyond every written number are not listed.

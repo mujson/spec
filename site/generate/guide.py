@@ -65,7 +65,7 @@ def guide(site, lang):
     intro = Text(page).convert(site.text(lang, "guide-intro.md"))
 
     def first_sentence(name):
-        text = re.match(words["chapter opening"] + r"(.*?[.。])(?= |$|[^`])", sources[name].split("\n\n")[1])[1]
+        text = re.match(words["chapter opening"] + r"(.*?(?:\.(?= |$)|。))", sources[name].split("\n\n")[1])[1]
         return Text(page).markdown.inline(text[0].upper() + text[1:])
 
     page.description = describe(intro)
