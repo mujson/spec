@@ -1,6 +1,6 @@
 # 示例
 
-以下几首完整的艺术歌曲来自 OpenScore Lieder（以 CC0 发布，可自由使用），由 [mujson-import](site:tools#import-musicxml) 配合 [`--drop-derived`](site:tools#leave-out-what-the-rules-give) 从 MusicXML 转换而来，没有经过手工修改。因此，文件里只保留了与规则推导结果不同的符干和符杠。谱面根据下方的文件绘制。
+以下几首完整的艺术歌曲来自 OpenScore Lieder（以 CC0 发布，可自由使用），由 [mujson-import](site:tools#import-musicxml) 配合 [`--drop-derived`](site:tools#leave-out-what-the-rules-give) 从 MusicXML 转换而来，没有经过手工修改。因此，文件里只保留了与规则推导结果不同的符干和符杠。谱面由 [Verovio](https://www.verovio.org/) 根据下方的文件绘制。
 
 文件中的 `P1-n1` 之类的名字由导入器根据 MusicXML 的声部编号生成。只有被歌词、连线等引用的音符才有名字。
 
