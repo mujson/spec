@@ -1,5 +1,5 @@
 checker, refuses: 515 of 515 pass
 checker, place of the breach: 515 of 515 pass
-checker, accepts: 984 of 984 pass
+checker, accepts: 985 of 985 pass
 checker, canonical or not: 312 of 312 pass
 checker, findings: 18 of 18 pass

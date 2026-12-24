@@ -20,8 +20,11 @@ $ cargo install --locked mujson-check mujson-import
 
 ```console
 $ mujson-import crates/mujson-import/examples/data/scale.musicxml -o scale.mujson
-info DEFAULTED_VOICE 7:3 Missing voice labels use voice 1.
-info DEFAULTED_STAFF 7:3 Missing staff labels or staff count use staff 1.
+info[DEFAULTED_VOICE]: Missing voice labels use voice 1.
+  --> crates/mujson-import/examples/data/scale.musicxml:7:3
+
+info[DEFAULTED_STAFF]: Missing staff labels or staff count use staff 1.
+  --> crates/mujson-import/examples/data/scale.musicxml:7:3
 ```
 
 其中的数字是源文件中的行号和列号。导入器不会猜测：如果源文件不是有效的 MusicXML，或包含 MuJSON 无法表示的内容，导入器会拒绝转换，并说明位置和原因。精确坐标、分页和播放数据不会导入。
@@ -35,11 +38,17 @@ $ mujson-check check scale.mujson
 canonical
 ```
 
-如果文件无效，会给出原因和位置，位置以 JSON Pointer 表示：
+如果文件无效，会列出其中的错误，并给出每个错误的行号、列号和 JSON Pointer：
 
 ```console
 $ mujson-check check crates/mujson-core/examples/data/refused.mujson
-error INVALID_ANCHOR_EVENT /music/spans/slur/0/from Name "n1" must identify a permitted record here
+error[INVALID_ANCHOR_EVENT]: No record has the name "n1". "from" must name a pitched note or a grace note.
+  --> crates/mujson-core/examples/data/refused.mujson:9:33 /music/spans/slur/0/from
+
+error[INVALID_ANCHOR_EVENT]: No record has the name "n2". "to" must name a pitched note or a grace note.
+  --> crates/mujson-core/examples/data/refused.mujson:9:45 /music/spans/slur/0/to
+
+2 errors
 $ echo $?
 2
 ```
@@ -48,9 +57,15 @@ $ echo $?
 
 ```console
 $ mujson-check check crates/mujson-core/examples/data/noncanonical.mujson
-info NONCANONICAL_INPUT field_order /music/measures/0/voices/v/0 measure=m1
-info NONCANONICAL_INPUT field_order 
-info NONCANONICAL_INPUT fixed_default /music/routes/repeat/0/rounds
+info[NONCANONICAL_INPUT field_order]: The fields of this record are not in the canonical order: "note", "type" and "dots". This is reported once for each kind of record.
+  --> crates/mujson-core/examples/data/noncanonical.mujson:7:52 /music/measures/0/voices/v/0
+
+info[NONCANONICAL_INPUT field_order]: The fields of this record are not in the canonical order: "format_version", "derivation_rules" and "music". This is reported once for each kind of record.
+  --> crates/mujson-core/examples/data/noncanonical.mujson:1:1
+
+info[NONCANONICAL_INPUT fixed_default]: "rounds" is 2, the value it has without being written. It can be left out.
+  --> crates/mujson-core/examples/data/noncanonical.mujson:10:64 /music/routes/repeat/0/rounds
+
 not canonical
 ```
 
@@ -84,8 +99,12 @@ MusicXML 文件通常会标明每一个符干和符杠，导入器会保留这�
 
 ```console
 $ mujson-import crates/mujson-import/examples/data/scale.musicxml --drop-derived -o short.mujson
-info DEFAULTED_VOICE 7:3 Missing voice labels use voice 1.
-info DEFAULTED_STAFF 7:3 Missing staff labels or staff count use staff 1.
+info[DEFAULTED_VOICE]: Missing voice labels use voice 1.
+  --> crates/mujson-import/examples/data/scale.musicxml:7:3
+
+info[DEFAULTED_STAFF]: Missing staff labels or staff count use staff 1.
+  --> crates/mujson-import/examples/data/scale.musicxml:7:3
+
 2 derived values left out
 $ mujson-check format scale.mujson --drop-derived -o shorter.mujson
 2 derived values left out
